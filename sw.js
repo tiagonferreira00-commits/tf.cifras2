@@ -1,5 +1,4 @@
 const CACHE_NAME = 'tf-cifras-v2026-12-29-1';
-
 const APP_SHELL = [
   './',
   './index.html',
@@ -10,28 +9,23 @@ const APP_SHELL = [
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME)
-      .then((cache) => cache.addAll(APP_SHELL))
-      .then(() => self.skipWaiting())
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_SHELL))
   );
+  self.skipWaiting();
 });
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys()
-      .then((keys) => Promise.all(
+    caches.keys().then((keys) =>
+      Promise.all(
         keys
           .filter((key) => key !== CACHE_NAME)
           .map((key) => caches.delete(key))
-      ))
-      .then(() => self.clients.claim())
+      )
+    )
   );
+  self.clients.claim();
 });
-
-function isNavigationRequest(request) {
-  return request.mode === 'navigate' ||
-    (request.method === 'GET' && request.headers.get('accept') && request.headers.get('accept').includes('text/html'));
-}
 
 self.addEventListener('fetch', (event) => {
   const { request } = event;
@@ -39,13 +33,11 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(request.url);
 
-  // Nunca interceptar chamadas de API/Auth do Supabase
-  if (url.hostname.includes('supabase.co')) {
-    return;
-  }
+  // Nunca interceptar chamadas para o Supabase (auth, REST, realtime)
+  if (url.hostname.includes('supabase.co')) return;
 
-  // Navegação e HTML: Network First com fallback para cache offline
-  if (isNavigationRequest(request)) {
+  // Navegação e HTML: network-first com fallback para cache offline
+  if (request.mode === 'navigate' || request.destination === 'document') {
     event.respondWith(
       fetch(request)
         .then((response) => {
@@ -55,12 +47,14 @@ self.addEventListener('fetch', (event) => {
           }
           return response;
         })
-        .catch(() => caches.match('./index.html').then((cached) => cached || caches.match('./')))
+        .catch(() =>
+          caches.match(request).then((cached) => cached || caches.match('./index.html'))
+        )
     );
     return;
   }
 
-  // Assets locais do mesmo domínio: Stale-While-Revalidate
+  // Assets locais (manifest, ícones, etc.): stale-while-revalidate
   if (url.origin === self.location.origin) {
     event.respondWith(
       caches.match(request).then((cached) => {
@@ -80,7 +74,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Fontes e CDNs externas: Cache First com fallback para rede
+  // Fontes e CDN externas: cache-first com fallback de rede
   event.respondWith(
     caches.match(request).then((cached) => {
       if (cached) return cached;
