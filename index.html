@@ -353,7 +353,8 @@
         border-radius: 0 22px 22px 0;
         border: 1px solid var(--glass-line-soft);
       }
-      .main-tabs { display: none; }
+      /* Remove abas duplicadas no PC, mantendo apenas a barra lateral esquerda */
+      #view-library .main-tabs { display: none; }
       #lyrics-container.estante-two-cols #song-content {
         column-count: 2;
         column-gap: 36px;
@@ -533,12 +534,12 @@
     }
     .search-input:focus { border-color: var(--accent-line); }
 
-    /* FAB centralizado mais próximo do canto inferior direito */
+    /* FAB visível e centralizado no canto inferior direito no celular e no PC */
     .fab-container {
       position: fixed;
-      right: calc(12px + var(--safe-right));
-      bottom: calc(12px + var(--safe-bottom));
-      z-index: 45;
+      right: calc(16px + var(--safe-right));
+      bottom: calc(16px + var(--safe-bottom));
+      z-index: 950;
       display: flex;
       flex-direction: column;
       align-items: flex-end;
@@ -546,8 +547,8 @@
     }
     @media (min-width: 960px) {
       .fab-container {
-        right: calc(38px + var(--safe-right));
-        bottom: calc(30px + var(--safe-bottom));
+        right: calc(42px + var(--safe-right));
+        bottom: calc(34px + var(--safe-bottom));
       }
     }
     .fab-menu {
@@ -582,7 +583,7 @@
       width: 56px;
       height: 56px;
       border-radius: 50%;
-      background: rgba(18, 19, 28, 0.94);
+      background: rgba(18, 19, 28, 0.96);
       backdrop-filter: blur(16px);
       color: var(--arrow-color);
       border: 1px solid var(--accent-line);
@@ -593,7 +594,7 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.62);
       transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.18s ease, border-color 0.18s ease;
     }
     .fab-main:hover { background: var(--glass-surface-hover); border-color: var(--arrow-color); }
@@ -737,7 +738,7 @@
       align-items: center;
       justify-content: center;
       padding: 16px;
-      z-index: 100;
+      z-index: 1000;
     }
     .modal-overlay.open { display: flex; }
     .modal {
@@ -1091,7 +1092,6 @@ Eis-me aqui, Senhor</div>
 
     var STORAGE_KEY = 'biblioteca_cifras_missa_v16';
 
-    // Paletas filtradas conforme solicitação do usuário
     var CORES_LETRA = [
       { id: 'branco', nome: 'Branco', hex: '#ffffff' },
       { id: 'cinza', nome: 'Cinza claro', hex: '#cbd5e1' }
@@ -1333,22 +1333,12 @@ Eis-me aqui, Senhor</div>
       renderLista('palette-tema', SETAS, function () { return 'branco'; }, function () { db.tema = 'branco'; }, true);
     }
 
-    // Teoria musical & detecção de tom
     var SHARP_NOTES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
     var FLAT_NOTES  = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'Gb', 'G', 'Ab', 'A', 'Bb', 'B'];
     var NOTE_TO_PC = {
-      'C': 0, 'B#': 0,
-      'C#': 1, 'DB': 1, '♯': 1,
-      'D': 2,
-      'D#': 3, 'EB': 3,
-      'E': 4, 'FB': 4,
-      'F': 5, 'E#': 5,
-      'F#': 6, 'GB': 6,
-      'G': 7,
-      'G#': 8, 'AB': 8,
-      'A': 9,
-      'A#': 10, 'BB': 10,
-      'B': 11, 'CB': 11
+      'C': 0, 'B#': 0, 'C#': 1, 'DB': 1, '♯': 1, 'D': 2, 'D#': 3, 'EB': 3,
+      'E': 4, 'FB': 4, 'F': 5, 'E#': 5, 'F#': 6, 'GB': 6, 'G': 7, 'G#': 8,
+      'AB': 8, 'A': 9, 'A#': 10, 'BB': 10, 'B': 11, 'CB': 11
     };
 
     function pcToNote(pc, useFlats) {
@@ -1366,8 +1356,7 @@ Eis-me aqui, Senhor</div>
       if (!semitons && !useFlats) return acorde;
       return String(acorde).replace(/(^|\/)([A-GH])([#b♯♭]?)/g, function (match, prefix, root, acc) {
         var note = (root === 'H' ? 'B' : root) + (acc || '');
-        var trans = transporNota(note, semitons, useFlats);
-        return prefix + trans;
+        return prefix + transporNota(note, semitons, useFlats);
       });
     }
 
@@ -1375,19 +1364,15 @@ Eis-me aqui, Senhor</div>
       var txt = String(conteudo || '');
       var matches = txt.match(/\b([A-G](?:#|b|♯|♭)?)(m(?!aj)|maj|7|M7|dim|aug|sus)?\b/g);
       if (!matches || !matches.length) return '—';
-      var first = matches[0];
-      var m = first.match(/^([A-G](?:#|b|♯|♭)?)(m(?!aj))?/);
+      var m = matches[0].match(/^([A-G](?:#|b|♯|♭)?)(m(?!aj))?/);
       if (!m) return '—';
-      var root = transporNota(m[1], semitons || 0, !!useFlats);
-      var minor = m[2] ? 'm' : '';
-      return root + minor;
+      return transporNota(m[1], semitons || 0, !!useFlats) + (m[2] ? 'm' : '');
     }
 
     function normalizarChordPro(texto) {
       return String(texto || '').replace(/\[([^\]]+)\]/g, '$1 ');
     }
 
-    // Marca animada
     function prepararMarca() {
       var el = document.getElementById('brand-title');
       if (!el) return;
@@ -1513,24 +1498,16 @@ Eis-me aqui, Senhor</div>
     function toggleFila(musicaId) {
       db.fila = db.fila || [];
       var idx = db.fila.indexOf(musicaId);
-      if (idx >= 0) {
-        db.fila.splice(idx, 1);
-        toast('Removido da fila');
-      } else {
-        db.fila.push(musicaId);
-        toast('Adicionado à fila');
-      }
-      salvarDados();
-      atualizarContadoresRail();
-      atualizarBotaoFilaPlayer();
+      if (idx >= 0) { db.fila.splice(idx, 1); toast('Removido da fila'); }
+      else { db.fila.push(musicaId); toast('Adicionado à fila'); }
+      salvarDados(); atualizarContadoresRail(); atualizarBotaoFilaPlayer();
       if (abaAtual === 'fila') renderizarFila();
     }
 
     function atualizarBotaoFilaPlayer() {
       var btn = document.getElementById('btn-fila-player');
       if (!btn || !musicaAtualId) return;
-      var naFila = (db.fila || []).indexOf(musicaAtualId) >= 0;
-      btn.classList.toggle('active-toggle', naFila);
+      btn.classList.toggle('active-toggle', (db.fila || []).indexOf(musicaAtualId) >= 0);
     }
 
     function renderizarFila() {
@@ -1887,7 +1864,6 @@ Eis-me aqui, Senhor</div>
       document.getElementById('modal-mover').classList.add('open');
     }
 
-    // Auto-scroll & Wake Lock
     function passoAutoScroll(ts) {
       var cont = document.getElementById('lyrics-container');
       if (!cont) { pararAutoScroll(); return; }
@@ -1896,10 +1872,7 @@ Eis-me aqui, Senhor</div>
       scrollLastTs = ts;
       var speed = parseFloat((document.getElementById('select-scroll-speed') || {}).value || '1') || 1;
       cont.scrollTop += (dt * 0.024 * speed);
-      if (cont.scrollTop + cont.clientHeight >= cont.scrollHeight - 2) {
-        pararAutoScroll();
-        return;
-      }
+      if (cont.scrollTop + cont.clientHeight >= cont.scrollHeight - 2) { pararAutoScroll(); return; }
       scrollRafId = requestAnimationFrame(passoAutoScroll);
     }
 
@@ -1931,7 +1904,6 @@ Eis-me aqui, Senhor</div>
       }).catch(function () { toast('Não foi possível ativar Wake Lock.'); });
     }
 
-    // Splash
     function fecharSplash() {
       if (splashFechado) return;
       splashFechado = true;
@@ -1965,7 +1937,6 @@ Eis-me aqui, Senhor</div>
       setTimeout(fecharSplash, duracaoMs + 600);
     }
 
-    // Eventos
     var splashImg = document.getElementById('splash-img');
     if (splashImg) {
       splashImg.addEventListener('error', function () {
@@ -2130,38 +2101,15 @@ Eis-me aqui, Senhor</div>
     document.getElementById('prevBtn').onclick = function () { navMusica(-1); };
     document.getElementById('nextBtn').onclick = function () { navMusica(1); };
 
-    document.getElementById('btn-tom-menos').onclick = function () {
-      semitonsAtual = Math.max(-6, semitonsAtual - 1);
-      renderizarPlayerConteudo();
-    };
-    document.getElementById('btn-tom-mais').onclick = function () {
-      semitonsAtual = Math.min(6, semitonsAtual + 1);
-      renderizarPlayerConteudo();
-    };
-    document.getElementById('transpose-indicator').onclick = function () {
-      semitonsAtual = 0;
-      renderizarPlayerConteudo();
-    };
-    document.getElementById('btn-enarmonia').onclick = function () {
-      db.preferFlats = !db.preferFlats;
-      salvarDados();
-      aplicarCores();
-      renderizarPlayerConteudo();
-    };
-    document.getElementById('btn-fonte-menos').onclick = function () {
-      db.fontSizeRem = Math.max(0.8, Number(((db.fontSizeRem || 1.05) - 0.08).toFixed(2)));
-      salvarDados(); aplicarCores();
-    };
-    document.getElementById('btn-fonte-mais').onclick = function () {
-      db.fontSizeRem = Math.min(1.8, Number(((db.fontSizeRem || 1.05) + 0.08).toFixed(2)));
-      salvarDados(); aplicarCores();
-    };
+    document.getElementById('btn-tom-menos').onclick = function () { semitonsAtual = Math.max(-6, semitonsAtual - 1); renderizarPlayerConteudo(); };
+    document.getElementById('btn-tom-mais').onclick = function () { semitonsAtual = Math.min(6, semitonsAtual + 1); renderizarPlayerConteudo(); };
+    document.getElementById('transpose-indicator').onclick = function () { semitonsAtual = 0; renderizarPlayerConteudo(); };
+    document.getElementById('btn-enarmonia').onclick = function () { db.preferFlats = !db.preferFlats; salvarDados(); aplicarCores(); renderizarPlayerConteudo(); };
+    document.getElementById('btn-fonte-menos').onclick = function () { db.fontSizeRem = Math.max(0.8, Number(((db.fontSizeRem || 1.05) - 0.08).toFixed(2))); salvarDados(); aplicarCores(); };
+    document.getElementById('btn-fonte-mais').onclick = function () { db.fontSizeRem = Math.min(1.8, Number(((db.fontSizeRem || 1.05) + 0.08).toFixed(2))); salvarDados(); aplicarCores(); };
     document.getElementById('btn-auto-scroll').onclick = alternarAutoScroll;
     document.getElementById('btn-wakelock').onclick = alternarWakeLock;
-    document.getElementById('btn-colunas').onclick = function () {
-      db.twoCols = !db.twoCols;
-      salvarDados(); aplicarCores();
-    };
+    document.getElementById('btn-colunas').onclick = function () { db.twoCols = !db.twoCols; salvarDados(); aplicarCores(); };
 
     var lyricsContainer = document.getElementById('lyrics-container');
     if (lyricsContainer) {
@@ -2175,12 +2123,7 @@ Eis-me aqui, Senhor</div>
 
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') { fecharMenus(); fecharModais(); return; }
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
-        e.preventDefault();
-        trocarTela('view-library');
-        selecionarAba('buscar');
-        return;
-      }
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); trocarTela('view-library'); selecionarAba('buscar'); return; }
       var playerAtivo = document.getElementById('view-player').classList.contains('active');
       var modalAberto = !!document.querySelector('.modal-overlay.open');
       if (!playerAtivo || modalAberto) return;
@@ -2192,25 +2135,18 @@ Eis-me aqui, Senhor</div>
     document.getElementById('btn-exportar').onclick = function () {
       var u = URL.createObjectURL(new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' }));
       var a = document.createElement('a');
-      a.href = u;
-      a.download = 'tf-cifras-backup.json';
-      a.click();
+      a.href = u; a.download = 'tf-cifras-backup.json'; a.click();
       URL.revokeObjectURL(u);
       toast('Backup exportado');
     };
-    document.getElementById('btn-importar').onclick = function () {
-      document.getElementById('input-import-json').click();
-    };
+    document.getElementById('btn-importar').onclick = function () { document.getElementById('input-import-json').click(); };
     document.getElementById('input-import-json').onchange = function (e) {
       var f = e.target.files && e.target.files[0];
       e.target.value = '';
       if (!f) return;
       f.text().then(function (txt) {
         var raw = JSON.parse(txt);
-        if (!raw || !Array.isArray(raw.pastas) || !Array.isArray(raw.musicas)) {
-          mostrarAviso('Arquivo de backup inválido.');
-          return;
-        }
+        if (!raw || !Array.isArray(raw.pastas) || !Array.isArray(raw.musicas)) { mostrarAviso('Arquivo de backup inválido.'); return; }
         abrirConfirmacao({
           titulo: 'Importar backup?',
           mensagem: 'Isso vai substituir a biblioteca atual pelos dados do arquivo "' + f.name + '".',
@@ -2219,11 +2155,7 @@ Eis-me aqui, Senhor</div>
           onConfirm: function () {
             db = Object.assign(clonarPadrao(), raw);
             db.pastas = mesclarPastasPadrao(raw.pastas);
-            salvarDados();
-            aplicarCores();
-            renderizarBiblioteca();
-            renderizarFila();
-            renderizarRecentes();
+            salvarDados(); aplicarCores(); renderizarBiblioteca(); renderizarFila(); renderizarRecentes();
             toast('Backup restaurado');
           }
         });
@@ -2238,10 +2170,7 @@ Eis-me aqui, Senhor</div>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', function () {
         navigator.serviceWorker.register('./sw.js').then(function (reg) {
-          if (reg.waiting) {
-            pendingWorker = reg.waiting;
-            document.getElementById('sw-update-banner').classList.add('show');
-          }
+          if (reg.waiting) { pendingWorker = reg.waiting; document.getElementById('sw-update-banner').classList.add('show'); }
           reg.addEventListener('updatefound', function () {
             var nw = reg.installing;
             if (!nw) return;
