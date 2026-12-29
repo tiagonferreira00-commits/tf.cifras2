@@ -403,6 +403,195 @@
     .modal textarea { min-height: 165px; resize: vertical; line-height: 1.6; }
     .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 6px; flex-wrap: wrap; }
 
+    /* Modal de Login Minimalista e Profissional */
+    .auth-modal {
+      max-width: 380px;
+      padding: 24px 22px 22px;
+      gap: 16px;
+      border-radius: 22px;
+      background: rgba(12, 13, 19, 0.97);
+    }
+    .auth-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .auth-header h2 {
+      font-size: 1.12rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    .auth-subtitle {
+      font-size: 0.81rem;
+      line-height: 1.45;
+      color: var(--ui-muted-color);
+      margin-top: 3px;
+    }
+    .modal-close-x {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ui-muted-color);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .modal-close-x:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--ui-text-color);
+    }
+    .auth-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .auth-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .auth-field-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .auth-field label {
+      font-size: 0.74rem;
+      font-weight: 500;
+      color: var(--ui-muted-color);
+      margin-top: 0;
+    }
+    .auth-link-btn {
+      background: transparent;
+      border: none;
+      color: var(--ui-muted-color);
+      font-size: 0.74rem;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+      padding: 0;
+    }
+    .auth-link-btn:hover {
+      color: var(--ui-text-color);
+      text-decoration: underline;
+    }
+    .auth-submit-btn {
+      width: 100%;
+      height: 40px;
+      margin-top: 4px;
+      border-radius: 11px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #f8fafc;
+      color: #090b10;
+      font-size: 0.87rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+    .auth-submit-btn:hover { opacity: 0.92; }
+    .auth-submit-btn:active { transform: scale(0.99); }
+    .auth-secondary-btn {
+      width: 100%;
+      height: 38px;
+      border-radius: 11px;
+      border: 1px solid var(--glass-line-soft);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--ui-text-color);
+      font-size: 0.84rem;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .auth-secondary-btn:hover {
+      background: rgba(255, 255, 255, 0.07);
+      border-color: var(--glass-line);
+    }
+    .auth-divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.72rem;
+      color: var(--ui-muted-color);
+      opacity: 0.75;
+    }
+    .auth-divider::before, .auth-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--glass-line-soft);
+    }
+    .auth-connected-card {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+      padding: 14px;
+      border-radius: 14px;
+      border: 1px solid var(--glass-line-soft);
+      background: rgba(255, 255, 255, 0.028);
+    }
+    .auth-connected-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .auth-connected-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--folder-icon-color);
+    }
+    .auth-connected-email {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--ui-text-color);
+      word-break: break-all;
+    }
+    .auth-feedback {
+      font-size: 0.79rem;
+      line-height: 1.4;
+      color: var(--ui-muted-color);
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--glass-line-soft);
+      display: none;
+    }
+    .auth-feedback.show { display: block; }
+    .auth-feedback.error {
+      color: #fca5a5;
+      background: rgba(248, 113, 113, 0.08);
+      border-color: rgba(248, 113, 113, 0.25);
+    }
+    .auth-feedback.success {
+      color: #86efac;
+      background: rgba(74, 222, 128, 0.08);
+      border-color: rgba(74, 222, 128, 0.25);
+    }
+    .auth-verify-card {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      padding: 12px 13px;
+      border-radius: 12px;
+      border: 1px solid rgba(96, 165, 250, 0.28);
+      background: rgba(59, 130, 246, 0.08);
+      font-size: 0.8rem;
+      line-height: 1.45;
+      color: var(--ui-text-color);
+    }
+    .auth-verify-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
     /* Cores e fontes minimalista */
     .theme-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .theme-tabs { display: inline-flex; padding: 2px; border-radius: 10px; border: 1px solid var(--glass-line-soft); background: rgba(255, 255, 255, 0.03); }
@@ -747,7 +936,7 @@
       <div class="help-section">
         <div class="help-section-title">Funcionalidades do Site</div>
         <div class="help-desc"><strong>Biblioteca livre:</strong> você começa sem pastas pré-definidas e cria apenas as pastas e cifras que quiser usando o botão <code>+</code>.</div>
-        <div class="help-desc"><strong>Login:</strong> entre ou crie sua conta para sincronizar cifras e pastas automaticamente entre PC e celular, com recuperação de senha por e-mail.</div>
+        <div class="help-desc"><strong>Login e confirmação:</strong> crie sua conta, confirme seu e-mail pelo link enviado e sincronize cifras automaticamente entre PC e celular.</div>
         <div class="help-desc"><strong>Tom e transposição:</strong> suba ou desça o tom sem limite (<code>−</code> / <code>+</code>), alterne sustenidos e bemóis (<code>♯/♭</code>) ou toque no tom para voltar ao original.</div>
         <div class="help-desc"><strong>Fila da sessão:</strong> fixe cifras na fila para acompanhar a ordem do setlist e reordenar quando precisar.</div>
         <div class="help-desc"><strong>Leitura ao vivo:</strong> rolagem automática com velocidades de <code>0.5x</code> a <code>3x</code>, barra de progresso, modo 2 colunas no PC e <em>Tela</em> para manter o visor ativo.</div>
@@ -758,30 +947,65 @@
     </div>
   </div>
 
-  <!-- Modal Login (Supabase) -->
+  <!-- Modal Login Minimalista e Profissional (Supabase + Confirmação de E-mail) -->
   <div id="modal-conta" class="modal-overlay">
-    <div class="modal confirm-modal">
-      <h2>Login</h2>
-      <p id="conta-status" class="modal-message">Digite seu e-mail e senha para entrar ou criar sua conta e salvar suas cifras.</p>
-      <label for="conta-email">E-mail</label>
-      <input type="email" id="conta-email" placeholder="seu@email.com" autocomplete="email">
-      <div id="conta-login-box" style="display:flex;flex-direction:column;gap:6px;">
-        <label for="conta-senha">Senha</label>
-        <input type="password" id="conta-senha" placeholder="Sua senha (mín. 6 caracteres)" autocomplete="current-password">
-      </div>
-      <div id="conta-recovery-box" style="display:none;flex-direction:column;gap:8px;">
-        <label for="conta-nova-senha">Nova senha</label>
-        <input type="password" id="conta-nova-senha" placeholder="Digite a nova senha" autocomplete="new-password">
-        <button id="btn-salvar-nova-senha" class="icon-btn primary" type="button">Atualizar senha</button>
-      </div>
-      <div class="modal-actions" style="justify-content:space-between;">
-        <button id="btn-esqueci-senha" class="icon-btn" type="button">Esqueceu a senha?</button>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button id="btn-sair-conta" class="icon-btn danger" type="button" style="display:none;">Sair</button>
-          <button id="btn-cadastrar-conta" class="icon-btn" type="button">Criar conta</button>
-          <button id="btn-entrar-conta" class="icon-btn primary" type="button">Entrar</button>
-          <button id="btn-fechar-conta" class="icon-btn" type="button">Fechar</button>
+    <div class="modal auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+      <div class="auth-header">
+        <div>
+          <h2 id="auth-modal-title">Login</h2>
+          <p id="conta-status" class="auth-subtitle">Acesse sua conta para sincronizar suas cifras.</p>
         </div>
+        <button id="btn-fechar-conta" class="modal-close-x" type="button" aria-label="Fechar login">
+          <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" fill="none" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div id="conta-feedback" class="auth-feedback" role="alert"></div>
+
+      <!-- Aviso de confirmação de e-mail pendente -->
+      <div id="conta-verify-box" class="auth-verify-card">
+        <div id="conta-verify-text">Enviamos um link de confirmação para o seu e-mail. Confirme para liberar o acesso.</div>
+        <div class="auth-verify-actions">
+          <button id="btn-reenviar-confirmacao" class="icon-btn primary" type="button" style="padding:6px 11px;font-size:0.78rem;">Reenviar e-mail</button>
+        </div>
+      </div>
+
+      <!-- Estado conectado -->
+      <div id="conta-connected-box" class="auth-connected-card">
+        <div class="auth-connected-info">
+          <span class="auth-connected-label">Sincronizado</span>
+          <span id="conta-connected-email" class="auth-connected-email"></span>
+        </div>
+        <button id="btn-sair-conta" class="icon-btn danger" type="button" style="width:100%;height:38px;">Sair da conta</button>
+      </div>
+
+      <!-- Formulário de login / cadastro -->
+      <div id="conta-login-box" class="auth-form">
+        <div class="auth-field">
+          <label for="conta-email">E-mail</label>
+          <input type="email" id="conta-email" placeholder="seu@email.com" autocomplete="email">
+        </div>
+
+        <div class="auth-field">
+          <div class="auth-field-top">
+            <label for="conta-senha">Senha</label>
+            <button id="btn-esqueci-senha" class="auth-link-btn" type="button">Esqueceu a senha?</button>
+          </div>
+          <input type="password" id="conta-senha" placeholder="Mínimo de 6 caracteres" autocomplete="current-password">
+        </div>
+
+        <button id="btn-entrar-conta" class="auth-submit-btn" type="button">Entrar</button>
+        <div class="auth-divider">ou</div>
+        <button id="btn-cadastrar-conta" class="auth-secondary-btn" type="button">Criar conta</button>
+      </div>
+
+      <!-- Recuperação de senha -->
+      <div id="conta-recovery-box" class="auth-form" style="display:none;">
+        <div class="auth-field">
+          <label for="conta-nova-senha">Nova senha</label>
+          <input type="password" id="conta-nova-senha" placeholder="Mínimo de 6 caracteres" autocomplete="new-password">
+        </div>
+        <button id="btn-salvar-nova-senha" class="auth-submit-btn" type="button">Atualizar senha</button>
       </div>
     </div>
   </div>
@@ -972,6 +1196,7 @@
       var wakeLockSentinel = null, wakeLockActive = false;
 
       var cloudSyncTimer = null, cloudPullDone = false, currentUser = null, cloudSyncInFlight = false;
+      var emailPendenteConfirmacao = '';
 
       function esc(s) {
         return String(s || '').replace(/[&<>"']/g, function (c) {
@@ -1062,32 +1287,60 @@
         else agendarSyncNuvem();
       }
 
+      function getRedirectUrl() {
+        return window.location.origin + window.location.pathname;
+      }
+      function mostrarFeedbackLogin(msg, tipo) {
+        var el = document.getElementById('conta-feedback');
+        if (!el) return;
+        if (!msg) { el.className = 'auth-feedback'; el.textContent = ''; return; }
+        el.textContent = msg;
+        el.className = 'auth-feedback show' + (tipo ? ' ' + tipo : '');
+      }
+      function mostrarAvisoConfirmacao(email) {
+        emailPendenteConfirmacao = email || '';
+        var box = document.getElementById('conta-verify-box');
+        var txt = document.getElementById('conta-verify-text');
+        if (!box) return;
+        if (!email) { box.style.display = 'none'; return; }
+        if (txt) txt.textContent = 'Confirme seu e-mail (' + email + ') clicando no link que enviamos. Verifique também a caixa de spam.';
+        box.style.display = 'flex';
+      }
       function atualizarUiConta(user) {
         currentUser = user || null;
         var menuLabel = document.getElementById('menu-conta-label');
         if (menuLabel) menuLabel.textContent = currentUser ? 'Login (' + currentUser.email + ')' : 'Login';
-        var btnSair = document.getElementById('btn-sair-conta');
-        if (btnSair) btnSair.style.display = currentUser ? 'inline-flex' : 'none';
+        var connectedBox = document.getElementById('conta-connected-box');
+        var loginBox = document.getElementById('conta-login-box');
+        var emailLabel = document.getElementById('conta-connected-email');
+        if (currentUser && currentUser.email) {
+          if (connectedBox) connectedBox.style.display = 'flex';
+          if (loginBox) loginBox.style.display = 'none';
+          if (emailLabel) emailLabel.textContent = currentUser.email;
+          mostrarAvisoConfirmacao('');
+        } else {
+          if (connectedBox) connectedBox.style.display = 'none';
+          if (loginBox) loginBox.style.display = 'flex';
+        }
       }
       function setRecoveryMode(active) {
-        document.getElementById('conta-login-box').style.display = active ? 'none' : 'flex';
         document.getElementById('conta-recovery-box').style.display = active ? 'flex' : 'none';
-        document.getElementById('btn-entrar-conta').style.display = active ? 'none' : 'inline-flex';
-        document.getElementById('btn-cadastrar-conta').style.display = active ? 'none' : 'inline-flex';
-        document.getElementById('btn-esqueci-senha').style.display = active ? 'none' : 'inline-flex';
+        document.getElementById('conta-login-box').style.display = active ? 'none' : (currentUser ? 'none' : 'flex');
+        document.getElementById('conta-connected-box').style.display = active ? 'none' : (currentUser ? 'flex' : 'none');
+        document.getElementById('conta-status').textContent = active
+          ? 'Defina sua nova senha abaixo.'
+          : (currentUser ? 'Sua biblioteca está sincronizada na nuvem.' : 'Acesse sua conta para sincronizar suas cifras.');
       }
       async function abrirModalConta() {
-        setRecoveryMode(false);
+        mostrarFeedbackLogin('');
         var user = currentUser;
         if (sbClient && !user) {
           try { var res = await sbClient.auth.getUser(); user = res && res.data && res.data.user; } catch (e) {}
         }
         atualizarUiConta(user);
+        setRecoveryMode(false);
         if (user && user.email) {
           document.getElementById('conta-email').value = user.email;
-          document.getElementById('conta-status').textContent = 'Conectado como ' + user.email + '. Suas cifras são salvas automaticamente.';
-        } else {
-          document.getElementById('conta-status').textContent = 'Digite seu e-mail e senha para entrar ou criar sua conta e salvar suas cifras.';
         }
         document.getElementById('modal-conta').classList.add('open');
       }
@@ -1437,6 +1690,7 @@
         }
       }
 
+      /* Reconhecimento e transposição de cifras (revisado) */
       var NOTES_SHARP = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
       var NOTES_FLAT  = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'Gb', 'G', 'Ab', 'A', 'Bb', 'B'];
       var NOTE_TO_INDEX = { 'C': 0, 'B#': 0, 'C#': 1, 'Db': 1, 'D': 2, 'D#': 3, 'Eb': 3, 'E': 4, 'Fb': 4, 'F': 5, 'E#': 5, 'F#': 6, 'Gb': 6, 'G': 7, 'G#': 8, 'Ab': 8, 'A': 9, 'A#': 10, 'Bb': 10, 'B': 11, 'Cb': 11 };
@@ -1444,9 +1698,23 @@
       var SECTION_LABEL_RE = new RegExp('^(?:\\[' + SECTION_WORDS_SOURCE + '\\]|' + SECTION_WORDS_SOURCE + ')\\s*:?$', 'i');
       var SECTION_PREFIX_RE = new RegExp('^((?:\\[' + SECTION_WORDS_SOURCE + '\\]|' + SECTION_WORDS_SOURCE + ')\\s*:?\\s+)', 'i');
       var CHORD_CORE_RE = /^[A-G](?:##|bb|#|b|♯|♭)?(?:maj|MAJ|M|min|m|dim|aug|sus|add|alt|º|°|o|ø|Ø|\+|Δ)?(?:7M|M7|m7|13|11|9|7|6|5|4|2)?(?:(?:maj|min|dim|aug|sus|add|alt|º|°|ø|Ø|\+|Δ|b|#|\+|-)?(?:13|11|9|7|6|5|4|2|M)(?:\+|-)?|\((?:[b#♯♭+\-\/,\s]|\d|add|sus|maj|dim|aug|alt|M|m|º|°)+\))*(?:\/(?:[A-G](?:##|bb|#|b|♯|♭)?|\d{1,2}(?:[b#+-])?))?$/;
+      var AMBIGUOUS_SINGLE_NOTE_RE = /^(?:A|E|F|G|Em|Dm|Am)$/i;
 
-      function limparTokenAcorde(tok) { return String(tok || '').replace(/♯/g, '#').replace(/♭/g, 'b').replace(/^[([{'"«»]+/, '').replace(/[)\]}.,;:!?'"»«]+$/, '').trim(); }
-      function ehAcordeValido(tok) { var core = limparTokenAcorde(tok); if (!core || /^(?:\(?[x×]\d+\)?|\d+[x×]|[|/\-–—]+)$/i.test(core)) return false; return CHORD_CORE_RE.test(core); }
+      function limparTokenAcorde(tok) {
+        return String(tok || '')
+          .replace(/♯/g, '#')
+          .replace(/♭/g, 'b')
+          .replace(/^[([{'"«»]+/, '')
+          .replace(/[)\]}.,;:!?'"»«]+$/, '')
+          .trim();
+      }
+      function ehAcordeValido(tok, allowAmbiguous) {
+        var core = limparTokenAcorde(tok);
+        if (!core || /^(?:\(?[x×]\d+\)?|\d+[x×]|[|/\-–—]+)$/i.test(core)) return false;
+        if (!CHORD_CORE_RE.test(core)) return false;
+        if (!allowAmbiguous && AMBIGUOUS_SINGLE_NOTE_RE.test(core)) return false;
+        return true;
+      }
       function transporNota(nota, semitons, usarBemol) {
         var key = String(nota || '').replace(/♯/g, '#').replace(/♭/g, 'b').toUpperCase();
         if (!(key in NOTE_TO_INDEX)) return nota;
@@ -1456,18 +1724,52 @@
       function transporAcorde(acorde, semitons) {
         var usarBemol = (useFlatsOverride !== null) ? useFlatsOverride : (/b|♭/.test(acorde) && !/#|♯/.test(acorde));
         if (!semitons && useFlatsOverride === null) return acorde;
-        return String(acorde).replace(/(^|\/)([A-G])([#b♯♭]?)/g, function (_, pre, root, acc) { return pre + transporNota(root + (acc || ''), semitons || 0, usarBemol); });
+        return String(acorde).replace(/(^|\/)([A-G])([#b♯♭]?)/g, function (_, pre, root, acc) {
+          return pre + transporNota(root + (acc || ''), semitons || 0, usarBemol);
+        });
+      }
+      function linhaPareceCifra(resto) {
+        var trimmed = String(resto || '').trim();
+        if (!trimmed) return false;
+        var tokens = trimmed.split(/[\s|•·]+/).filter(Boolean);
+        var validos = 0, sig = 0, complexos = 0, temBarraAcorde = false;
+        tokens.forEach(function (t) {
+          if (/^(?:\(?[x×]\d+\)?|\d+[x×]|[|/\-–—]+)$/i.test(t)) return;
+          sig++;
+          var core = limparTokenAcorde(t);
+          if (ehAcordeValido(t, true)) {
+            validos++;
+            if (/[#b♯♭0-9majdimaugsusaddøºΔ+]/i.test(core) || /\//.test(core)) complexos++;
+            if (/^[A-G][#b♯♭]?\/[A-G][#b♯♭]?$/i.test(core)) temBarraAcorde = true;
+          }
+        });
+        if (sig === 0 || validos === 0) return false;
+        if (temBarraAcorde && (validos / sig) >= 0.4) return true;
+        if ((validos / sig) >= 0.55) return true;
+        if (complexos >= 2 && (validos / sig) >= 0.4) return true;
+        if (validos >= 2 && !/[a-záàâãéêíóôõúç]{4,}/i.test(trimmed)) return true;
+        return false;
       }
       function detectarTomCifra(conteudo) {
         var texto = String(conteudo || '');
         var explicito = texto.match(/(?:tom(?:\s+original)?|key)\s*[:=-]\s*([A-G][#b♯♭]?m?)/i);
-        if (explicito && explicito[1]) { var rawKey = explicito[1].replace(/♯/g, '#').replace(/♭/g, 'b'); return rawKey.charAt(0).toUpperCase() + rawKey.slice(1); }
+        if (explicito && explicito[1]) {
+          var rawKey = explicito[1].replace(/♯/g, '#').replace(/♭/g, 'b');
+          return rawKey.charAt(0).toUpperCase() + rawKey.slice(1);
+        }
         var linhas = normalizarChordPro(texto.replace(/\r\n?/g, '\n')).split('\n');
         for (var i = 0; i < linhas.length; i++) {
-          var linha = linhas[i].trim(); if (!linha || SECTION_LABEL_RE.test(linha)) continue;
-          var tokens = linha.replace(SECTION_PREFIX_RE, '').split(/[\s|•·]+/).filter(Boolean);
+          var linha = linhas[i].trim();
+          if (!linha || SECTION_LABEL_RE.test(linha)) continue;
+          var resto = linha.replace(SECTION_PREFIX_RE, '');
+          if (!linhaPareceCifra(resto)) continue;
+          var tokens = resto.split(/[\s|•·]+/).filter(Boolean);
           for (var j = 0; j < tokens.length; j++) {
-            if (ehAcordeValido(tokens[j])) { var m = limparTokenAcorde(tokens[j]).match(/^([A-G](?:[#b])?)(m(?!aj))?/); if (m) return m[1] + (m[2] || ''); }
+            if (ehAcordeValido(tokens[j], true)) {
+              var core = limparTokenAcorde(tokens[j]);
+              var m = core.match(/^([A-G](?:[#b])?)(m(?!aj))?/);
+              if (m) return m[1] + (m[2] || '');
+            }
           }
         }
         return '';
@@ -1475,24 +1777,25 @@
       function normalizarChordPro(texto) {
         return String(texto || '').replace(/\[([^\]]+)\]/g, function (match, inner) {
           if (SECTION_LABEL_RE.test('[' + inner.trim() + ']')) return match;
-          return ehAcordeValido(inner) ? (inner + ' ') : match;
+          return ehAcordeValido(inner, true) ? (inner + ' ') : match;
         });
       }
       function formatarCifra(txt, semitons) {
         try {
           var linhas = normalizarChordPro(String(txt || '').replace(/\r\n?/g, '\n').replace(/[\u00A0\u200B\uFEFF]/g, ' ')).split('\n');
           return linhas.map(function (linha) {
-            var trimmed = linha.trim(); if (!trimmed) return esc(linha);
+            var trimmed = linha.trim();
+            if (!trimmed) return esc(linha);
             if (SECTION_LABEL_RE.test(trimmed)) return '<span class="section-tag">' + esc(linha) + '</span>';
             var prefixHtml = '', resto = linha, pMatch = linha.match(SECTION_PREFIX_RE);
-            if (pMatch) { prefixHtml = '<span class="section-tag">' + esc(pMatch[1]) + '</span>'; resto = linha.slice(pMatch[1].length); }
-            var tokens = resto.trim().split(/[\s|•·]+/).filter(Boolean), validos = 0, sig = 0;
-            tokens.forEach(function (t) { if (/^(?:\(?[x×]\d+\)?|\d+[x×]|[|/\-–—]+)$/i.test(t)) return; sig++; if (ehAcordeValido(t)) validos++; });
-            var pareceLinhaDeCifra = (sig > 0 && validos > 0 && ((validos / sig) >= 0.5 || (validos >= 2 && !/[a-záàâãéêíóôõúç]{4,}/i.test(resto))));
-            if (!pareceLinhaDeCifra) return prefixHtml + esc(resto);
+            if (pMatch) {
+              prefixHtml = '<span class="section-tag">' + esc(pMatch[1]) + '</span>';
+              resto = linha.slice(pMatch[1].length);
+            }
+            if (!linhaPareceCifra(resto)) return prefixHtml + esc(resto);
             return prefixHtml + resto.split(/(\s+|\|+)/).map(function (p) {
               if (!p || /^\s+$/.test(p) || /^\|+$/.test(p)) return esc(p);
-              return ehAcordeValido(p) ? '<span class="cifra">' + esc(transporAcorde(p, semitons || 0)) + '</span>' : esc(p);
+              return ehAcordeValido(p, true) ? '<span class="cifra">' + esc(transporAcorde(p, semitons || 0)) + '</span>' : esc(p);
             }).join('');
           }).join('\n');
         } catch (e) { return esc(txt); }
@@ -1720,42 +2023,95 @@
         abrirConfirmacao({ titulo: 'Restaurar padrão?', mensagem: 'Deseja voltar as cores e fontes para o padrão inicial?', textoBotao: 'Restaurar', perigoso: false, onConfirm: function () { db.cores = { letra: 'branco', cifra: 'amarelo' }; db.corPastaCifras = 'gelo'; db.fonte = 'moderna'; db.fundo = 'cristal'; db.contorno = 'branco'; db.tema = 'branco'; db.fontSize = 1.04; salvarDados(); aplicarCores(); toast('Padrão restaurado'); } });
       };
       document.getElementById('btn-fechar-cores').onclick = fecharModais;
-      document.getElementById('btn-fechar-conta').onclick = function () { setRecoveryMode(false); fecharModais(); };
+      document.getElementById('btn-fechar-conta').onclick = function () { mostrarFeedbackLogin(''); setRecoveryMode(false); fecharModais(); };
 
       document.getElementById('btn-entrar-conta').onclick = async function () {
-        if (!sbClient) return toast('Supabase indisponível');
+        if (!sbClient) return mostrarFeedbackLogin('Serviço de login indisponível no momento.', 'error');
         var email = document.getElementById('conta-email').value.trim(), password = document.getElementById('conta-senha').value;
-        if (!email || !password) { document.getElementById('conta-status').textContent = 'Preencha e-mail e senha.'; return; }
+        if (!email || !password) return mostrarFeedbackLogin('Preencha seu e-mail e senha.', 'error');
+        mostrarFeedbackLogin('');
         var res = await sbClient.auth.signInWithPassword({ email: email, password: password });
-        if (res.error) document.getElementById('conta-status').textContent = res.error.message;
-        else { cloudPullDone = false; await puxarNuvemSeLogado(); document.getElementById('modal-conta').classList.remove('open'); toast('Conectado como ' + email); }
+        if (res.error) {
+          var msg = String(res.error.message || '').toLowerCase();
+          if (msg.indexOf('email not confirmed') !== -1 || msg.indexOf('not confirmed') !== -1) {
+            mostrarAvisoConfirmacao(email);
+            mostrarFeedbackLogin('Seu e-mail ainda não foi confirmado.', 'error');
+          } else {
+            mostrarFeedbackLogin(res.error.message, 'error');
+          }
+        } else {
+          mostrarAvisoConfirmacao('');
+          cloudPullDone = false;
+          await puxarNuvemSeLogado();
+          document.getElementById('modal-conta').classList.remove('open');
+          toast('Conectado como ' + email);
+        }
       };
       document.getElementById('btn-cadastrar-conta').onclick = async function () {
-        if (!sbClient) return toast('Supabase indisponível');
+        if (!sbClient) return mostrarFeedbackLogin('Serviço de login indisponível no momento.', 'error');
         var email = document.getElementById('conta-email').value.trim(), password = document.getElementById('conta-senha').value;
-        if (!email || password.length < 6) { document.getElementById('conta-status').textContent = 'Informe e-mail e senha (mín. 6 caracteres).'; return; }
-        var res = await sbClient.auth.signUp({ email: email, password: password });
-        if (res.error) document.getElementById('conta-status').textContent = res.error.message;
-        else if (res.data && res.data.session) { cloudPullDone = false; atualizarUiConta(res.data.user); syncNuvemAgora(); document.getElementById('modal-conta').classList.remove('open'); toast('Conta criada e cifras salvas'); }
-        else document.getElementById('conta-status').textContent = 'Conta criada! Verifique seu e-mail para confirmar.';
+        if (!email || password.length < 6) return mostrarFeedbackLogin('Informe um e-mail válido e senha com no mínimo 6 caracteres.', 'error');
+        mostrarFeedbackLogin('');
+        var res = await sbClient.auth.signUp({
+          email: email,
+          password: password,
+          options: { emailRedirectTo: getRedirectUrl() }
+        });
+        if (res.error) {
+          mostrarFeedbackLogin(res.error.message, 'error');
+        } else if (res.data && res.data.session) {
+          mostrarAvisoConfirmacao('');
+          cloudPullDone = false;
+          atualizarUiConta(res.data.user);
+          syncNuvemAgora();
+          document.getElementById('modal-conta').classList.remove('open');
+          toast('Conta criada e cifras salvas');
+        } else {
+          mostrarAvisoConfirmacao(email);
+          mostrarFeedbackLogin('Conta criada! Confirme seu e-mail para entrar.', 'success');
+        }
+      };
+      document.getElementById('btn-reenviar-confirmacao').onclick = async function () {
+        if (!sbClient) return mostrarFeedbackLogin('Serviço de login indisponível no momento.', 'error');
+        var email = emailPendenteConfirmacao || document.getElementById('conta-email').value.trim();
+        if (!email) return mostrarFeedbackLogin('Digite seu e-mail acima para reenviar a confirmação.', 'error');
+        var res = await sbClient.auth.resend({
+          type: 'signup',
+          email: email,
+          options: { emailRedirectTo: getRedirectUrl() }
+        });
+        if (res.error) mostrarFeedbackLogin(res.error.message, 'error');
+        else {
+          mostrarFeedbackLogin('Novo link de confirmação enviado para ' + email + '.', 'success');
+          toast('E-mail de confirmação reenviado');
+        }
       };
       document.getElementById('btn-esqueci-senha').onclick = async function () {
-        if (!sbClient) return toast('Supabase indisponível');
+        if (!sbClient) return mostrarFeedbackLogin('Serviço de login indisponível no momento.', 'error');
         var email = document.getElementById('conta-email').value.trim();
-        if (!email) { document.getElementById('conta-status').textContent = 'Digite seu e-mail acima para receber o link de troca de senha.'; return; }
-        var res = await sbClient.auth.resetPasswordForEmail(email, { redirectTo: window.location.origin + window.location.pathname });
-        if (res.error) document.getElementById('conta-status').textContent = res.error.message;
-        else { document.getElementById('conta-status').textContent = 'Enviamos um link de redefinição para ' + email + '.'; toast('E-mail de recuperação enviado'); }
+        if (!email) return mostrarFeedbackLogin('Digite seu e-mail acima para receber o link de recuperação.', 'error');
+        var res = await sbClient.auth.resetPasswordForEmail(email, { redirectTo: getRedirectUrl() });
+        if (res.error) mostrarFeedbackLogin(res.error.message, 'error');
+        else { mostrarFeedbackLogin('Link de redefinição enviado para ' + email + '.', 'success'); toast('E-mail de recuperação enviado'); }
       };
       document.getElementById('btn-salvar-nova-senha').onclick = async function () {
-        if (!sbClient) return toast('Supabase indisponível');
+        if (!sbClient) return mostrarFeedbackLogin('Serviço de login indisponível no momento.', 'error');
         var novaSenha = document.getElementById('conta-nova-senha').value;
-        if (!novaSenha || novaSenha.length < 6) { document.getElementById('conta-status').textContent = 'A nova senha deve ter pelo menos 6 caracteres.'; return; }
+        if (!novaSenha || novaSenha.length < 6) return mostrarFeedbackLogin('A nova senha deve ter pelo menos 6 caracteres.', 'error');
         var res = await sbClient.auth.updateUser({ password: novaSenha });
-        if (res.error) document.getElementById('conta-status').textContent = res.error.message;
-        else { document.getElementById('conta-nova-senha').value = ''; setRecoveryMode(false); document.getElementById('modal-conta').classList.remove('open'); toast('Senha atualizada com sucesso!'); }
+        if (res.error) mostrarFeedbackLogin(res.error.message, 'error');
+        else { document.getElementById('conta-nova-senha').value = ''; mostrarFeedbackLogin(''); setRecoveryMode(false); document.getElementById('modal-conta').classList.remove('open'); toast('Senha atualizada com sucesso!'); }
       };
-      document.getElementById('btn-sair-conta').onclick = async function () { if (!sbClient) return; await sbClient.auth.signOut(); cloudPullDone = false; atualizarUiConta(null); document.getElementById('modal-conta').classList.remove('open'); toast('Você saiu da conta'); };
+      document.getElementById('btn-sair-conta').onclick = async function () {
+        if (!sbClient) return;
+        await sbClient.auth.signOut();
+        cloudPullDone = false;
+        atualizarUiConta(null);
+        mostrarFeedbackLogin('');
+        mostrarAvisoConfirmacao('');
+        document.getElementById('modal-conta').classList.remove('open');
+        toast('Você saiu da conta');
+      };
 
       document.getElementById('btn-criar-pasta').onclick = function () {
         var nome = document.getElementById('input-pasta-nome').value.trim(); if (!nome) return;
@@ -1832,7 +2188,7 @@
           sbClient.auth.onAuthStateChange(function (event, session) {
             atualizarUiConta(session && session.user ? session.user : null);
             if (event === 'SIGNED_IN') puxarNuvemSeLogado();
-            if (event === 'PASSWORD_RECOVERY') { setRecoveryMode(true); document.getElementById('conta-status').textContent = 'Digite sua nova senha abaixo para concluir a troca.'; document.getElementById('modal-conta').classList.add('open'); }
+            if (event === 'PASSWORD_RECOVERY') { setRecoveryMode(true); document.getElementById('modal-conta').classList.add('open'); }
           });
           puxarNuvemSeLogado();
         } catch (e) {}
