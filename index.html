@@ -881,7 +881,7 @@
         } catch (e) { return clonarPadrao(); }
       }
 
-      // ===== MOTOR DE CIFRAS COMPLEXAS (CIFRA CLUB / MPB / BOSSA NOVA + ANTI-FALSO-POSITIVO) =====
+      // ===== MOTOR DE CIFRAS COMPLEXAS (CIFRA CLUB / MPB / BOSSA NOVA + CONTINUIDADE) =====
       var NOTES_SHARP = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
       var NOTES_FLAT  = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'Gb', 'G', 'Ab', 'A', 'Bb', 'B'];
       var NOTE_TO_INDEX = {
@@ -898,7 +898,7 @@
       var SUF_RE_SRC    = '(?:\\([^\\n)]*\\)|(?:' + TENSION_SRC + ')(?:\\/(?:' + TENSION_SRC + '))*|[b#♯♭+-]?(?:13|11|9|7|6|5|4|2)[+-]?|alt|6\\/9|7\\/9|7\\/11)*';
       var BAIXO_RE_SRC  = '(?:\\/' + NOTA_RE_SRC + ACID_RE_SRC + '(?:\\([^\\n)]*\\))?|\\/\\d{1,2}(?:[+-])?)*';
       var CHORD_RE      = new RegExp('^' + NOTA_RE_SRC + ACID_RE_SRC + QUAL_RE_SRC + EXT_RE_SRC + SUF_RE_SRC + BAIXO_RE_SRC + '$', 'i');
-      var SECAO_RE      = /^(?:intro|refr[aã]o|verso|estrofe|ponte|solo|final|coda|coro|parte|tag|interl[uú]dio|pre-?refr[aã]o|bis|x\d+):?$/i;
+      var SECAO_RE      = /^(?:intro|refr[aã]o|verso|estrofe|ponte|solo|final|coda|coro|parte|tag|interl[uú]dio|pre-?refr[aã]o|bis|riff|voz|viol[aã]o|baixo|bateria|base|x\d+):?$/i;
       var TAB_LINE_RE   = /^(?:[eEBGDA][|#b]?|tab)\s*[:|]?[\s\d\-\/hpb~x|()r]+$/i;
       var TAB_NOTE_RE   = /^\d{1,2}(?:[hpb~\/]\d{1,2})*$/i;
       var PREFIX_RE     = /^[\s\[{(<|"'“‘]+/;
@@ -932,7 +932,6 @@
         return /^[A-GH](?:##|bb|♯|♭|#|b|x)?(?:maj|M|min|m|dim|aug|sus|add|alt|º|°|o|ø|Ø|\+|Δ|7M|M7|m7b5)?(?:\d{1,2})?(?:\([^)\n]+\)|(?:[b#♯♭+-]?\d{1,2}[b#♯♭+-]?|alt)(?:\/(?:[b#♯♭+-]?\d{1,2}[b#♯♭+-]?|alt))*)*(?:\/(?:[A-GH](?:##|bb|♯|♭|#|b|x)?(?:\([^)\n]+\))?|\d{1,2}(?:[+-])?))*$/i.test(core);
       }
 
-      // Evita falsos positivos com letras minúsculas isoladas ("e", "a", "o", etc.)
       function ehAcordeEstrito(core) {
         if (!ehAcordeV1(core)) return false;
         if (/^[a-gh]$/i.test(core) && core === core.toLowerCase()) return false;
@@ -940,19 +939,20 @@
       }
 
       function prepararLinhaCifra(linha) {
-        // Une extensões separadas por espaço após o acorde, ex.: "C 7(b9)" ou "F#m7 (5-)"
-        return linha.replace(
-          /\b([A-GH](?:##|bb|♯|♭|#|b|x)?(?:maj|M|min|m|dim|aug|sus|add|alt|º|°|o|ø|Ø|\+|Δ|7M|M7|m7b5)?\d{0,2})\s+(\([^)\n]+\))/g,
-          '$1$2'
-        );
+        return linha
+          .replace(
+            /\b([A-GH](?:##|bb|♯|♭|#|b|x)?(?:maj|M|min|m|dim|aug|sus|add|alt|º|°|o|ø|Ø|\+|Δ|7M|M7|m7b5)?\d{0,2})\s+(\([^)\n]+\))/g,
+            '$1$2'
+          )
+          .replace(/\s*\/\s*([A-GH](?:##|bb|♯|♭|#|b|x)?)/g, '/$1');
       }
 
       function analisarLinhasCifra(conteudo) {
         var linhas = normalizarQuebras(conteudo).split('\n');
         var meta = linhas.map(function (linha) {
           var trimmed = linha.trim();
-          if (!trimmed) return { tipo: 'vazia', partes: [], acordes: 0, sig: 0 };
-          if (TAB_LINE_RE.test(trimmed)) return { tipo: 'tab', partes: [], acordes: 0, sig: 0 };
+          if (!trimmed) return { tipo: 'vazia', partes: [], acordes: 0, sig: 0, temComplexo: false };
+          if (TAB_LINE_RE.test(trimmed)) return { tipo: 'tab', partes: [], acordes: 0, sig: 0, temComplexo: false };
 
           var linhaPrep = prepararLinhaCifra(linha);
           var partes = linhaPrep.split(/(\s+|\|+)/);
@@ -976,7 +976,7 @@
 
           var prop = sig ? (acordes / sig) : 0;
           var pareceCifra = sig > 0 && ((acordes >= 2 && prop >= 0.5) || (temComplexo && prop >= 0.4) || prop >= 0.75);
-          return { tipo: pareceCifra ? 'cifra' : 'letra', partes: partes, acordes: acordes, sig: sig };
+          return { tipo: pareceCifra ? 'cifra' : 'letra', partes: partes, acordes: acordes, sig: sig, temComplexo: temComplexo };
         });
 
         // Linha com acorde(s) antes de linha de letra pura (sem acordes)
@@ -990,14 +990,18 @@
           }
         }
 
-        // Sequência de linhas de cifra isoladas (ex.: introdução ou passagem)
-        for (var k = 1; k < meta.length; k++) {
+        // Continuidade de cifra mesmo com espaços ou linhas vazias entre acordes (ex.: E7(13-) -> vazio -> Am7(9) D7(13))
+        for (var k = 0; k < meta.length; k++) {
           if (meta[k].tipo === 'letra' && meta[k].sig > 0 && meta[k].acordes === meta[k].sig) {
             var prevIdx = k - 1;
             while (prevIdx >= 0 && meta[prevIdx].tipo === 'vazia') prevIdx--;
-            var prevTemCifra = (prevIdx >= 0 && (meta[prevIdx].tipo === 'cifra' || meta[prevIdx].acordes > 0));
-            var prevEhLetra = (prevIdx >= 0 && meta[prevIdx].tipo === 'letra' && meta[prevIdx].acordes === 0);
-            if (prevTemCifra || prevEhLetra) {
+            var nextIdx = k + 1;
+            while (nextIdx < meta.length && meta[nextIdx].tipo === 'vazia') nextIdx++;
+
+            var prevCifra = prevIdx >= 0 && (meta[prevIdx].tipo === 'cifra' || meta[prevIdx].acordes > 0);
+            var nextCifra = nextIdx < meta.length && (meta[nextIdx].tipo === 'cifra' || meta[nextIdx].acordes > 0);
+
+            if (meta[k].temComplexo || prevCifra || nextCifra) {
               meta[k].tipo = 'cifra';
             }
           }
@@ -1087,6 +1091,9 @@
             if (!parte.trim() || /^[|]+$/.test(parte)) return esc(parte);
             var sp = splitTokenV1(parte);
             if (!sp.core) return esc(parte);
+            if (SECAO_RE.test(sp.core)) {
+              return esc(sp.pre) + '<span class="section-tag">' + esc(sp.core) + '</span>' + esc(sp.suf);
+            }
             if (destacarTodos && ehAcordeEstrito(sp.core)) {
               var acordado = transporAcorde(sp.core, transposeOffset, useFlatsOverride);
               return esc(sp.pre) + '<span class="cifra">' + esc(acordado) + '</span>' + esc(sp.suf);
