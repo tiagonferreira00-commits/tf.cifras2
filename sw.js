@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tf-cifras-v37-chords-queue-cloud-2026-12-29';
+const CACHE_NAME = 'tf-cifras-v38-universal-chords-minimal-queue-2026-12-29';
 const ASSETS = [
   './',
   './index.html',
