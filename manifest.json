@@ -1,10 +1,10 @@
 {
+  "id": "./",
   "name": "TF Cifras",
   "short_name": "TF Cifras",
   "description": "Biblioteca de cifras e letras minimalista e profissional.",
-  "start_url": "./index.html",
+  "start_url": "./",
   "scope": "./",
-  "id": "tf.cifras",
   "display": "standalone",
   "display_override": ["standalone", "minimal-ui"],
   "orientation": "portrait-primary",
@@ -12,7 +12,7 @@
   "theme_color": "#060609",
   "lang": "pt-BR",
   "dir": "ltr",
-  "categories": ["music", "utilities", "productivity"],
+  "categories": ["music", "utilities"],
   "icons": [
     {
       "src": "./logo_tf_cifras_192x192.png",
