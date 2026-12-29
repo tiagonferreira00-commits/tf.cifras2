@@ -8,7 +8,6 @@ const ASSETS = [
   './Logo_TF_Cifras_512x512.png'
 ];
 
-// Instala e pré-carrega os arquivos essenciais do PWA
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
@@ -18,7 +17,6 @@ self.addEventListener('install', (event) => {
   self.skipWaiting();
 });
 
-// Remove caches antigos na ativação da nova versão
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
@@ -32,14 +30,12 @@ self.addEventListener('activate', (event) => {
   self.clients.claim();
 });
 
-// Permite ativação imediata sob demanda
 self.addEventListener('message', (event) => {
   if (event.data && event.data.type === 'SKIP_WAITING') {
     self.skipWaiting();
   }
 });
 
-// Estratégia network-first para HTML/manifest/sw e cache-first com fallback para ativos estáticos
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
 
