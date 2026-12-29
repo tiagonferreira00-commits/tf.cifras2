@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tf-cifras-v38-universal-chords-minimal-queue-2026-12-29';
+const CACHE_NAME = 'tf-cifras-v41-2026-12-29';
 const ASSETS = [
   './',
   './index.html',
@@ -10,7 +10,8 @@ const ASSETS = [
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME)
+    caches
+      .open(CACHE_NAME)
       .then((cache) => cache.addAll(ASSETS))
       .catch(() => {})
   );
@@ -19,7 +20,8 @@ self.addEventListener('install', (event) => {
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys()
+    caches
+      .keys()
       .then((keys) =>
         Promise.all(
           keys
@@ -52,15 +54,18 @@ self.addEventListener('fetch', (event) => {
   if (isDocumentOrManifest) {
     event.respondWith(
       fetch(event.request)
-        .then((res) => {
-          const copy = res.clone();
-          caches.open(CACHE_NAME)
+        .then((response) => {
+          const copy = response.clone();
+          caches
+            .open(CACHE_NAME)
             .then((cache) => cache.put(event.request, copy))
             .catch(() => {});
-          return res;
+          return response;
         })
         .catch(() =>
-          caches.match(event.request).then((cached) => cached || caches.match('./index.html'))
+          caches
+            .match(event.request)
+            .then((cached) => cached || caches.match('./index.html'))
         )
     );
     return;
@@ -69,13 +74,18 @@ self.addEventListener('fetch', (event) => {
   event.respondWith(
     caches.match(event.request).then((cached) => {
       if (cached) return cached;
+
       return fetch(event.request)
-        .then((res) => {
-          const copy = res.clone();
-          caches.open(CACHE_NAME)
+        .then((response) => {
+          if (!response || response.status !== 200 || response.type !== 'basic') {
+            return response;
+          }
+          const copy = response.clone();
+          caches
+            .open(CACHE_NAME)
             .then((cache) => cache.put(event.request, copy))
             .catch(() => {});
-          return res;
+          return response;
         })
         .catch(() => cached);
     })
