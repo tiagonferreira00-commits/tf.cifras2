@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tf-cifras-v27-2026-12-29';
+const CACHE_NAME = 'tf-cifras-v31-2026-12-29';
 const ASSETS = [
   './',
   './index.html',
@@ -8,30 +8,41 @@ const ASSETS = [
   './Logo_TF_Cifras_512x512.png'
 ];
 
+// Instala e pré-carrega os arquivos essenciais do PWA
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS)).catch(() => {})
+    caches.open(CACHE_NAME)
+      .then((cache) => cache.addAll(ASSETS))
+      .catch(() => {})
   );
   self.skipWaiting();
 });
 
+// Remove caches antigos na ativação da nova versão
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+      Promise.all(
+        keys
+          .filter((key) => key !== CACHE_NAME)
+          .map((key) => caches.delete(key))
+      )
     )
   );
   self.clients.claim();
 });
 
+// Permite ativação imediata sob demanda
 self.addEventListener('message', (event) => {
   if (event.data && event.data.type === 'SKIP_WAITING') {
     self.skipWaiting();
   }
 });
 
+// Estratégia network-first para HTML e cache-first com fallback para ativos estáticos
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
+
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
 
@@ -43,7 +54,9 @@ self.addEventListener('fetch', (event) => {
           caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy)).catch(() => {});
           return res;
         })
-        .catch(() => caches.match(event.request).then((r) => r || caches.match('./index.html')))
+        .catch(() =>
+          caches.match(event.request).then((cached) => cached || caches.match('./index.html'))
+        )
     );
     return;
   }
