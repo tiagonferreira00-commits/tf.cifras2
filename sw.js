@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tf-cifras-v36-autosync-2026-12-29';
+const CACHE_NAME = 'tf-cifras-v35-universal-2026-12-29';
 const ASSETS = [
   './',
   './index.html',
