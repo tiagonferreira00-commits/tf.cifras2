@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tf-cifras-v31-2026-12-29';
+const CACHE_NAME = 'tf-cifras-v32-2026-12-29';
 const ASSETS = [
   './',
   './index.html',
@@ -39,14 +39,20 @@ self.addEventListener('message', (event) => {
   }
 });
 
-// Estratégia network-first para HTML e cache-first com fallback para ativos estáticos
+// Estratégia network-first para HTML/manifest/sw e cache-first com fallback para ativos estáticos
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
 
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
 
-  if (event.request.mode === 'navigate' || url.pathname.endsWith('/index.html')) {
+  const isDocumentOrManifest =
+    event.request.mode === 'navigate' ||
+    url.pathname.endsWith('/index.html') ||
+    url.pathname.endsWith('/manifest.json') ||
+    url.pathname.endsWith('/sw.js');
+
+  if (isDocumentOrManifest) {
     event.respondWith(
       fetch(event.request)
         .then((res) => {
