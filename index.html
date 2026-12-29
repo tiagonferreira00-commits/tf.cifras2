@@ -881,7 +881,7 @@
         } catch (e) { return clonarPadrao(); }
       }
 
-      // ===== MOTOR DE RECONHECIMENTO ESPELHADO NA v1.0 + CIFRAS COMPLEXAS + TRANSPOSIÇÃO v2.0 =====
+      // ===== MOTOR DE CIFRAS COMPLEXAS (CIFRA CLUB / MPB / BOSSA NOVA + ANTI-FALSO-POSITIVO) =====
       var NOTES_SHARP = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
       var NOTES_FLAT  = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'Gb', 'G', 'Ab', 'A', 'Bb', 'B'];
       var NOTE_TO_INDEX = {
@@ -890,13 +890,31 @@
         'G#': 8, 'Ab': 8, 'A': 9, 'A#': 10, 'Bb': 10, 'B': 11, 'Cb': 11, 'H': 11
       };
 
+      var CIFRA_CLUB_PATTERNS = [
+        '7/9', '7/13', '7/9/13', '7M/9', '7M/13', 'm7/9', 'm7/11', '6/9/11',
+        '7(9/13)', '7(b9/13)', '7(#9/b13)', '7(-9/13)', '7(#9/-13)',
+        '7M(9)(#11)', '7(b9)(#5)', '7(9)(b13)', '7(9)(-13)', '7(-9)(#5)',
+        '7(b9, #11)', '7(-9, #11)', '7(#5, -9)', '7(b5, -13)', '7(-5, -13)', 'm7(9, 11)',
+        '7M(b5)', '7M(-5)', '7M(#5)', '7M(#11)', '7M(-11)', '7M(9, #11)', '7M(13, #11)',
+        '7M(b9)', '7M(-9)', '7M(-13)', '7M(b13)', '7(b9, b13)', '7(-9, -13)', '7(#9, #11)',
+        '7(#5, b9)', '7(#5, -9)', '7(#5, #9)', '7(b5, b9)', '7(-5, -9)', '7(b5, #9)',
+        '7(b13)', '7(-13)', '7alt', 'm(6/9)', 'm(7/9)', 'm(7M/9)', 'm6(9)',
+        'm7(b5, 9)', 'm7(-5, 9)', 'm7(b5, 11)', 'm7(-5, 11)', 'm7(b5, -9)', 'm7(-5, -9)',
+        'm7(b5, -13)', 'm7(-5, -13)', '(9)', '(add2/9)', '7(4/9)', '7(sus4/9)',
+        '7(sus4, b9)', '7(sus4, -9)', '7(sus4, 13)', 'sus2/9', '4(7/9)',
+        '7M/E', '7M/G', '7M/B', '7(9)/E', '7(-9)/E', '7(13)/G', 'm7(9)/Eb', 'm7(9)/Bb',
+        'ø/Eb', 'ø/Gb', 'm7(b5)/Eb', 'm7(-5)/Eb', '°/Eb', '°/Gb', '°/A', '°7/Eb',
+        '°', 'º', 'dim', 'ø', 'm7b5', 'm7(b5)', 'm7(-5)', 'm7/5-', '7M', 'maj7', 'j7',
+        '7+', 'M7', 'aug', '+', '5+', '#5', '(+5)', '7(b9;b13)', '7(b9 - b13)'
+      ];
+
       var NOTA_RE_SRC   = '(?:[A-G]|H)';
       var ACID_RE_SRC   = '(?:##|bb|♯|♭|#|b|x)?';
       var QUAL_RE_SRC   = '(?:maj|M|min|m|dim|aug|sus|add|alt|º|°|o|ø|Ø|\\+|Δ|7M|M7|m7b5)?';
       var EXT_RE_SRC    = '(?:13|11|9|7|6|5|4|2)?';
       var TENSION_SRC   = '(?:[b#♯♭+-]?\\d{1,2}(?:[b#♯♭+-])?|alt|no\\d{1,2}|sus[24]?|add\\d{1,2}|maj\\d{1,2}|M\\d{1,2}|Δ\\d{0,2}|°|º|ø|Ø|\\+)';
       var SUF_RE_SRC    = '(?:\\([^\\n)]*\\)|(?:' + TENSION_SRC + ')(?:\\/(?:' + TENSION_SRC + '))*|[b#♯♭+-]?(?:13|11|9|7|6|5|4|2)[+-]?|alt|6\\/9|7\\/9|7\\/11)*';
-      var BAIXO_RE_SRC  = '(?:\\/' + NOTA_RE_SRC + ACID_RE_SRC + '(?:\\([^\\n)]*\\))?|\\/\\d{1,2})*';
+      var BAIXO_RE_SRC  = '(?:\\/' + NOTA_RE_SRC + ACID_RE_SRC + '(?:\\([^\\n)]*\\))?|\\/\\d{1,2}(?:[+-])?)*';
       var CHORD_RE      = new RegExp('^' + NOTA_RE_SRC + ACID_RE_SRC + QUAL_RE_SRC + EXT_RE_SRC + SUF_RE_SRC + BAIXO_RE_SRC + '$', 'i');
       var SECAO_RE      = /^(?:intro|refr[aã]o|verso|estrofe|ponte|solo|final|coda|coro|parte|tag|interl[uú]dio|pre-?refr[aã]o|bis|x\d+):?$/i;
       var TAB_LINE_RE   = /^(?:[eEBGDA][|#b]?|tab)\s*[:|]?[\s\d\-\/hpb~x|()r]+$/i;
@@ -929,7 +947,14 @@
         if (/^[|\-–—]+$/.test(core) || /^x\d+$/i.test(core)) return false;
         if (SECAO_RE.test(core)) return false;
         if (CHORD_RE.test(core)) return true;
-        return /^[A-GH](?:##|bb|♯|♭|#|b|x)?(?:maj|M|min|m|dim|aug|sus|add|alt|º|°|o|ø|Ø|\+|Δ|7M|M7|m7b5)?(?:\d{1,2})?(?:\([^)\n]+\)|(?:[b#♯♭+-]?\d{1,2}[b#♯♭+-]?|alt)(?:\/(?:[b#♯♭+-]?\d{1,2}[b#♯♭+-]?|alt))*)*(?:\/(?:[A-GH](?:##|bb|♯|♭|#|b|x)?(?:\([^)\n]+\))?|\d{1,2}))*$/i.test(core);
+        return /^[A-GH](?:##|bb|♯|♭|#|b|x)?(?:maj|M|min|m|dim|aug|sus|add|alt|º|°|o|ø|Ø|\+|Δ|7M|M7|m7b5)?(?:\d{1,2})?(?:\([^)\n]+\)|(?:[b#♯♭+-]?\d{1,2}[b#♯♭+-]?|alt)(?:\/(?:[b#♯♭+-]?\d{1,2}[b#♯♭+-]?|alt))*)*(?:\/(?:[A-GH](?:##|bb|♯|♭|#|b|x)?(?:\([^)\n]+\))?|\d{1,2}(?:[+-])?))*$/i.test(core);
+      }
+
+      // Evita que "e", "a", "o", "d", "g", "b", "c", "f" isolados em minúsculo sejam tratados como acorde
+      function ehAcordeEstrito(core) {
+        if (!ehAcordeV1(core)) return false;
+        if (/^[a-gh]$/i.test(core) && core === core.toLowerCase()) return false;
+        return true;
       }
 
       function analisarLinhasCifra(conteudo) {
@@ -939,7 +964,9 @@
           if (!trimmed) return { tipo: 'vazia', partes: [], acordes: 0, sig: 0 };
           if (TAB_LINE_RE.test(trimmed)) return { tipo: 'tab', partes: [], acordes: 0, sig: 0 };
 
-          var partes = linha.split(/(\s+|\|+)/);
+          // Une padrões comuns com espaço antes de extensões: "C 7(b9)", "C7 (9,13)"
+          var linhaPrep = linha.replace(/\b([A-GH](?:##|bb|♯|♭|#|b|x)?(?:m|M|maj|min|dim|aug|ø|Ø|°|º)?)\s+(7?\s*\([^)\n]+\))/g, '$1$2');
+          var partes = linhaPrep.split(/(\s+|\|+)/);
           var sig = 0;
           var acordes = 0;
           var temComplexo = false;
@@ -950,7 +977,7 @@
             if (!sp.core || /^[|\-–—]+$/.test(sp.core) || /^x\d+$/i.test(sp.core)) return;
             if (SECAO_RE.test(sp.core)) return;
             sig++;
-            if (ehAcordeV1(sp.core)) {
+            if (ehAcordeEstrito(sp.core)) {
               acordes++;
               if (/[#b♯♭\/()°º+øØΔ0-9]|maj|min|dim|aug|sus|add|alt/i.test(sp.core)) {
                 temComplexo = true;
@@ -1021,7 +1048,7 @@
               var p = info.meta[i].partes[j];
               if (!p || !p.trim() || /^[|]+$/.test(p)) continue;
               var sp = splitTokenV1(p);
-              if (sp.core && ehAcordeV1(sp.core)) {
+              if (sp.core && ehAcordeEstrito(sp.core)) {
                 var mm = sp.core.match(/^([A-GH](?:##|bb|#|b|♯|♭)?)(m(?!aj))?/i);
                 if (mm) return mm[1].replace(/♯/g, '#').replace(/♭/g, 'b') + (mm[2] ? 'm' : '');
               }
@@ -1065,7 +1092,7 @@
             if (!parte.trim() || /^[|]+$/.test(parte)) return esc(parte);
             var sp = splitTokenV1(parte);
             if (!sp.core) return esc(parte);
-            if (destacarTodos && ehAcordeV1(sp.core)) {
+            if (destacarTodos && ehAcordeEstrito(sp.core)) {
               var acordado = transporAcorde(sp.core, transposeOffset, useFlatsOverride);
               return esc(sp.pre) + '<span class="cifra">' + esc(acordado) + '</span>' + esc(sp.suf);
             }
