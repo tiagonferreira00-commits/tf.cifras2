@@ -1,19 +1,18 @@
 {
   "name": "TF Cifras",
   "short_name": "TF Cifras",
-  "description": "Biblioteca de cifras e letras minimalista e profissional com transposição, rolagem automática e sincronização na nuvem.",
-  "start_url": "./",
+  "description": "Biblioteca de cifras e letras minimalista e profissional.",
+  "start_url": "./index.html",
   "scope": "./",
+  "id": "tf.cifras",
   "display": "standalone",
-  "orientation": "any",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait-primary",
   "background_color": "#060609",
   "theme_color": "#060609",
   "lang": "pt-BR",
   "dir": "ltr",
-  "categories": [
-    "music",
-    "utilities"
-  ],
+  "categories": ["music", "utilities", "productivity"],
   "icons": [
     {
       "src": "./logo_tf_cifras_192x192.png",
