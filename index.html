@@ -49,7 +49,6 @@
       transition: background-color 0.25s ease, background-image 0.25s ease;
     }
 
-    /* Banner discreto de atualização do Service Worker */
     #sw-update-banner {
       position: fixed;
       top: calc(12px + var(--safe-top));
@@ -70,13 +69,10 @@
     }
     #sw-update-banner.show { display: inline-flex; transform: translateX(-50%) translateY(0); }
 
-    /* Splash Screen */
     #splash-screen {
       position: fixed;
       inset: 0;
-      background:
-        radial-gradient(circle at 50% 34%, var(--bg-glow-1), transparent 56%),
-        var(--bg-base);
+      background: radial-gradient(circle at 50% 34%, var(--bg-glow-1), transparent 56%), var(--bg-base);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -89,14 +85,7 @@
     #splash-screen.hide { opacity: 0; pointer-events: none; }
     #splash-screen.done { display: none; }
     .splash-top-spacer { height: 8px; }
-    .splash-center {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 24px;
-      width: 100%;
-      max-width: 320px;
-    }
+    .splash-center { display: flex; flex-direction: column; align-items: center; gap: 24px; width: 100%; max-width: 320px; }
     .splash-logo-wrap {
       position: relative;
       width: 204px;
@@ -108,430 +97,89 @@
       overflow: hidden;
       box-shadow: 0 28px 70px rgba(0, 0, 0, 0.62);
       animation: splashLogoIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) both, splashFloat 4s ease-in-out 0.85s infinite;
-      will-change: transform, opacity;
     }
-    .splash-logo {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
+    .splash-logo { position: relative; z-index: 2; width: 100%; height: 100%; object-fit: cover; display: block; }
     .splash-fallback-svg {
-      width: 100%;
-      height: 100%;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      background: #ffffff;
-      color: #0b0c10;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      font-size: 1.25rem;
+      width: 100%; height: 100%; display: none; align-items: center; justify-content: center;
+      background: #ffffff; color: #0b0c10; font-weight: 700; letter-spacing: 0.14em; font-size: 1.25rem;
     }
     .splash-logo-wrap.is-fallback .splash-fallback-svg { display: flex; }
-    .splash-loading {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-      animation: splashFadeIn 0.7s ease 0.2s both;
-    }
-    .splash-loading-top {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      font-size: 0.76rem;
-      letter-spacing: 0.08em;
-      color: var(--ui-muted-color);
-    }
-    .splash-loading-left {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .splash-spinner {
-      width: 16px;
-      height: 16px;
-      border: 2px solid rgba(255, 255, 255, 0.18);
-      border-top-color: var(--arrow-color);
-      border-radius: 50%;
-      animation: spinBall 0.9s linear infinite;
-      flex-shrink: 0;
-    }
-    .splash-percent {
-      font-variant-numeric: tabular-nums;
-      font-weight: 600;
-      color: var(--ui-text-color);
-    }
-    .splash-progress-track {
-      width: 100%;
-      height: 4px;
-      border-radius: 999px;
-      overflow: hidden;
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid var(--glass-line-soft);
-    }
-    .splash-progress-fill {
-      width: 0%;
-      height: 100%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, var(--glass-line), var(--arrow-color));
-      transition: width 0.08s linear;
-    }
-    .splash-footer {
-      width: 100%;
-      max-width: 320px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      animation: splashFadeIn 0.8s ease 0.3s both;
-    }
-    .splash-credits {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-      padding-top: 14px;
-      border-top: 1px solid var(--glass-line-soft);
-    }
-    .splash-credits-label {
-      font-size: 0.66rem;
-      font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: 0.22em;
-      color: var(--ui-muted-color);
-      opacity: 0.82;
-    }
-    .splash-handles {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .splash-handle-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      padding: 4px 2px;
-      text-decoration: none;
-      color: var(--ui-text-color);
-      font-size: 0.84rem;
-      transition: opacity 0.2s ease, color 0.2s ease;
-    }
-    .splash-handle-row:hover { color: var(--chord-color); }
-    .splash-handle-net {
-      font-size: 0.72rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--ui-muted-color);
-    }
+    .splash-loading { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+    .splash-loading-top { width: 100%; display: flex; align-items: center; justify-content: space-between; font-size: 0.76rem; letter-spacing: 0.08em; color: var(--ui-muted-color); }
+    .splash-loading-left { display: inline-flex; align-items: center; gap: 8px; }
+    .splash-spinner { width: 16px; height: 16px; border: 2px solid rgba(255, 255, 255, 0.18); border-top-color: var(--arrow-color); border-radius: 50%; animation: spinBall 0.9s linear infinite; }
+    .splash-percent { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--ui-text-color); }
+    .splash-progress-track { width: 100%; height: 4px; border-radius: 999px; overflow: hidden; background: rgba(255, 255, 255, 0.12); border: 1px solid var(--glass-line-soft); }
+    .splash-progress-fill { width: 0%; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--glass-line), var(--arrow-color)); transition: width 0.08s linear; }
+    .splash-footer { width: 100%; max-width: 320px; display: flex; flex-direction: column; align-items: center; }
+    .splash-credits { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 10px; padding-top: 14px; border-top: 1px solid var(--glass-line-soft); }
+    .splash-credits-label { font-size: 0.66rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.22em; color: var(--ui-muted-color); opacity: 0.82; }
+    .splash-handles { width: 100%; display: flex; flex-direction: column; gap: 6px; }
+    .splash-handle-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 4px 2px; text-decoration: none; color: var(--ui-text-color); font-size: 0.84rem; }
+    .splash-handle-net { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ui-muted-color); }
     .splash-handle-value { font-weight: 500; letter-spacing: 0.02em; }
-    @keyframes splashLogoIn {
-      0% { opacity: 0; transform: translateY(16px) scale(0.94); }
-      100% { opacity: 1; transform: translateY(0) scale(1); }
-    }
-    @keyframes splashFloat {
-      0%, 100% { transform: translateY(0) scale(1); }
-      50% { transform: translateY(-5px) scale(1.012); }
-    }
-    @keyframes splashFadeIn {
-      0% { opacity: 0; transform: translateY(8px); }
-      100% { opacity: 1; transform: translateY(0); }
-    }
+    @keyframes splashLogoIn { 0% { opacity: 0; transform: translateY(16px) scale(0.94); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
+    @keyframes splashFloat { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-5px) scale(1.012); } }
     @keyframes spinBall { to { transform: rotate(360deg); } }
 
-    /* Shell híbrido PC + Celular */
-    #app-shell {
-      position: relative;
-      width: 100%;
-      max-width: 650px;
-      height: 100%;
-      display: flex;
-      padding-left: var(--safe-left);
-      padding-right: var(--safe-right);
-    }
-
-    #desktop-rail {
-      display: none;
-      width: 240px;
-      flex-shrink: 0;
-      flex-direction: column;
-      gap: 8px;
-      padding: 20px 14px;
-      border-right: 1px solid var(--glass-line-soft);
-      background: rgba(255, 255, 255, 0.015);
-    }
-    .rail-brand {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 4px 8px 14px;
-      border-bottom: 1px solid var(--glass-line-soft);
-      margin-bottom: 6px;
-    }
-    .rail-badge {
-      font-size: 0.68rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--ui-muted-color);
-      padding: 2px 7px;
-      border: 1px solid var(--glass-line-soft);
-      border-radius: 999px;
-    }
-    .rail-nav-btn {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      width: 100%;
-      padding: 11px 12px;
-      border-radius: 12px;
-      border: 1px solid transparent;
-      background: transparent;
-      color: var(--ui-text-color);
-      font-size: 0.9rem;
-      cursor: pointer;
-      text-align: left;
-      transition: background-color 0.16s ease, border-color 0.16s ease;
-    }
+    #app-shell { position: relative; width: 100%; max-width: 650px; height: 100%; display: flex; padding-left: var(--safe-left); padding-right: var(--safe-right); }
+    #desktop-rail { display: none; width: 240px; flex-shrink: 0; flex-direction: column; gap: 8px; padding: 20px 14px; border-right: 1px solid var(--glass-line-soft); background: rgba(255, 255, 255, 0.015); }
+    .rail-brand { display: flex; align-items: center; justify-content: space-between; padding: 4px 8px 14px; border-bottom: 1px solid var(--glass-line-soft); margin-bottom: 6px; }
+    .rail-badge { font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ui-muted-color); padding: 2px 7px; border: 1px solid var(--glass-line-soft); border-radius: 999px; }
+    .rail-nav-btn { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 11px 12px; border-radius: 12px; border: 1px solid transparent; background: transparent; color: var(--ui-text-color); font-size: 0.9rem; cursor: pointer; text-align: left; }
     .rail-nav-btn:hover { background: var(--glass-surface-hover); }
-    .rail-nav-btn.active {
-      background: var(--glass-surface-hover);
-      border-color: var(--accent-line);
-      color: var(--chord-color);
-      font-weight: 500;
-    }
-    .rail-count {
-      font-size: 0.76rem;
-      color: var(--ui-muted-color);
-      font-variant-numeric: tabular-nums;
-    }
+    .rail-nav-btn.active { background: var(--glass-surface-hover); border-color: var(--accent-line); color: var(--chord-color); font-weight: 500; }
+    .rail-count { font-size: 0.76rem; color: var(--ui-muted-color); font-variant-numeric: tabular-nums; }
     .rail-spacer { flex: 1; }
-    .rail-footer-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      padding-top: 10px;
-      border-top: 1px solid var(--glass-line-soft);
-    }
-    .rail-action-btn {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      width: 100%;
-      padding: 9px 12px;
-      border-radius: 11px;
-      border: 1px solid var(--glass-line-soft);
-      background: var(--glass-surface);
-      color: var(--ui-text-color);
-      font-size: 0.84rem;
-      cursor: pointer;
-      text-align: left;
-      transition: background-color 0.16s ease, border-color 0.16s ease;
-    }
+    .rail-footer-actions { display: flex; flex-direction: column; gap: 6px; padding-top: 10px; border-top: 1px solid var(--glass-line-soft); }
+    .rail-action-btn { display: flex; align-items: center; gap: 8px; width: 100%; padding: 9px 12px; border-radius: 11px; border: 1px solid var(--glass-line-soft); background: var(--glass-surface); color: var(--ui-text-color); font-size: 0.84rem; cursor: pointer; text-align: left; }
     .rail-action-btn:hover { background: var(--glass-surface-hover); border-color: var(--accent-line); }
 
     #app-container {
-      position: relative;
-      background: var(--glass-surface);
-      backdrop-filter: blur(14px) saturate(135%);
-      -webkit-backdrop-filter: blur(14px) saturate(135%);
-      width: 100%;
-      flex: 1;
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      border-left: 1px solid var(--glass-line-soft);
-      border-right: 1px solid var(--glass-line-soft);
-      min-width: 0;
+      position: relative; background: var(--glass-surface); backdrop-filter: blur(14px) saturate(135%); -webkit-backdrop-filter: blur(14px) saturate(135%);
+      width: 100%; flex: 1; height: 100%; display: flex; flex-direction: column; border-left: 1px solid var(--glass-line-soft); border-right: 1px solid var(--glass-line-soft); min-width: 0;
     }
 
     @media (min-width: 960px) {
-      #app-shell {
-        max-width: 1160px;
-        padding: 18px 24px;
-      }
-      #desktop-rail {
-        display: flex;
-        border-radius: 22px 0 0 22px;
-        border: 1px solid var(--glass-line-soft);
-        border-right: none;
-        background: rgba(10, 11, 16, 0.55);
-        backdrop-filter: blur(16px);
-      }
-      #app-container {
-        border-radius: 0 22px 22px 0;
-        border: 1px solid var(--glass-line-soft);
-      }
+      #app-shell { max-width: 1160px; padding: 18px 24px; }
+      #desktop-rail { display: flex; border-radius: 22px 0 0 22px; border: 1px solid var(--glass-line-soft); border-right: none; background: rgba(10, 11, 16, 0.55); backdrop-filter: blur(16px); }
+      #app-container { border-radius: 0 22px 22px 0; border: 1px solid var(--glass-line-soft); }
       #view-library .main-tabs { display: none; }
-      #lyrics-container.estante-two-cols #song-content {
-        column-count: 2;
-        column-gap: 36px;
-        column-rule: 1px solid var(--glass-line-soft);
-      }
-      #lyrics-container.estante-two-cols .song-title {
-        column-span: all;
-      }
+      #lyrics-container.estante-two-cols #song-content { column-count: 2; column-gap: 36px; column-rule: 1px solid var(--glass-line-soft); }
+      #lyrics-container.estante-two-cols .song-title { column-span: all; }
     }
 
-    header {
-      position: relative;
-      padding: calc(13px + var(--safe-top)) 16px 13px;
-      background: var(--glass-surface);
-      border-bottom: 1px solid var(--glass-line-soft);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      z-index: 20;
-    }
-    header h1 {
-      font-size: 1rem;
-      color: var(--ui-text-color);
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .header-title-group {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      min-width: 0;
-      flex: 1;
-    }
-    .key-pill {
-      display: inline-flex;
-      align-items: center;
-      padding: 3px 8px;
-      border-radius: 999px;
-      border: 1px solid var(--accent-line);
-      background: var(--glass-surface-hover);
-      color: var(--chord-color);
-      font-size: 0.74rem;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      white-space: nowrap;
-      font-variant-numeric: tabular-nums;
-    }
-    .brand-title {
-      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI Variable', 'Inter', 'Segoe UI', sans-serif;
-      display: inline-flex;
-      align-items: center;
-      font-size: 1.08rem;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      color: var(--ui-text-color);
-      overflow: hidden;
-      cursor: pointer;
-      user-select: none;
-    }
-    .brand-char {
-      display: inline-block;
-      opacity: 0;
-      transform: translateX(-18px);
-      clip-path: inset(0 100% 0 0);
-      will-change: transform, opacity, clip-path;
-    }
-    .brand-title.is-animating .brand-char {
-      animation: letterSlideIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-      animation-delay: calc(var(--i, 0) * 65ms);
-    }
-    .brand-title.is-settled .brand-char {
-      opacity: 1;
-      transform: translateX(0);
-      clip-path: inset(0 0 0 0);
-    }
+    header { position: relative; padding: calc(13px + var(--safe-top)) 16px 13px; background: var(--glass-surface); border-bottom: 1px solid var(--glass-line-soft); display: flex; align-items: center; justify-content: space-between; gap: 8px; z-index: 20; }
+    header h1 { font-size: 1rem; color: var(--ui-text-color); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .header-title-group { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; }
+    .key-pill { display: inline-flex; align-items: center; padding: 3px 8px; border-radius: 999px; border: 1px solid var(--accent-line); background: var(--glass-surface-hover); color: var(--chord-color); font-size: 0.74rem; font-weight: 600; white-space: nowrap; }
+    .brand-title { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI Variable', 'Inter', 'Segoe UI', sans-serif; display: inline-flex; align-items: center; font-size: 1.08rem; font-weight: 600; letter-spacing: 0.14em; color: var(--ui-text-color); overflow: hidden; cursor: pointer; user-select: none; }
+    .brand-char { display: inline-block; opacity: 0; transform: translateX(-18px); clip-path: inset(0 100% 0 0); }
+    .brand-title.is-animating .brand-char { animation: letterSlideIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards; animation-delay: calc(var(--i, 0) * 65ms); }
+    .brand-title.is-settled .brand-char { opacity: 1; transform: translateX(0); clip-path: inset(0 0 0 0); }
     .brand-char.space { width: 0.42em; }
     .brand-char.accent { color: var(--chord-color); font-weight: 700; }
-    @keyframes letterSlideIn {
-      0% { opacity: 0; transform: translateX(-18px); clip-path: inset(0 100% 0 0); }
-      100% { opacity: 1; transform: translateX(0); clip-path: inset(0 0 0 0); }
-    }
+    @keyframes letterSlideIn { 0% { opacity: 0; transform: translateX(-18px); clip-path: inset(0 100% 0 0); } 100% { opacity: 1; transform: translateX(0); clip-path: inset(0 0 0 0); } }
 
     .header-actions { display: flex; align-items: center; gap: 6px; }
     .settings-wrap { position: relative; }
-    .settings-menu {
-      position: absolute;
-      top: calc(100% + 8px);
-      right: 0;
-      min-width: 220px;
-      background: rgba(12, 12, 18, 0.94);
-      backdrop-filter: blur(18px);
-      border: 1px solid var(--glass-line);
-      border-radius: 16px;
-      padding: 6px;
-      display: none;
-      flex-direction: column;
-      gap: 3px;
-      z-index: 60;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
-    }
+    .settings-menu { position: absolute; top: calc(100% + 8px); right: 0; min-width: 220px; background: rgba(12, 12, 18, 0.94); backdrop-filter: blur(18px); border: 1px solid var(--glass-line); border-radius: 16px; padding: 6px; display: none; flex-direction: column; gap: 3px; z-index: 60; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55); }
     .settings-menu.open { display: flex; }
-    .settings-item {
-      background: transparent;
-      color: var(--ui-text-color);
-      border: none;
-      border-radius: 11px;
-      padding: 10px 12px;
-      text-align: left;
-      font-size: 0.88rem;
-      cursor: pointer;
-    }
+    .settings-item { background: transparent; color: var(--ui-text-color); border: none; border-radius: 11px; padding: 10px 12px; text-align: left; font-size: 0.88rem; cursor: pointer; }
     .settings-item:hover { background: var(--glass-surface-hover); color: var(--chord-color); }
     .settings-item.danger { color: #ff9f9f; }
 
     .main-tabs { display: flex; gap: 6px; padding: 8px 12px; border-bottom: 1px solid var(--glass-line-soft); }
-    .tab-btn {
-      flex: 1;
-      padding: 9px 10px;
-      background: transparent;
-      color: var(--ui-text-color);
-      opacity: 0.78;
-      border: 1px solid transparent;
-      border-radius: 999px;
-      font-size: 0.84rem;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-    .tab-btn.active {
-      opacity: 1;
-      color: var(--chord-color);
-      background: var(--glass-surface-hover);
-      border-color: var(--accent-line);
-    }
+    .tab-btn { flex: 1; padding: 9px 10px; background: transparent; color: var(--ui-text-color); opacity: 0.78; border: 1px solid transparent; border-radius: 999px; font-size: 0.84rem; cursor: pointer; white-space: nowrap; }
+    .tab-btn.active { opacity: 1; color: var(--chord-color); background: var(--glass-surface-hover); border-color: var(--accent-line); }
 
-    .icon-btn {
-      background: var(--glass-surface);
-      color: var(--ui-text-color);
-      border: 1px solid var(--glass-line);
-      padding: 8px 12px;
-      border-radius: 11px;
-      font-size: 0.86rem;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
-    }
+    .icon-btn { background: var(--glass-surface); color: var(--ui-text-color); border: 1px solid var(--glass-line); padding: 8px 12px; border-radius: 11px; font-size: 0.86rem; cursor: pointer; white-space: nowrap; }
     .icon-btn:hover { background: var(--glass-surface-hover); }
-    .icon-btn:active { transform: scale(0.96); }
     .icon-btn.compact { min-width: 38px; padding: 8px 10px; font-size: 1.02rem; font-weight: 600; line-height: 1; }
-    .icon-btn.compact svg {
-      display: block;
-      width: 17px;
-      height: 17px;
-    }
+    .icon-btn.compact svg { display: block; width: 17px; height: 17px; }
     .icon-btn.primary { background: var(--glass-surface-hover); border-color: var(--accent-line); }
     .icon-btn.active-toggle { background: var(--glass-surface-hover); border-color: var(--arrow-color); color: var(--chord-color); }
     .icon-btn.danger { color: #ff9f9f; border-color: rgba(248, 113, 113, 0.32); background: rgba(248, 113, 113, 0.08); }
-    .icon-btn.danger:hover { background: rgba(248, 113, 113, 0.18); }
 
     .view { flex: 1; display: none; flex-direction: column; overflow: hidden; }
     .view.active { display: flex; }
@@ -540,127 +188,24 @@
     .section-actions button { flex: 1 1 150px; }
     .section-label { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ui-muted-color); margin: 10px 0 10px; }
 
-    /* Busca inline acima da lista de pastas (PC e celular) */
-    .search-inline-wrap {
-      display: none;
-      flex-direction: column;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
+    .search-inline-wrap { display: none; flex-direction: column; gap: 8px; margin-bottom: 12px; }
     .search-inline-wrap.open { display: flex; }
-    .search-input {
-      width: 100%;
-      padding: 10px 14px;
-      border-radius: 13px;
-      border: 1px solid var(--accent-line);
-      background: rgba(14, 15, 22, 0.86);
-      color: var(--ui-text-color);
-      font-size: 0.92rem;
-      outline: none;
-    }
-    .search-input:focus { border-color: var(--arrow-color); }
-    .search-inline-results {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid var(--glass-line-soft);
-    }
-    .help-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      font-size: 0.88rem;
-      line-height: 1.5;
-      color: var(--ui-muted-color);
-    }
-    .help-item {
-      padding: 10px 12px;
-      border-radius: 12px;
-      border: 1px solid var(--glass-line-soft);
-      background: var(--glass-surface);
-    }
+    .search-input { width: 100%; padding: 10px 14px; border-radius: 13px; border: 1px solid var(--accent-line); background: rgba(14, 15, 22, 0.86); color: var(--ui-text-color); font-size: 0.92rem; outline: none; }
+    .search-inline-results { display: flex; flex-direction: column; gap: 6px; padding-bottom: 8px; border-bottom: 1px solid var(--glass-line-soft); }
+    .help-list { display: flex; flex-direction: column; gap: 10px; font-size: 0.88rem; line-height: 1.5; color: var(--ui-muted-color); }
+    .help-item { padding: 10px 12px; border-radius: 12px; border: 1px solid var(--glass-line-soft); background: var(--glass-surface); }
     .help-item strong { color: var(--ui-text-color); display: block; margin-bottom: 2px; }
 
-    /* FAB visível e centralizado no canto inferior direito no celular e no PC */
-    .fab-container {
-      position: fixed;
-      right: calc(16px + var(--safe-right));
-      bottom: calc(16px + var(--safe-bottom));
-      z-index: 950;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 10px;
-    }
-    @media (min-width: 960px) {
-      .fab-container {
-        right: calc(42px + var(--safe-right));
-        bottom: calc(34px + var(--safe-bottom));
-      }
-    }
-    .fab-menu {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 8px;
-      opacity: 0;
-      transform: translateY(12px) scale(0.92);
-      pointer-events: none;
-      transform-origin: bottom right;
-      transition: opacity 0.2s cubic-bezier(0.22, 1, 0.36, 1), transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
-    }
+    .fab-container { position: fixed; right: calc(16px + var(--safe-right)); bottom: calc(16px + var(--safe-bottom)); z-index: 950; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+    @media (min-width: 960px) { .fab-container { right: calc(42px + var(--safe-right)); bottom: calc(34px + var(--safe-bottom)); } }
+    .fab-menu { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; opacity: 0; transform: translateY(12px) scale(0.92); pointer-events: none; transition: opacity 0.2s ease, transform 0.24s ease; }
     .fab-container.open .fab-menu { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
-    .fab-option {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 16px;
-      border-radius: 999px;
-      background: rgba(16, 17, 25, 0.94);
-      backdrop-filter: blur(16px);
-      color: var(--ui-text-color);
-      border: 1px solid var(--accent-line);
-      font-size: 0.9rem;
-      font-weight: 500;
-      cursor: pointer;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
-    }
-    .fab-option:hover { background: var(--glass-surface-hover); border-color: var(--arrow-color); transform: translateX(-3px); }
-    .fab-main {
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      background: rgba(18, 19, 28, 0.96);
-      backdrop-filter: blur(16px);
-      color: var(--arrow-color);
-      border: 1px solid var(--accent-line);
-      font-size: 1.7rem;
-      font-weight: 400;
-      line-height: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.62);
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.18s ease, border-color 0.18s ease;
-    }
-    .fab-main:hover { background: var(--glass-surface-hover); border-color: var(--arrow-color); }
-    .fab-container.open .fab-main { transform: rotate(45deg); background: var(--glass-surface-hover); border-color: var(--arrow-color); }
+    .fab-option { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px; background: rgba(16, 17, 25, 0.94); backdrop-filter: blur(16px); color: var(--ui-text-color); border: 1px solid var(--accent-line); font-size: 0.9rem; font-weight: 500; cursor: pointer; }
+    .fab-main { width: 56px; height: 56px; border-radius: 50%; background: rgba(18, 19, 28, 0.96); backdrop-filter: blur(16px); color: var(--arrow-color); border: 1px solid var(--accent-line); font-size: 1.7rem; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+    .fab-container.open .fab-main { transform: rotate(45deg); }
 
-    .folder-card, .song-item {
-      background: var(--glass-surface);
-      border: 1px solid var(--glass-line);
-      border-radius: 16px;
-      padding: 13px 15px;
-      margin-bottom: 10px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-    }
+    .folder-card, .song-item { background: var(--glass-surface); border: 1px solid var(--glass-line); border-radius: 16px; padding: 13px 15px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
     .folder-card { cursor: pointer; }
-    .folder-card:hover, .song-item:hover { background: var(--glass-surface-hover); }
     .folder-info { flex: 1; min-width: 0; }
     .folder-name, .song-item-title { font-weight: 500; color: var(--ui-text-color); cursor: pointer; }
     .song-item-main { flex: 1; min-width: 0; cursor: pointer; }
@@ -669,188 +214,40 @@
     .song-item-actions { display: flex; gap: 5px; flex-wrap: wrap; justify-content: flex-end; }
     .empty-msg { text-align: center; color: var(--ui-muted-color); margin-top: 36px; line-height: 1.6; }
 
-    /* Player */
-    .controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      padding: 10px 14px;
-      border-bottom: 1px solid var(--glass-line-soft);
-      align-items: center;
-    }
-    .controls button, .controls select {
-      padding: 9px 10px;
-      font-size: 0.84rem;
-      cursor: pointer;
-      background: var(--glass-surface);
-      color: var(--ui-text-color);
-      border: 1px solid var(--accent-line);
-      border-radius: 11px;
-    }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 14px; border-bottom: 1px solid var(--glass-line-soft); align-items: center; }
+    .controls button, .controls select { padding: 9px 10px; font-size: 0.84rem; cursor: pointer; background: var(--glass-surface); color: var(--ui-text-color); border: 1px solid var(--accent-line); border-radius: 11px; }
     .controls .nav-btn { flex: 1 1 90px; }
-    .transpose-group {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 2px 6px;
-      border-radius: 12px;
-      border: 1px solid var(--glass-line);
-      background: rgba(255, 255, 255, 0.02);
-    }
-    .transpose-indicator {
-      min-width: 74px;
-      text-align: center;
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--chord-color);
-      cursor: pointer;
-      padding: 4px 6px;
-      border-radius: 8px;
-      font-variant-numeric: tabular-nums;
-    }
-    .transpose-indicator:hover { background: var(--glass-surface-hover); }
-    .controls button:disabled { opacity: 0.4; cursor: not-allowed; }
-    .scroll-progress-track {
-      width: 100%;
-      height: 3px;
-      background: rgba(255, 255, 255, 0.08);
-    }
-    .scroll-progress-fill {
-      width: 0%;
-      height: 100%;
-      background: var(--arrow-color);
-      transition: width 0.08s linear;
-    }
-    #lyrics-container {
-      flex: 1;
-      overflow-y: auto;
-      padding: 20px 20px calc(96px + var(--safe-bottom));
-    }
-    .song-title {
-      font-family: var(--song-font);
-      font-size: 1.38rem;
-      margin-bottom: 16px;
-      color: var(--ui-text-color);
-      border-bottom: 1px solid var(--accent-line);
-      padding-bottom: 10px;
-      text-align: center;
-    }
-    .lyrics {
-      white-space: pre-wrap;
-      font-family: var(--song-font);
-      font-size: var(--song-font-size);
-      line-height: 1.78;
-      color: var(--lyric-color);
-    }
+    .transpose-group { display: inline-flex; align-items: center; gap: 4px; padding: 2px 6px; border-radius: 12px; border: 1px solid var(--glass-line); }
+    .transpose-indicator { min-width: 74px; text-align: center; font-size: 0.8rem; font-weight: 600; color: var(--chord-color); cursor: pointer; padding: 4px 6px; }
+    .scroll-progress-track { width: 100%; height: 3px; background: rgba(255, 255, 255, 0.08); }
+    .scroll-progress-fill { width: 0%; height: 100%; background: var(--arrow-color); }
+    #lyrics-container { flex: 1; overflow-y: auto; padding: 20px 20px calc(96px + var(--safe-bottom)); }
+    .song-title { font-family: var(--song-font); font-size: 1.38rem; margin-bottom: 16px; color: var(--ui-text-color); border-bottom: 1px solid var(--accent-line); padding-bottom: 10px; text-align: center; }
+    .lyrics { white-space: pre-wrap; font-family: var(--song-font); font-size: var(--song-font-size); line-height: 1.78; color: var(--lyric-color); }
     .cifra { color: var(--chord-color); font-weight: 600; }
 
-    .status-banner {
-      display: none;
-      background: var(--glass-surface-hover);
-      color: var(--ui-text-color);
-      padding: 8px 14px;
-      font-size: 0.82rem;
-      border-bottom: 1px solid var(--accent-line);
-    }
+    .status-banner { display: none; background: var(--glass-surface-hover); color: var(--ui-text-color); padding: 8px 14px; font-size: 0.82rem; border-bottom: 1px solid var(--accent-line); }
     .status-banner.show { display: block; }
 
-    /* Toast */
-    #toast-container {
-      position: fixed;
-      left: 50%;
-      bottom: calc(22px + var(--safe-bottom));
-      transform: translateX(-50%);
-      z-index: 9600;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      pointer-events: none;
-    }
-    .toast-item {
-      padding: 10px 16px;
-      border-radius: 999px;
-      background: rgba(16, 17, 25, 0.94);
-      border: 1px solid var(--accent-line);
-      color: var(--ui-text-color);
-      font-size: 0.84rem;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
-    }
+    #toast-container { position: fixed; left: 50%; bottom: calc(22px + var(--safe-bottom)); transform: translateX(-50%); z-index: 9600; display: flex; flex-direction: column; gap: 8px; pointer-events: none; }
+    .toast-item { padding: 10px 16px; border-radius: 999px; background: rgba(16, 17, 25, 0.94); border: 1px solid var(--accent-line); color: var(--ui-text-color); font-size: 0.84rem; }
 
-    /* Modais */
-    .modal-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.56);
-      backdrop-filter: blur(6px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 1000;
-    }
+    .modal-overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.56); backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 1000; }
     .modal-overlay.open { display: flex; }
-    .modal {
-      background: rgba(14, 14, 20, 0.97);
-      backdrop-filter: blur(18px);
-      border: 1px solid var(--glass-line);
-      border-radius: 20px;
-      width: 100%;
-      max-width: 540px;
-      max-height: 90dvh;
-      overflow-y: auto;
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
+    .modal { background: rgba(14, 14, 20, 0.97); border: 1px solid var(--glass-line); border-radius: 20px; width: 100%; max-width: 540px; max-height: 90dvh; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 10px; }
     .modal.confirm-modal { max-width: 390px; }
     .modal h2 { font-size: 1.12rem; color: var(--ui-text-color); }
     .modal-message { font-size: 0.92rem; line-height: 1.55; color: var(--ui-muted-color); }
     .modal label { font-size: 0.84rem; color: var(--ui-muted-color); }
-    .modal input, .modal select, .modal textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 12px;
-      border: 1px solid var(--glass-line);
-      background: rgba(18, 19, 28, 0.96);
-      color: #ffffff;
-      font-size: 0.95rem;
-    }
-    .modal select { color-scheme: dark; cursor: pointer; }
+    .modal input, .modal select, .modal textarea { width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--glass-line); background: rgba(18, 19, 28, 0.96); color: #ffffff; font-size: 0.95rem; }
     .modal textarea { min-height: 160px; font-family: var(--song-font); resize: vertical; }
     .modal-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; margin-top: 6px; }
     .color-palette, .font-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-    .color-option, .font-option {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 9px 11px;
-      border-radius: 12px;
-      border: 1px solid var(--glass-line);
-      background: var(--glass-surface);
-      color: var(--ui-text-color);
-      font-size: 0.88rem;
-      cursor: pointer;
-    }
+    .color-option, .font-option { display: flex; align-items: center; gap: 10px; padding: 9px 11px; border-radius: 12px; border: 1px solid var(--glass-line); background: var(--glass-surface); color: var(--ui-text-color); font-size: 0.88rem; cursor: pointer; }
     .color-option.active, .font-option.active { border-color: var(--arrow-color); background: var(--glass-surface-hover); }
-    .color-swatch { width: 16px; height: 16px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.28); flex-shrink: 0; }
-    .color-preview {
-      background: var(--glass-surface);
-      border: 1px solid var(--glass-line);
-      border-radius: 12px;
-      padding: 12px 14px;
-      font-family: var(--song-font);
-      white-space: pre-wrap;
-      color: var(--lyric-color);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
+    .color-swatch { width: 16px; height: 16px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.28); }
+    .color-preview { background: var(--glass-surface); border: 1px solid var(--glass-line); border-radius: 12px; padding: 12px 14px; font-family: var(--song-font); white-space: pre-wrap; color: var(--lyric-color); display: flex; justify-content: space-between; align-items: center; }
     .color-preview-arrow { color: var(--arrow-color); font-size: 1.35rem; font-weight: 600; }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation: none !important; transition: none !important; }
-    }
   </style>
 </head>
 <body>
@@ -858,46 +255,29 @@
   <span>Nova versão disponível</span>
   <button id="btn-sw-reload" class="icon-btn primary" type="button">Atualizar</button>
 </div>
-
 <div id="toast-container" aria-live="polite"></div>
 
 <div id="splash-screen">
   <div class="splash-top-spacer"></div>
   <div class="splash-center">
     <div id="splash-logo-wrap" class="splash-logo-wrap">
-      <img
-        id="splash-img"
-        src="./Logo_TF_Cifras_512x512.png"
-        alt="TF Cifras"
-        class="splash-logo"
-      >
+      <img id="splash-img" src="./Logo_TF_Cifras_512x512.png" alt="TF Cifras" class="splash-logo">
       <div class="splash-fallback-svg" aria-hidden="true">TF CIFRAS</div>
     </div>
-    <div class="splash-loading" aria-live="polite">
+    <div class="splash-loading">
       <div class="splash-loading-top">
-        <span class="splash-loading-left">
-          <span class="splash-spinner" aria-hidden="true"></span>
-          <span>Preparando biblioteca...</span>
-        </span>
+        <span class="splash-loading-left"><span class="splash-spinner"></span><span>Preparando biblioteca...</span></span>
         <span id="splash-percent" class="splash-percent">0%</span>
       </div>
-      <div class="splash-progress-track">
-        <div id="splash-progress-fill" class="splash-progress-fill"></div>
-      </div>
+      <div class="splash-progress-track"><div id="splash-progress-fill" class="splash-progress-fill"></div></div>
     </div>
   </div>
   <div class="splash-footer">
     <div class="splash-credits">
       <span class="splash-credits-label">Desenvolvido por</span>
       <div class="splash-handles">
-        <a class="splash-handle-row" href="https://x.com/ferreiraav7" target="_blank" rel="noopener noreferrer" data-splash-link>
-          <span class="splash-handle-net">X · Twitter</span>
-          <span class="splash-handle-value">@ferreiraav7</span>
-        </a>
-        <a class="splash-handle-row" href="https://www.tiktok.com/@ferreiraav7" target="_blank" rel="noopener noreferrer" data-splash-link>
-          <span class="splash-handle-net">TikTok</span>
-          <span class="splash-handle-value">@ferreiraav7</span>
-        </a>
+        <a class="splash-handle-row" href="https://x.com/ferreiraav7" target="_blank" rel="noopener noreferrer" data-splash-link><span class="splash-handle-net">X · Twitter</span><span class="splash-handle-value">@ferreiraav7</span></a>
+        <a class="splash-handle-row" href="https://www.tiktok.com/@ferreiraav7" target="_blank" rel="noopener noreferrer" data-splash-link><span class="splash-handle-net">TikTok</span><span class="splash-handle-value">@ferreiraav7</span></a>
       </div>
     </div>
   </div>
@@ -909,20 +289,12 @@
       <span class="brand-title is-settled">TF <span class="brand-char accent is-settled" style="opacity:1;transform:none;clip-path:none;">CIFRAS</span></span>
       <span class="rail-badge">PWA</span>
     </div>
-    <button id="rail-pastas" class="rail-nav-btn active" type="button">
-      <span>Pastas</span>
-      <span id="rail-count-pastas" class="rail-count">0</span>
-    </button>
-    <button id="rail-recentes" class="rail-nav-btn" type="button">
-      <span>Recentes</span>
-      <span id="rail-count-recentes" class="rail-count">0</span>
-    </button>
-    <button id="rail-fila" class="rail-nav-btn" type="button">
-      <span>Fila</span>
-      <span id="rail-count-fila" class="rail-count">0</span>
-    </button>
+    <button id="rail-pastas" class="rail-nav-btn active" type="button"><span>Pastas</span><span id="rail-count-pastas" class="rail-count">0</span></button>
+    <button id="rail-recentes" class="rail-nav-btn" type="button"><span>Recentes</span><span id="rail-count-recentes" class="rail-count">0</span></button>
+    <button id="rail-fila" class="rail-nav-btn" type="button"><span>Fila</span><span id="rail-count-fila" class="rail-count">0</span></button>
     <div class="rail-spacer"></div>
     <div class="rail-footer-actions">
+      <button id="rail-nuvem" class="rail-action-btn" type="button">☁ Conta e nuvem</button>
       <button id="rail-exportar" class="rail-action-btn" type="button">☁↑ Exportar backup</button>
       <button id="rail-importar" class="rail-action-btn" type="button">☁↓ Importar backup</button>
       <button id="rail-ajuda" class="rail-action-btn" type="button">? Ajuda e atalhos</button>
@@ -937,14 +309,12 @@
         <h1 id="brand-title" class="brand-title" title="Clique para repetir a animação"></h1>
         <div class="header-actions">
           <button id="btn-buscar-topo" class="icon-btn compact" type="button" aria-label="Buscar" title="Buscar (⌘K)">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="11" cy="11" r="7"></circle>
-              <line x1="20" y1="20" x2="16.65" y2="16.65"></line>
-            </svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><line x1="20" y1="20" x2="16.65" y2="16.65"></line></svg>
           </button>
           <div class="settings-wrap">
             <button id="btn-configuracoes" class="icon-btn compact" type="button" aria-label="Configurações" title="Configurações">⚙</button>
             <div id="settings-menu" class="settings-menu">
+              <button id="btn-conta-nuvem" class="settings-item" type="button">Conta e nuvem</button>
               <button id="btn-cores-lib" class="settings-item" type="button">Cores e fontes</button>
               <button id="btn-exportar" class="settings-item" type="button">☁↑ Exportar backup</button>
               <button id="btn-importar" class="settings-item" type="button">☁↓ Importar backup</button>
@@ -967,26 +337,22 @@
         <div id="folders-list"></div>
       </div>
       <div id="panel-recentes" class="scroll-area" style="display:none">
-        <div class="section-actions">
-          <button id="btn-limpar-recentes" class="icon-btn danger" type="button">Limpar Recentes</button>
-        </div>
+        <div class="section-actions"><button id="btn-limpar-recentes" class="icon-btn danger" type="button">Limpar Recentes</button></div>
         <div id="recents-list"></div>
       </div>
       <div id="panel-fila" class="scroll-area" style="display:none">
-        <div class="section-actions">
-          <button id="btn-limpar-fila" class="icon-btn danger" type="button">Limpar Fila</button>
-        </div>
+        <div class="section-actions"><button id="btn-limpar-fila" class="icon-btn danger" type="button">Limpar Fila</button></div>
         <div id="queue-list"></div>
       </div>
     </div>
 
     <div id="view-folder" class="view">
       <header>
-        <button id="btn-voltar-pastas" class="icon-btn compact" type="button" aria-label="Voltar" title="Voltar">←</button>
+        <button id="btn-voltar-pastas" class="icon-btn compact" type="button">←</button>
         <h1 id="current-folder-title">Pasta</h1>
         <div class="header-actions">
           <div class="settings-wrap">
-            <button id="btn-acoes-pasta" class="icon-btn compact" type="button" aria-label="Configurações da pasta" title="Configurações da pasta">⋮</button>
+            <button id="btn-acoes-pasta" class="icon-btn compact" type="button">⋮</button>
             <div id="folder-menu" class="settings-menu">
               <button id="btn-cores-pasta" class="settings-item" type="button">Cores e fontes</button>
               <button id="btn-excluir-pasta-atual" class="settings-item danger" type="button">Excluir pasta</button>
@@ -995,10 +361,7 @@
         </div>
       </header>
       <div class="scroll-area">
-        <div id="subfolders-section" style="display:none">
-          <div class="section-label">Subpastas</div>
-          <div id="subfolders-list"></div>
-        </div>
+        <div id="subfolders-section" style="display:none"><div class="section-label">Subpastas</div><div id="subfolders-list"></div></div>
         <div class="section-label">Cifras</div>
         <div id="songs-list"></div>
       </div>
@@ -1006,61 +369,73 @@
 
     <div id="view-player" class="view">
       <header>
-        <button id="btn-voltar-lista" class="icon-btn compact" type="button" aria-label="Voltar" title="Voltar">←</button>
-        <div class="header-title-group">
-          <h1 id="player-folder-name">Cifra</h1>
-          <span id="player-key-pill" class="key-pill">Tom —</span>
-        </div>
+        <button id="btn-voltar-lista" class="icon-btn compact" type="button">←</button>
+        <div class="header-title-group"><h1 id="player-folder-name">Cifra</h1><span id="player-key-pill" class="key-pill">Tom —</span></div>
         <div class="header-actions">
-          <button id="btn-fila-player" class="icon-btn compact" type="button" title="Adicionar/remover da fila" aria-label="Fila">☰</button>
+          <button id="btn-fila-player" class="icon-btn compact" type="button">☰</button>
           <button id="btn-mover-player" class="icon-btn" type="button">Mover</button>
         </div>
       </header>
       <div class="controls">
         <button id="prevBtn" class="nav-btn" type="button">Anterior</button>
         <button id="nextBtn" class="nav-btn" type="button">Próxima</button>
-        <div class="transpose-group" aria-label="Transposição de tom">
-          <button id="btn-tom-menos" class="compact" type="button" title="Baixar meio tom">−½</button>
-          <span id="transpose-indicator" class="transpose-indicator" title="Clique para voltar ao tom original">Orig</span>
-          <button id="btn-tom-mais" class="compact" type="button" title="Subir meio tom">+½</button>
+        <div class="transpose-group">
+          <button id="btn-tom-menos" class="compact" type="button">−½</button>
+          <span id="transpose-indicator" class="transpose-indicator">Orig</span>
+          <button id="btn-tom-mais" class="compact" type="button">+½</button>
         </div>
-        <button id="btn-enarmonia" class="compact" type="button" title="Alternar sustenidos/bemóis">♯/♭</button>
-        <button id="btn-fonte-menos" class="compact" type="button" title="Diminuir fonte">A−</button>
-        <button id="btn-fonte-mais" class="compact" type="button" title="Aumentar fonte">A+</button>
+        <button id="btn-enarmonia" class="compact" type="button">♯/♭</button>
+        <button id="btn-fonte-menos" class="compact" type="button">A−</button>
+        <button id="btn-fonte-mais" class="compact" type="button">A+</button>
         <button id="btn-auto-scroll" type="button">Rolar</button>
-        <select id="select-scroll-speed" title="Velocidade da rolagem">
+        <select id="select-scroll-speed">
           <option value="0.5">0.5x</option>
           <option value="1" selected>1x</option>
           <option value="1.5">1.5x</option>
           <option value="2">2x</option>
           <option value="3">3x</option>
         </select>
-        <button id="btn-wakelock" type="button" title="Manter tela ativa">Tela</button>
-        <button id="btn-colunas" type="button" title="Modo estante 2 colunas">2 Col</button>
+        <button id="btn-wakelock" type="button">Tela</button>
+        <button id="btn-colunas" type="button">2 Col</button>
       </div>
-      <div class="scroll-progress-track">
-        <div id="scroll-progress-fill" class="scroll-progress-fill"></div>
-      </div>
-      <div id="lyrics-container">
-        <div id="song-content">
-          <h2 id="titulo" class="song-title"></h2>
-          <pre id="letra" class="lyrics"></pre>
-        </div>
-      </div>
+      <div class="scroll-progress-track"><div id="scroll-progress-fill" class="scroll-progress-fill"></div></div>
+      <div id="lyrics-container"><div id="song-content"><h2 id="titulo" class="song-title"></h2><pre id="letra" class="lyrics"></pre></div></div>
     </div>
 
     <div id="fab-container" class="fab-container">
       <div id="fab-menu" class="fab-menu" role="menu">
-        <button id="fab-nova-cifra" class="fab-option" type="button" role="menuitem">Adicionar cifra</button>
-        <button id="fab-nova-pasta" class="fab-option" type="button" role="menuitem">Criar nova pasta</button>
-        <button id="fab-nova-subpasta" class="fab-option" type="button" role="menuitem" style="display:none">Criar subpasta</button>
+        <button id="fab-nova-cifra" class="fab-option" type="button">Adicionar cifra</button>
+        <button id="fab-nova-pasta" class="fab-option" type="button">Criar nova pasta</button>
+        <button id="fab-nova-subpasta" class="fab-option" type="button" style="display:none">Criar subpasta</button>
       </div>
-      <button id="fab-main" class="fab-main" type="button" aria-label="Adicionar" aria-expanded="false" title="Adicionar">+</button>
+      <button id="fab-main" class="fab-main" type="button" aria-label="Adicionar">+</button>
     </div>
   </div>
 </div>
 
-<!-- Modais -->
+<!-- Modal Conta e Nuvem (Supabase) -->
+<div id="modal-nuvem" class="modal-overlay">
+  <div class="modal">
+    <h2>Conta e Nuvem</h2>
+    <p id="cloud-status-text" class="modal-message">Modo local ativo. Configure o Supabase para sincronizar entre PC e celular.</p>
+    <label for="cloud-url">Supabase URL</label>
+    <input type="url" id="cloud-url" placeholder="https://SEU-PROJETO.supabase.co">
+    <label for="cloud-key">Supabase Anon Key</label>
+    <input type="text" id="cloud-key" placeholder="eyJhbGciOi...">
+    <label for="cloud-email">E-mail</label>
+    <input type="email" id="cloud-email" placeholder="voce@exemplo.com">
+    <label for="cloud-password">Senha</label>
+    <input type="password" id="cloud-password" placeholder="••••••••">
+    <div class="modal-actions">
+      <button id="btn-cloud-sair" class="icon-btn danger" type="button">Sair</button>
+      <button id="btn-cloud-baixar" class="icon-btn" type="button">Baixar nuvem</button>
+      <button id="btn-cloud-entrar" class="icon-btn primary" type="button">Entrar / Cadastrar</button>
+      <button id="btn-fechar-nuvem" class="icon-btn" type="button">Fechar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Outros Modais -->
 <div id="modal-cores" class="modal-overlay">
   <div class="modal">
     <h2>Cores e Fontes</h2>
@@ -1070,43 +445,25 @@
     <label>Cores do Fundo</label><div id="palette-fundo" class="color-palette"></div>
     <label>Cores dos Contornos</label><div id="palette-contorno" class="color-palette"></div>
     <label>Cores das Setas</label><div id="palette-tema" class="color-palette"></div>
-    <div class="color-preview">
-      <div><span class="cifra">D7(9)   B7(9-)   Em7(5-)   A7(5+)</span>
-Eis-me aqui, Senhor</div>
-      <span class="color-preview-arrow">›</span>
-    </div>
-    <div class="modal-actions">
-      <button id="btn-resetar-cores" class="icon-btn" type="button">Padrão</button>
-      <button id="btn-fechar-cores" class="icon-btn primary" type="button">Concluir</button>
-    </div>
+    <div class="color-preview"><div><span class="cifra">D7(9)   B7(9-)   Em7(5-)   A7(5+)</span>\nEis-me aqui, Senhor</div><span class="color-preview-arrow">›</span></div>
+    <div class="modal-actions"><button id="btn-resetar-cores" class="icon-btn" type="button">Padrão</button><button id="btn-fechar-cores" class="icon-btn primary" type="button">Concluir</button></div>
   </div>
 </div>
 
 <div id="modal-pasta" class="modal-overlay">
   <div class="modal">
     <h2 id="modal-pasta-titulo">Criar Nova Pasta</h2>
-    <label for="input-pasta-nome">Nome</label>
-    <input type="text" id="input-pasta-nome">
-    <div id="pasta-pai-row" style="display:none">
-      <label for="select-pasta-pai">Pasta pai</label>
-      <select id="select-pasta-pai"></select>
-    </div>
-    <div class="modal-actions">
-      <button id="btn-cancelar-pasta" class="icon-btn" type="button">Cancelar</button>
-      <button id="btn-criar-pasta" class="icon-btn primary" type="button">Criar</button>
-    </div>
+    <label for="input-pasta-nome">Nome</label><input type="text" id="input-pasta-nome">
+    <div class="modal-actions"><button id="btn-cancelar-pasta" class="icon-btn" type="button">Cancelar</button><button id="btn-criar-pasta" class="icon-btn primary" type="button">Criar</button></div>
   </div>
 </div>
 
 <div id="modal-musica" class="modal-overlay">
   <div class="modal">
     <h2 id="modal-musica-titulo">Adicionar Cifra</h2>
-    <label for="input-musica-titulo">Título</label>
-    <input type="text" id="input-musica-titulo">
-    <label for="select-musica-pasta">Pasta</label>
-    <select id="select-musica-pasta"></select>
-    <label for="input-musica-conteudo">Cifra e Letra (suporta [C]ChordPro e colagem livre)</label>
-    <textarea id="input-musica-conteudo"></textarea>
+    <label for="input-musica-titulo">Título</label><input type="text" id="input-musica-titulo">
+    <label for="select-musica-pasta">Pasta</label><select id="select-musica-pasta"></select>
+    <label for="input-musica-conteudo">Cifra e Letra</label><textarea id="input-musica-conteudo"></textarea>
     <div class="modal-actions">
       <button id="btn-normalizar-cifra" class="icon-btn" type="button">Normalizar cifra</button>
       <button id="btn-cancelar-musica" class="icon-btn" type="button">Cancelar</button>
@@ -1118,12 +475,8 @@ Eis-me aqui, Senhor</div>
 <div id="modal-mover" class="modal-overlay">
   <div class="modal">
     <h2>Mover Cifra</h2>
-    <label for="select-mover-pasta">Nova pasta</label>
-    <select id="select-mover-pasta"></select>
-    <div class="modal-actions">
-      <button id="btn-cancelar-mover" class="icon-btn" type="button">Cancelar</button>
-      <button id="btn-confirmar-mover" class="icon-btn primary" type="button">Mover</button>
-    </div>
+    <label for="select-mover-pasta">Nova pasta</label><select id="select-mover-pasta"></select>
+    <div class="modal-actions"><button id="btn-cancelar-mover" class="icon-btn" type="button">Cancelar</button><button id="btn-confirmar-mover" class="icon-btn primary" type="button">Mover</button></div>
   </div>
 </div>
 
@@ -1131,10 +484,7 @@ Eis-me aqui, Senhor</div>
   <div class="modal confirm-modal">
     <h2 id="confirm-titulo">Tem certeza?</h2>
     <p id="confirm-mensagem" class="modal-message"></p>
-    <div class="modal-actions">
-      <button id="btn-confirm-cancelar" class="icon-btn" type="button">Cancelar</button>
-      <button id="btn-confirm-acao" class="icon-btn danger" type="button">Excluir</button>
-    </div>
+    <div class="modal-actions"><button id="btn-confirm-cancelar" class="icon-btn" type="button">Cancelar</button><button id="btn-confirm-acao" class="icon-btn danger" type="button">Excluir</button></div>
   </div>
 </div>
 
@@ -1144,254 +494,248 @@ Eis-me aqui, Senhor</div>
     <div class="help-list">
       <div class="help-item"><strong>Navegação</strong>Pastas, Recentes e Fila ficam na barra lateral no PC e no topo no celular.</div>
       <div class="help-item"><strong>Busca rápida</strong>Clique na lupa para pesquisar pastas, cifras, tons ou trechos acima da lista.</div>
-      <div class="help-item"><strong>Player e transposição</strong>Ajuste o tom (−½ / +½), sustenidos/bemóis (♯/♭), tamanho da fonte (A−/A+), rolagem automática, Wake Lock e 2 colunas.</div>
-      <div class="help-item"><strong>Backup</strong>Exporte e importe sua biblioteca em JSON pelas configurações (ou rodapé lateral no PC).</div>
-      <div class="help-item"><strong>Atalhos no PC</strong>⌘K / Ctrl+K abre a busca · ← / → troca de cifra · Espaço inicia/pausa a rolagem · Esc fecha menus e modais.</div>
+      <div class="help-item"><strong>Conta e nuvem</strong>Entre com seu e-mail e senha do Supabase para sincronizar automaticamente sem JSON.</div>
+      <div class="help-item"><strong>Atalhos no PC</strong>⌘K / Ctrl+K abre a busca · ← / → troca de cifra · Espaço inicia/pausa a rolagem · Esc fecha menus.</div>
     </div>
-    <div class="modal-actions">
-      <button id="btn-fechar-ajuda" class="icon-btn primary" type="button">Entendi</button>
-    </div>
+    <div class="modal-actions"><button id="btn-fechar-ajuda" class="icon-btn primary" type="button">Entendi</button></div>
   </div>
 </div>
+
+<script type="module">
+  import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+
+  const CLOUD_CFG_KEY = 'tf_cifras_supabase_cfg_v1';
+  let supabaseClient = null;
+  let pushTimer = null;
+
+  function getCloudCfg() {
+    try { return JSON.parse(localStorage.getItem(CLOUD_CFG_KEY) || '{}'); } catch (_) { return {}; }
+  }
+  function saveCloudCfg(cfg) {
+    try { localStorage.setItem(CLOUD_CFG_KEY, JSON.stringify(cfg)); } catch (_) {}
+  }
+  function initClient(url, key) {
+    if (!url || !key) { supabaseClient = null; return null; }
+    supabaseClient = createClient(url, key);
+    return supabaseClient;
+  }
+
+  function updateCloudUiStatus(text) {
+    const el = document.getElementById('cloud-status-text');
+    if (el) el.textContent = text;
+  }
+
+  window.tfOpenCloudModal = async function () {
+    const cfg = getCloudCfg();
+    document.getElementById('cloud-url').value = cfg.url || '';
+    document.getElementById('cloud-key').value = cfg.key || '';
+    document.getElementById('cloud-email').value = cfg.email || '';
+    const client = initClient(cfg.url, cfg.key);
+    if (client) {
+      const { data } = await client.auth.getUser();
+      updateCloudUiStatus(data && data.user ? `Conectado como ${data.user.email}` : 'Pronto para entrar.');
+    } else {
+      updateCloudUiStatus('Modo local ativo. Informe URL e Anon Key do Supabase.');
+    }
+    document.getElementById('modal-nuvem').classList.add('open');
+  };
+
+  window.tfScheduleCloudPush = function (getDb, notify) {
+    if (!supabaseClient) return;
+    clearTimeout(pushTimer);
+    pushTimer = setTimeout(async () => {
+      try {
+        const { data } = await supabaseClient.auth.getUser();
+        if (!data || !data.user) return;
+        const { error } = await supabaseClient.from('tf_libraries').upsert({
+          user_id: data.user.id,
+          payload: getDb(),
+          updated_at: new Date().toISOString()
+        }, { onConflict: 'user_id' });
+        if (error) throw error;
+        if (notify) notify('Salvo na nuvem');
+      } catch (_) {
+        if (notify) notify('Offline (salvo local)');
+      }
+    }, 800);
+  };
+
+  document.getElementById('btn-fechar-nuvem').onclick = () => document.getElementById('modal-nuvem').classList.remove('open');
+
+  document.getElementById('btn-cloud-entrar').onclick = async () => {
+    const url = document.getElementById('cloud-url').value.trim();
+    const key = document.getElementById('cloud-key').value.trim();
+    const email = document.getElementById('cloud-email').value.trim();
+    const password = document.getElementById('cloud-password').value;
+    if (!url || !key || !email || !password) { updateCloudUiStatus('Preencha URL, Key, e-mail e senha.'); return; }
+    saveCloudCfg({ url, key, email });
+    const client = initClient(url, key);
+    updateCloudUiStatus('Autenticando...');
+    let res = await client.auth.signInWithPassword({ email, password });
+    if (res.error) res = await client.auth.signUp({ email, password });
+    if (res.error) { updateCloudUiStatus(res.error.message); return; }
+    const user = res.data.user;
+    const { data: row } = await client.from('tf_libraries').select('payload').eq('user_id', user.id).maybeSingle();
+    if (row && row.payload && Array.isArray(row.payload.pastas)) {
+      window.tfApplyCloudDb(row.payload);
+      updateCloudUiStatus(`Conectado como ${user.email} (biblioteca carregada).`);
+    } else {
+      await client.from('tf_libraries').upsert({ user_id: user.id, payload: window.tfGetDb(), updated_at: new Date().toISOString() }, { onConflict: 'user_id' });
+      updateCloudUiStatus(`Conectado como ${user.email} (nuvem inicializada).`);
+    }
+  };
+
+  document.getElementById('btn-cloud-baixar').onclick = async () => {
+    if (!supabaseClient) { updateCloudUiStatus('Configure o Supabase primeiro.'); return; }
+    const { data: auth } = await supabaseClient.auth.getUser();
+    if (!auth || !auth.user) { updateCloudUiStatus('Entre na conta primeiro.'); return; }
+    const { data: row, error } = await supabaseClient.from('tf_libraries').select('payload').eq('user_id', auth.user.id).maybeSingle();
+    if (error) { updateCloudUiStatus(error.message); return; }
+    if (row && row.payload) { window.tfApplyCloudDb(row.payload); updateCloudUiStatus('Biblioteca baixada da nuvem.'); }
+  };
+
+  document.getElementById('btn-cloud-sair').onclick = async () => {
+    if (supabaseClient) await supabaseClient.auth.signOut();
+    updateCloudUiStatus('Sessão encerrada (modo local ativo).');
+  };
+
+  const bootCfg = getCloudCfg();
+  if (bootCfg.url && bootCfg.key) {
+    const client = initClient(bootCfg.url, bootCfg.key);
+    client.auth.getUser().then(async ({ data }) => {
+      if (data && data.user) {
+        const { data: row } = await client.from('tf_libraries').select('payload').eq('user_id', data.user.id).maybeSingle();
+        if (row && row.payload && Array.isArray(row.payload.pastas)) window.tfApplyCloudDb(row.payload);
+      }
+    }).catch(() => {});
+  }
+</script>
 
 <script>
   (function () {
     'use strict';
-
     var STORAGE_KEY = 'biblioteca_cifras_missa_v16';
-
-    var CORES_LETRA = [
-      { id: 'branco', nome: 'Branco', hex: '#ffffff' },
-      { id: 'cinza', nome: 'Cinza claro', hex: '#cbd5e1' }
-    ];
-
+    var CORES_LETRA = [{ id: 'branco', nome: 'Branco', hex: '#ffffff' }, { id: 'cinza', nome: 'Cinza claro', hex: '#cbd5e1' }];
     var CORES_CIFRA = [
-      { id: 'branco', nome: 'Branco', hex: '#ffffff' },
-      { id: 'cinza', nome: 'Cinza claro', hex: '#cbd5e1' },
-      { id: 'amarelo', nome: 'Amarelo', hex: '#ffd43b' },
-      { id: 'azul', nome: 'Azul', hex: '#60a5fa' },
-      { id: 'laranja', nome: 'Laranja', hex: '#ff8c00' }
+      { id: 'branco', nome: 'Branco', hex: '#ffffff' }, { id: 'cinza', nome: 'Cinza claro', hex: '#cbd5e1' },
+      { id: 'amarelo', nome: 'Amarelo', hex: '#ffd43b' }, { id: 'azul', nome: 'Azul', hex: '#60a5fa' }, { id: 'laranja', nome: 'Laranja', hex: '#ff8c00' }
     ];
-
     var FUNDOS = [
-      { id: 'cristal', nome: 'Bem translúcido', hex: '#ffffff', base: '#060609', glow1: 'rgba(255, 255, 255, 0.10)', glow2: 'rgba(255, 255, 255, 0.05)', glow3: 'rgba(255, 255, 255, 0.07)', surface: 'rgba(255, 255, 255, 0.03)', hover: 'rgba(255, 255, 255, 0.08)' },
-      { id: 'branco', nome: 'Branco névoa', hex: '#f8fafc', base: '#0a0c10', glow1: 'rgba(248, 250, 252, 0.18)', glow2: 'rgba(226, 232, 240, 0.12)', glow3: 'rgba(248, 250, 252, 0.14)', surface: 'rgba(255, 255, 255, 0.09)', hover: 'rgba(255, 255, 255, 0.17)' },
-      { id: 'ambar', nome: 'Âmbar suave', hex: '#ff8c00', base: '#0d0702', glow1: 'rgba(255, 140, 0, 0.24)', glow2: 'rgba(255, 168, 52, 0.14)', glow3: 'rgba(234, 88, 12, 0.18)', surface: 'rgba(255, 140, 0, 0.08)', hover: 'rgba(255, 140, 0, 0.16)' },
-      { id: 'safira', nome: 'Safira', hex: '#60a5fa', base: '#030812', glow1: 'rgba(59, 130, 246, 0.24)', glow2: 'rgba(96, 165, 250, 0.14)', glow3: 'rgba(37, 99, 235, 0.18)', surface: 'rgba(59, 130, 246, 0.09)', hover: 'rgba(59, 130, 246, 0.18)' }
+      { id: 'cristal', nome: 'Bem translúcido', hex: '#ffffff', base: '#060609', glow1: 'rgba(255,255,255,0.10)', glow2: 'rgba(255,255,255,0.05)', glow3: 'rgba(255,255,255,0.07)', surface: 'rgba(255,255,255,0.03)', hover: 'rgba(255,255,255,0.08)' },
+      { id: 'branco', nome: 'Branco névoa', hex: '#f8fafc', base: '#0a0c10', glow1: 'rgba(248,250,252,0.18)', glow2: 'rgba(226,232,240,0.12)', glow3: 'rgba(248,250,252,0.14)', surface: 'rgba(255,255,255,0.09)', hover: 'rgba(255,255,255,0.17)' },
+      { id: 'ambar', nome: 'Âmbar suave', hex: '#ff8c00', base: '#0d0702', glow1: 'rgba(255,140,0,0.24)', glow2: 'rgba(255,168,52,0.14)', glow3: 'rgba(234,88,12,0.18)', surface: 'rgba(255,140,0,0.08)', hover: 'rgba(255,140,0,0.16)' },
+      { id: 'safira', nome: 'Safira', hex: '#60a5fa', base: '#030812', glow1: 'rgba(59,130,246,0.24)', glow2: 'rgba(96,165,250,0.14)', glow3: 'rgba(37,99,235,0.18)', surface: 'rgba(59,130,246,0.09)', hover: 'rgba(59,130,246,0.18)' }
     ];
-
     var CONTORNOS = [
       { id: 'branco', nome: 'Branco', hex: '#ffffff', line: 'rgba(255,255,255,0.24)', soft: 'rgba(255,255,255,0.12)', accent: 'rgba(255,255,255,0.42)' },
       { id: 'cinza', nome: 'Cinza claro', hex: '#cbd5e1', line: 'rgba(203,213,225,0.28)', soft: 'rgba(203,213,225,0.13)', accent: 'rgba(226,232,240,0.48)' },
       { id: 'safira', nome: 'Safira', hex: '#60a5fa', line: 'rgba(96,165,250,0.35)', soft: 'rgba(96,165,250,0.16)', accent: 'rgba(96,165,250,0.6)' },
       { id: 'esmeralda', nome: 'Esmeralda', hex: '#34d399', line: 'rgba(52,211,153,0.35)', soft: 'rgba(52,211,153,0.16)', accent: 'rgba(52,211,153,0.6)' }
     ];
-
-    var SETAS = [
-      { id: 'branco', nome: 'Branca', hex: '#ffffff', arrow: '#ffffff' }
-    ];
-
+    var SETAS = [{ id: 'branco', nome: 'Branca', hex: '#ffffff', arrow: '#ffffff' }];
     var FONTES = [
       { id: 'moderna', nome: 'Moderna', stack: "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', sans-serif" },
       { id: 'mono', nome: 'Monoespaçada', stack: "Consolas, 'Courier New', monospace" }
     ];
-
     var DADOS_PADRAO = {
       pastas: [
-        { id: 'entrada', nome: 'Entrada', parentId: null },
-        { id: 'penitencial', nome: 'Ato Penitencial', parentId: null },
-        { id: 'gloria', nome: 'Glória', parentId: null },
-        { id: 'salmo', nome: 'Salmo', parentId: null },
-        { id: 'aclamacao', nome: 'Aclamação', parentId: null },
-        { id: 'ofertorio', nome: 'Ofertório', parentId: null },
-        { id: 'comunhao', nome: 'Comunhão', parentId: null },
-        { id: 'pos-comunhao', nome: 'Pós-Comunhão', parentId: null },
-        { id: 'final', nome: 'Final', parentId: null },
-        { id: 'adoracao', nome: 'Adoração', parentId: null },
-        { id: 'mpb', nome: 'MPB', parentId: null }
+        { id: 'entrada', nome: 'Entrada', parentId: null }, { id: 'penitencial', nome: 'Ato Penitencial', parentId: null },
+        { id: 'gloria', nome: 'Glória', parentId: null }, { id: 'salmo', nome: 'Salmo', parentId: null },
+        { id: 'aclamacao', nome: 'Aclamação', parentId: null }, { id: 'ofertorio', nome: 'Ofertório', parentId: null },
+        { id: 'comunhao', nome: 'Comunhão', parentId: null }, { id: 'pos-comunhao', nome: 'Pós-Comunhão', parentId: null },
+        { id: 'final', nome: 'Final', parentId: null }, { id: 'adoracao', nome: 'Adoração', parentId: null }, { id: 'mpb', nome: 'MPB', parentId: null }
       ],
-      musicas: [],
-      recentes: [],
-      fila: [],
-      cores: { letra: 'branco', cifra: 'cinza' },
-      fonte: 'moderna',
-      fundo: 'cristal',
-      contorno: 'branco',
-      tema: 'branco',
-      fontSizeRem: 1.05,
-      preferFlats: false,
-      twoCols: false
+      musicas: [], recentes: [], fila: [],
+      cores: { letra: 'branco', cifra: 'cinza' }, fonte: 'moderna', fundo: 'cristal', contorno: 'branco', tema: 'branco',
+      fontSizeRem: 1.05, preferFlats: false, twoCols: false
     };
 
     function clonarPadrao() { return JSON.parse(JSON.stringify(DADOS_PADRAO)); }
-
-    var db = clonarPadrao();
-    var pastaAtualId = null;
-    var musicaAtualId = null;
-    var musicaParaMoverId = null;
-    var musicaEditandoId = null;
-    var abaAtual = 'pastas';
-    var modoCriacaoPasta = 'pasta';
-    var acaoConfirmacaoPendente = null;
-    var semitonsAtual = 0;
-    var scrollRafId = null;
-    var scrollLastTs = 0;
-    var wakeLockSentinel = null;
-    var pendingWorker = null;
-
-    var splashFechado = false;
-    var splashTimerId = null;
-    var marcaSettleTimer = null;
-    var marcaLoopTimer = null;
-
-    function esc(s) {
-      return String(s || '').replace(/[&<>"']/g, function (c) {
-        return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
-      });
+    function mesclarPastasPadrao(pastas) {
+      var lista = Array.isArray(pastas) ? pastas.slice() : [];
+      var ids = {}; lista.forEach(function (p) { if (p && p.id) ids[p.id] = true; });
+      DADOS_PADRAO.pastas.forEach(function (p) { if (!ids[p.id]) lista.push(Object.assign({}, p)); });
+      return lista;
+    }
+    function carregarDados() {
+      try {
+        var raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+        if (!raw || !Array.isArray(raw.pastas)) return clonarPadrao();
+        var d = Object.assign(clonarPadrao(), raw);
+        d.pastas = mesclarPastasPadrao(raw.pastas);
+        return d;
+      } catch (e) { return clonarPadrao(); }
     }
 
+    var db = carregarDados();
+    var pastaAtualId = null, musicaAtualId = null, musicaParaMoverId = null, musicaEditandoId = null;
+    var abaAtual = 'pastas', modoCriacaoPasta = 'pasta', acaoConfirmacaoPendente = null;
+    var semitonsAtual = 0, scrollRafId = null, scrollLastTs = 0, wakeLockSentinel = null, pendingWorker = null;
+    var splashFechado = false, splashTimerId = null, marcaSettleTimer = null, marcaLoopTimer = null;
+
+    window.tfGetDb = function () { return db; };
+    window.tfApplyCloudDb = function (payload) {
+      db = Object.assign(clonarPadrao(), payload);
+      db.pastas = mesclarPastasPadrao(payload.pastas);
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(db)); } catch (_) {}
+      aplicarCores(); renderizarBiblioteca(); renderizarFila(); renderizarRecentes();
+      toast('Sincronizado com a nuvem');
+    };
+
+    function esc(s) { return String(s || '').replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
     function toast(msg) {
-      var box = document.getElementById('toast-container');
-      if (!box) return;
-      var el = document.createElement('div');
-      el.className = 'toast-item';
-      el.textContent = msg;
-      box.appendChild(el);
-      setTimeout(function () {
-        if (el.parentNode) el.parentNode.removeChild(el);
-      }, 2200);
+      var box = document.getElementById('toast-container'); if (!box) return;
+      var el = document.createElement('div'); el.className = 'toast-item'; el.textContent = msg; box.appendChild(el);
+      setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 2200);
     }
-
-    function mostrarAviso(msg) {
-      var el = document.getElementById('status-banner');
-      if (!el) return;
-      el.textContent = msg;
-      el.className = 'status-banner show';
-    }
-
+    function mostrarAviso(msg) { var el = document.getElementById('status-banner'); if (el) { el.textContent = msg; el.className = 'status-banner show'; } }
     function abrirConfirmacao(opcoes) {
       acaoConfirmacaoPendente = opcoes.onConfirm || null;
       document.getElementById('confirm-titulo').textContent = opcoes.titulo || 'Tem certeza?';
       document.getElementById('confirm-mensagem').textContent = opcoes.mensagem || 'Essa ação não pode ser desfeita.';
-      var btnAcao = document.getElementById('btn-confirm-acao');
-      btnAcao.textContent = opcoes.textoBotao || 'Excluir';
-      btnAcao.className = 'icon-btn ' + (opcoes.perigoso === false ? 'primary' : 'danger');
+      var btn = document.getElementById('btn-confirm-acao');
+      btn.textContent = opcoes.textoBotao || 'Excluir';
+      btn.className = 'icon-btn ' + (opcoes.perigoso === false ? 'primary' : 'danger');
       document.getElementById('modal-confirmar').classList.add('open');
     }
-
-    function fecharConfirmacao() {
-      acaoConfirmacaoPendente = null;
-      document.getElementById('modal-confirmar').classList.remove('open');
-    }
-
+    function fecharConfirmacao() { acaoConfirmacaoPendente = null; document.getElementById('modal-confirmar').classList.remove('open'); }
     function salvarDados() {
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(db)); } catch (e) {}
+      if (typeof window.tfScheduleCloudPush === 'function') window.tfScheduleCloudPush(function () { return db; }, toast);
     }
-
-    function mesclarPastasPadrao(pastasSalvas) {
-      var base = [], ids = {};
-      if (Array.isArray(pastasSalvas)) {
-        pastasSalvas.forEach(function (p) {
-          if (!p || !p.id) return;
-          ids[p.id] = true;
-          base.push({ id: p.id, nome: String(p.nome || '').trim(), parentId: p.parentId || null });
-        });
-      }
-      DADOS_PADRAO.pastas.forEach(function (padrao) {
-        if (!ids[padrao.id]) {
-          ids[padrao.id] = true;
-          base.push({ id: padrao.id, nome: padrao.nome, parentId: null });
-        }
-      });
-      return base;
-    }
-
-    function carregarDados() {
-      try {
-        var texto = localStorage.getItem(STORAGE_KEY);
-        if (!texto) return clonarPadrao();
-        var raw = JSON.parse(texto);
-        if (!raw || !Array.isArray(raw.pastas) || !Array.isArray(raw.musicas)) return clonarPadrao();
-        var merged = Object.assign(clonarPadrao(), raw);
-        merged.pastas = mesclarPastasPadrao(raw.pastas);
-        merged.fila = Array.isArray(raw.fila) ? raw.fila : [];
-        merged.recentes = Array.isArray(raw.recentes) ? raw.recentes : [];
-        merged.cores = Object.assign({ letra: 'branco', cifra: 'cinza' }, raw.cores || {});
-        if (!CORES_LETRA.some(function (c) { return c.id === merged.cores.letra; })) merged.cores.letra = 'branco';
-        if (!CORES_CIFRA.some(function (c) { return c.id === merged.cores.cifra; })) merged.cores.cifra = 'cinza';
-        if (!FUNDOS.some(function (f) { return f.id === merged.fundo; })) merged.fundo = 'cristal';
-        if (!CONTORNOS.some(function (c) { return c.id === merged.contorno; })) merged.contorno = 'branco';
-        if (!FONTES.some(function (f) { return f.id === merged.fonte; })) merged.fonte = 'moderna';
-        merged.tema = 'branco';
-        return merged;
-      } catch (e) {
-        return clonarPadrao();
-      }
-    }
-
-    function findById(arr, id, fb) {
-      return arr.find(function (x) { return x.id === id; }) || fb;
-    }
+    function findById(arr, id, fb) { return arr.find(function (x) { return x.id === id; }) || fb; }
 
     function aplicarCores() {
       var letra = findById(CORES_LETRA, db.cores.letra, CORES_LETRA[0]).hex;
       var cifra = findById(CORES_CIFRA, db.cores.cifra, CORES_CIFRA[1]).hex;
       var fundo = findById(FUNDOS, db.fundo, FUNDOS[0]);
       var contorno = findById(CONTORNOS, db.contorno, CONTORNOS[0]);
-      var seta = SETAS[0];
       var fonte = findById(FONTES, db.fonte, FONTES[0]).stack;
       var r = document.documentElement.style;
-      r.setProperty('--lyric-color', letra);
-      r.setProperty('--ui-text-color', letra);
+      r.setProperty('--lyric-color', letra); r.setProperty('--ui-text-color', letra);
       r.setProperty('--ui-muted-color', letra === '#ffffff' ? '#cbd5e1' : letra);
-      r.setProperty('--chord-color', cifra);
-      r.setProperty('--bg-base', fundo.base);
-      r.setProperty('--bg-glow-1', fundo.glow1);
-      r.setProperty('--bg-glow-2', fundo.glow2);
-      r.setProperty('--bg-glow-3', fundo.glow3);
-      r.setProperty('--glass-surface', fundo.surface);
-      r.setProperty('--glass-surface-hover', fundo.hover);
-      r.setProperty('--glass-line', contorno.line);
-      r.setProperty('--glass-line-soft', contorno.soft);
-      r.setProperty('--accent-line', contorno.accent);
-      r.setProperty('--arrow-color', seta.arrow);
-      r.setProperty('--accent', seta.arrow);
-      r.setProperty('--song-font', fonte);
-      r.setProperty('--song-font-size', (db.fontSizeRem || 1.05) + 'rem');
-
-      var lyricsEl = document.getElementById('lyrics-container');
-      if (lyricsEl) lyricsEl.classList.toggle('estante-two-cols', !!db.twoCols);
-      var btnCol = document.getElementById('btn-colunas');
-      if (btnCol) btnCol.classList.toggle('active-toggle', !!db.twoCols);
-      var btnEn = document.getElementById('btn-enarmonia');
-      if (btnEn) btnEn.classList.toggle('active-toggle', !!db.preferFlats);
-
+      r.setProperty('--chord-color', cifra); r.setProperty('--bg-base', fundo.base);
+      r.setProperty('--bg-glow-1', fundo.glow1); r.setProperty('--bg-glow-2', fundo.glow2); r.setProperty('--bg-glow-3', fundo.glow3);
+      r.setProperty('--glass-surface', fundo.surface); r.setProperty('--glass-surface-hover', fundo.hover);
+      r.setProperty('--glass-line', contorno.line); r.setProperty('--glass-line-soft', contorno.soft); r.setProperty('--accent-line', contorno.accent);
+      r.setProperty('--arrow-color', '#ffffff'); r.setProperty('--accent', '#ffffff');
+      r.setProperty('--song-font', fonte); r.setProperty('--song-font-size', (db.fontSizeRem || 1.05) + 'rem');
+      var lyricsEl = document.getElementById('lyrics-container'); if (lyricsEl) lyricsEl.classList.toggle('estante-two-cols', !!db.twoCols);
+      var btnCol = document.getElementById('btn-colunas'); if (btnCol) btnCol.classList.toggle('active-toggle', !!db.twoCols);
+      var btnEn = document.getElementById('btn-enarmonia'); if (btnEn) btnEn.classList.toggle('active-toggle', !!db.preferFlats);
       renderPaletas();
     }
-
     function renderLista(id, items, getActive, onSelect, showSwatch) {
-      var el = document.getElementById(id);
-      if (!el) return;
-      el.innerHTML = '';
+      var el = document.getElementById(id); if (!el) return; el.innerHTML = '';
       items.forEach(function (it) {
-        var b = document.createElement('button');
-        b.type = 'button';
+        var b = document.createElement('button'); b.type = 'button';
         b.className = (showSwatch ? 'color-option' : 'font-option') + (getActive() === it.id ? ' active' : '');
-        if (showSwatch) {
-          b.innerHTML = '<span class="color-swatch" style="background:' + it.hex + '"></span><span>' + esc(it.nome) + '</span>';
-        } else {
-          b.style.fontFamily = it.stack;
-          b.textContent = it.nome;
-        }
-        b.onclick = function () {
-          onSelect(it.id);
-          salvarDados();
-          aplicarCores();
-        };
+        b.innerHTML = showSwatch ? '<span class="color-swatch" style="background:' + it.hex + '"></span><span>' + esc(it.nome) + '</span>' : esc(it.nome);
+        if (!showSwatch) b.style.fontFamily = it.stack;
+        b.onclick = function () { onSelect(it.id); salvarDados(); aplicarCores(); };
         el.appendChild(b);
       });
     }
-
     function renderPaletas() {
       renderLista('palette-fonte', FONTES, function () { return db.fonte; }, function (v) { db.fonte = v; }, false);
       renderLista('palette-letra', CORES_LETRA, function () { return db.cores.letra; }, function (v) { db.cores.letra = v; }, true);
@@ -1403,139 +747,67 @@ Eis-me aqui, Senhor</div>
 
     var SHARP_NOTES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
     var FLAT_NOTES  = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'Gb', 'G', 'Ab', 'A', 'Bb', 'B'];
-    var NOTE_TO_PC = {
-      'C': 0, 'B#': 0, 'C#': 1, 'DB': 1, '♯': 1, 'D': 2, 'D#': 3, 'EB': 3,
-      'E': 4, 'FB': 4, 'F': 5, 'E#': 5, 'F#': 6, 'GB': 6, 'G': 7, 'G#': 8,
-      'AB': 8, 'A': 9, 'A#': 10, 'BB': 10, 'B': 11, 'CB': 11
-    };
-
-    function pcToNote(pc, useFlats) {
-      var idx = ((pc % 12) + 12) % 12;
-      return useFlats ? FLAT_NOTES[idx] : SHARP_NOTES[idx];
-    }
-
+    var NOTE_TO_PC = { 'C': 0, 'B#': 0, 'C#': 1, 'DB': 1, '♯': 1, 'D': 2, 'D#': 3, 'EB': 3, 'E': 4, 'FB': 4, 'F': 5, 'E#': 5, 'F#': 6, 'GB': 6, 'G': 7, 'G#': 8, 'AB': 8, 'A': 9, 'A#': 10, 'BB': 10, 'B': 11, 'CB': 11 };
     function transporNota(nota, semitons, useFlats) {
       var key = String(nota || '').replace(/♯/g, '#').replace(/♭/g, 'b').toUpperCase();
       if (!(key in NOTE_TO_PC)) return nota;
-      return pcToNote(NOTE_TO_PC[key] + semitons, useFlats);
+      var idx = (((NOTE_TO_PC[key] + semitons) % 12) + 12) % 12;
+      return useFlats ? FLAT_NOTES[idx] : SHARP_NOTES[idx];
     }
-
     function transporAcorde(acorde, semitons, useFlats) {
       if (!semitons && !useFlats) return acorde;
-      return String(acorde).replace(/(^|\/)([A-GH])([#b♯♭]?)/g, function (match, prefix, root, acc) {
-        var note = (root === 'H' ? 'B' : root) + (acc || '');
-        return prefix + transporNota(note, semitons, useFlats);
+      return String(acorde).replace(/(^|\/)([A-GH])([#b♯♭]?)/g, function (m, pre, root, acc) {
+        return pre + transporNota((root === 'H' ? 'B' : root) + (acc || ''), semitons, useFlats);
       });
     }
-
     function detectarTom(conteudo, semitons, useFlats) {
-      var txt = String(conteudo || '');
-      var matches = txt.match(/\b([A-G](?:#|b|♯|♭)?)(m(?!aj)|maj|7|M7|dim|aug|sus)?\b/g);
-      if (!matches || !matches.length) return '—';
-      var m = matches[0].match(/^([A-G](?:#|b|♯|♭)?)(m(?!aj))?/);
-      if (!m) return '—';
-      return transporNota(m[1], semitons || 0, !!useFlats) + (m[2] ? 'm' : '');
+      var matches = String(conteudo || '').match(/\b([A-G](?:#|b|♯|♭)?)(m(?!aj))?\b/);
+      if (!matches) return '—';
+      return transporNota(matches[1], semitons || 0, !!useFlats) + (matches[2] ? 'm' : '');
     }
-
-    function normalizarChordPro(texto) {
-      return String(texto || '').replace(/\[([^\]]+)\]/g, '$1 ');
-    }
+    function normalizarChordPro(texto) { return String(texto || '').replace(/\[([^\]]+)\]/g, '$1 '); }
 
     function prepararMarca() {
-      var el = document.getElementById('brand-title');
-      if (!el) return;
-      el.innerHTML = '';
+      var el = document.getElementById('brand-title'); if (!el) return; el.innerHTML = '';
       'TF CIFRAS'.split('').forEach(function (ch, i) {
-        var s = document.createElement('span');
-        s.className = 'brand-char' + (ch === ' ' ? ' space' : (i >= 3 ? ' accent' : ''));
-        s.style.setProperty('--i', String(i));
-        if (ch !== ' ') s.textContent = ch;
-        el.appendChild(s);
+        var s = document.createElement('span'); s.className = 'brand-char' + (ch === ' ' ? ' space' : (i >= 3 ? ' accent' : ''));
+        s.style.setProperty('--i', String(i)); if (ch !== ' ') s.textContent = ch; el.appendChild(s);
       });
     }
-
     function animarMarca() {
-      var el = document.getElementById('brand-title');
-      if (!el) return;
+      var el = document.getElementById('brand-title'); if (!el) return;
       if (!el.childNodes.length) prepararMarca();
-      clearTimeout(marcaSettleTimer);
-      el.classList.remove('is-animating', 'is-settled');
-      void el.offsetWidth;
-      el.classList.add('is-animating');
-      marcaSettleTimer = setTimeout(function () {
-        el.classList.remove('is-animating');
-        el.classList.add('is-settled');
-      }, 1250);
+      clearTimeout(marcaSettleTimer); el.classList.remove('is-animating', 'is-settled'); void el.offsetWidth; el.classList.add('is-animating');
+      marcaSettleTimer = setTimeout(function () { el.classList.remove('is-animating'); el.classList.add('is-settled'); }, 1250);
     }
-
     function iniciarLoopMarca() {
       clearInterval(marcaLoopTimer);
       marcaLoopTimer = setInterval(function () {
-        var viewLib = document.getElementById('view-library');
-        if (splashFechado && viewLib && viewLib.classList.contains('active')) animarMarca();
+        var v = document.getElementById('view-library');
+        if (splashFechado && v && v.classList.contains('active')) animarMarca();
       }, 7000);
     }
 
     function atualizarContadoresRail() {
-      var pCount = db.pastas.filter(function (p) { return !p.parentId; }).length;
-      var qCount = (db.fila || []).length;
-      var rCount = (db.recentes || []).length;
-      var elP = document.getElementById('rail-count-pastas');
-      var elQ = document.getElementById('rail-count-fila');
-      var elR = document.getElementById('rail-count-recentes');
-      if (elP) elP.textContent = String(pCount);
-      if (elQ) elQ.textContent = String(qCount);
-      if (elR) elR.textContent = String(rCount);
+      document.getElementById('rail-count-pastas').textContent = String(db.pastas.filter(function (p) { return !p.parentId; }).length);
+      document.getElementById('rail-count-recentes').textContent = String((db.recentes || []).length);
+      document.getElementById('rail-count-fila').textContent = String((db.fila || []).length);
     }
-
     function atualizarFabContexto(telaId) {
-      var btnSub = document.getElementById('fab-nova-subpasta');
-      if (!btnSub) return;
+      var btnSub = document.getElementById('fab-nova-subpasta'); if (!btnSub) return;
       if (telaId !== 'view-folder' || !pastaAtualId) { btnSub.style.display = 'none'; return; }
-      var pastaAtual = db.pastas.find(function (p) { return p.id === pastaAtualId; });
-      btnSub.style.display = (pastaAtual && !pastaAtual.parentId) ? 'inline-flex' : 'none';
+      var p = db.pastas.find(function (x) { return x.id === pastaAtualId; });
+      btnSub.style.display = (p && !p.parentId) ? 'inline-flex' : 'none';
     }
-
-    function fecharFab() {
-      var fab = document.getElementById('fab-container');
-      var btn = document.getElementById('fab-main');
-      if (fab) fab.classList.remove('open');
-      if (btn) btn.setAttribute('aria-expanded', 'false');
-    }
-    function alternarFab() {
-      var fab = document.getElementById('fab-container');
-      var btn = document.getElementById('fab-main');
-      if (!fab) return;
-      var aberto = fab.classList.toggle('open');
-      if (btn) btn.setAttribute('aria-expanded', aberto ? 'true' : 'false');
-    }
-    function fecharMenus() {
-      document.querySelectorAll('.settings-menu').forEach(function (m) { m.classList.remove('open'); });
-      fecharFab();
-    }
-    function fecharModais() {
-      musicaEditandoId = null;
-      acaoConfirmacaoPendente = null;
-      document.querySelectorAll('.modal-overlay').forEach(function (m) { m.classList.remove('open'); });
-    }
-    function pararAutoScroll() {
-      if (scrollRafId) { cancelAnimationFrame(scrollRafId); scrollRafId = null; }
-      scrollLastTs = 0;
-      var btn = document.getElementById('btn-auto-scroll');
-      if (btn) { btn.textContent = 'Rolar'; btn.classList.remove('active-toggle'); }
-    }
+    function fecharFab() { var f = document.getElementById('fab-container'); if (f) f.classList.remove('open'); }
+    function fecharMenus() { document.querySelectorAll('.settings-menu').forEach(function (m) { m.classList.remove('open'); }); fecharFab(); }
+    function fecharModais() { musicaEditandoId = null; acaoConfirmacaoPendente = null; document.querySelectorAll('.modal-overlay').forEach(function (m) { m.classList.remove('open'); }); }
+    function pararAutoScroll() { if (scrollRafId) cancelAnimationFrame(scrollRafId); scrollRafId = null; scrollLastTs = 0; var b = document.getElementById('btn-auto-scroll'); if (b) { b.textContent = 'Rolar'; b.classList.remove('active-toggle'); } }
     function trocarTela(id) {
-      fecharMenus();
-      if (id !== 'view-player') pararAutoScroll();
-      document.querySelectorAll('.view').forEach(function (v) {
-        if (v.id === 'view-library' || v.id === 'view-folder' || v.id === 'view-player') {
-          v.classList.toggle('active', v.id === id);
-        }
-      });
-      var fab = document.getElementById('fab-container');
-      if (fab) fab.style.display = (id === 'view-player') ? 'none' : 'flex';
-      atualizarFabContexto(id);
-      atualizarContadoresRail();
+      fecharMenus(); if (id !== 'view-player') pararAutoScroll();
+      document.querySelectorAll('.view').forEach(function (v) { if (['view-library', 'view-folder', 'view-player'].indexOf(v.id) >= 0) v.classList.toggle('active', v.id === id); });
+      document.getElementById('fab-container').style.display = (id === 'view-player') ? 'none' : 'flex';
+      atualizarFabContexto(id); atualizarContadoresRail();
       if (id === 'view-library' && splashFechado) animarMarca();
     }
 
@@ -1544,179 +816,88 @@ Eis-me aqui, Senhor</div>
       db.pastas.filter(function (p) { return p.parentId === pid; }).forEach(function (f) { total += contarCifras(f.id); });
       return total;
     }
-
     function criarCardPasta(p) {
-      var d = document.createElement('div');
-      d.className = 'folder-card';
+      var d = document.createElement('div'); d.className = 'folder-card';
       d.innerHTML = '<div class="folder-info"><span class="folder-name">' + esc(p.nome) + '</span><span class="folder-count">' + contarCifras(p.id) + ' cifra(s)</span></div><span class="folder-arrow">›</span>';
-      d.onclick = function () { abrirPasta(p.id); };
-      return d;
+      d.onclick = function () { abrirPasta(p.id); }; return d;
     }
-
     function renderizarBiblioteca() {
-      var list = document.getElementById('folders-list');
-      if (!list) return;
-      list.innerHTML = '';
-      db.pastas.filter(function (p) { return !p.parentId; }).forEach(function (p) {
-        list.appendChild(criarCardPasta(p));
-      });
+      var list = document.getElementById('folders-list'); list.innerHTML = '';
+      db.pastas.filter(function (p) { return !p.parentId; }).forEach(function (p) { list.appendChild(criarCardPasta(p)); });
       atualizarContadoresRail();
     }
 
     function toggleFila(musicaId) {
       db.fila = db.fila || [];
       var idx = db.fila.indexOf(musicaId);
-      if (idx >= 0) { db.fila.splice(idx, 1); toast('Removido da fila'); }
-      else { db.fila.push(musicaId); toast('Adicionado à fila'); }
+      if (idx >= 0) { db.fila.splice(idx, 1); toast('Removido da fila'); } else { db.fila.push(musicaId); toast('Adicionado à fila'); }
       salvarDados(); atualizarContadoresRail(); atualizarBotaoFilaPlayer();
       if (abaAtual === 'fila') renderizarFila();
     }
-
     function atualizarBotaoFilaPlayer() {
       var btn = document.getElementById('btn-fila-player');
-      if (!btn || !musicaAtualId) return;
-      btn.classList.toggle('active-toggle', (db.fila || []).indexOf(musicaAtualId) >= 0);
+      if (btn && musicaAtualId) btn.classList.toggle('active-toggle', (db.fila || []).indexOf(musicaAtualId) >= 0);
     }
-
     function renderizarFila() {
-      var list = document.getElementById('queue-list');
-      if (!list) return;
-      list.innerHTML = '';
+      var list = document.getElementById('queue-list'); list.innerHTML = '';
       var ids = db.fila || [];
-      if (!ids.length) {
-        list.innerHTML = '<div class="empty-msg">Nenhuma cifra na fila. Use o botão ☰ na lista ou no player para montar sua sequência.</div>';
-        return;
-      }
+      if (!ids.length) { list.innerHTML = '<div class="empty-msg">Nenhuma cifra na fila.</div>'; return; }
       ids.forEach(function (id, idx) {
-        var m = db.musicas.find(function (x) { return x.id === id; });
-        if (!m) return;
-        var tom = detectarTom(m.conteudo, 0, !!db.preferFlats);
-        var d = document.createElement('div');
-        d.className = 'song-item';
-        d.innerHTML =
-          '<div class="song-item-main"><div class="song-item-title">' + (idx + 1) + '. ' + esc(m.titulo) + '</div><span class="song-meta">Tom: ' + esc(tom) + '</span></div>' +
-          '<div class="song-item-actions">' +
-            '<button class="icon-btn compact" type="button" title="Subir">↑</button>' +
-            '<button class="icon-btn compact" type="button" title="Descer">↓</button>' +
-            '<button class="icon-btn danger" type="button">✕</button>' +
-          '</div>';
+        var m = db.musicas.find(function (x) { return x.id === id; }); if (!m) return;
+        var d = document.createElement('div'); d.className = 'song-item';
+        d.innerHTML = '<div class="song-item-main"><div class="song-item-title">' + (idx + 1) + '. ' + esc(m.titulo) + '</div><span class="song-meta">Tom: ' + esc(detectarTom(m.conteudo, 0, !!db.preferFlats)) + '</span></div>' +
+          '<div class="song-item-actions"><button class="icon-btn compact" type="button">↑</button><button class="icon-btn compact" type="button">↓</button><button class="icon-btn danger" type="button">✕</button></div>';
         d.querySelector('.song-item-main').onclick = function () { abrirPlayer(m.id); };
         var btns = d.querySelectorAll('button');
-        btns[0].onclick = function () {
-          if (idx === 0) return;
-          var tmp = db.fila[idx - 1]; db.fila[idx - 1] = db.fila[idx]; db.fila[idx] = tmp;
-          salvarDados(); renderizarFila();
-        };
-        btns[1].onclick = function () {
-          if (idx >= db.fila.length - 1) return;
-          var tmp = db.fila[idx + 1]; db.fila[idx + 1] = db.fila[idx]; db.fila[idx] = tmp;
-          salvarDados(); renderizarFila();
-        };
-        btns[2].onclick = function () {
-          db.fila.splice(idx, 1);
-          salvarDados(); atualizarContadoresRail(); renderizarFila();
-        };
+        btns[0].onclick = function () { if (idx > 0) { var t = db.fila[idx - 1]; db.fila[idx - 1] = db.fila[idx]; db.fila[idx] = t; salvarDados(); renderizarFila(); } };
+        btns[1].onclick = function () { if (idx < db.fila.length - 1) { var t = db.fila[idx + 1]; db.fila[idx + 1] = db.fila[idx]; db.fila[idx] = t; salvarDados(); renderizarFila(); } };
+        btns[2].onclick = function () { db.fila.splice(idx, 1); salvarDados(); atualizarContadoresRail(); renderizarFila(); };
         list.appendChild(d);
       });
     }
-
     function renderizarRecentes() {
-      var list = document.getElementById('recents-list');
-      if (!list) return;
-      list.innerHTML = '';
-      var items = (db.recentes || []).map(function (r) {
-        return db.musicas.find(function (m) { return m.id === r.musicaId; });
-      }).filter(Boolean);
-      if (!items.length) {
-        list.innerHTML = '<div class="empty-msg">Nenhuma cifra visitada recentemente.</div>';
-        return;
-      }
+      var list = document.getElementById('recents-list'); list.innerHTML = '';
+      var items = (db.recentes || []).map(function (r) { return db.musicas.find(function (m) { return m.id === r.musicaId; }); }).filter(Boolean);
+      if (!items.length) { list.innerHTML = '<div class="empty-msg">Nenhuma cifra visitada recentemente.</div>'; return; }
       items.forEach(function (m) {
-        var tom = detectarTom(m.conteudo, 0, !!db.preferFlats);
-        var d = document.createElement('div');
-        d.className = 'song-item';
-        d.innerHTML = '<div class="song-item-main"><div class="song-item-title">' + esc(m.titulo) + '</div><span class="song-meta">Tom: ' + esc(tom) + '</span></div>';
-        d.onclick = function () { abrirPlayer(m.id); };
-        list.appendChild(d);
+        var d = document.createElement('div'); d.className = 'song-item';
+        d.innerHTML = '<div class="song-item-main"><div class="song-item-title">' + esc(m.titulo) + '</div><span class="song-meta">Tom: ' + esc(detectarTom(m.conteudo, 0, !!db.preferFlats)) + '</span></div>';
+        d.onclick = function () { abrirPlayer(m.id); }; list.appendChild(d);
       });
     }
-
     function renderizarBusca() {
-      var q = String((document.getElementById('input-busca-global') || {}).value || '').trim().toLowerCase();
-      var box = document.getElementById('search-results');
-      if (!box) return;
-      box.innerHTML = '';
-      if (!q) {
-        box.style.display = 'none';
-        return;
-      }
+      var q = String(document.getElementById('input-busca-global').value || '').trim().toLowerCase();
+      var box = document.getElementById('search-results'); box.innerHTML = '';
+      if (!q) { box.style.display = 'none'; return; }
       box.style.display = 'flex';
-      var pastasMatch = db.pastas.filter(function (p) { return p.nome.toLowerCase().indexOf(q) >= 0; });
-      var musicasMatch = db.musicas.filter(function (m) {
-        var tom = detectarTom(m.conteudo, 0, !!db.preferFlats).toLowerCase();
-        return (m.titulo || '').toLowerCase().indexOf(q) >= 0 ||
-               (m.conteudo || '').toLowerCase().indexOf(q) >= 0 ||
-               tom.indexOf(q) >= 0;
-      });
-      if (!pastasMatch.length && !musicasMatch.length) {
-        box.innerHTML = '<div class="empty-msg" style="margin:8px 0">Nenhum resultado encontrado.</div>';
-        return;
-      }
-      pastasMatch.forEach(function (p) { box.appendChild(criarCardPasta(p)); });
-      musicasMatch.forEach(function (m) {
-        var tom = detectarTom(m.conteudo, 0, !!db.preferFlats);
-        var d = document.createElement('div');
-        d.className = 'song-item';
-        d.innerHTML = '<div class="song-item-main"><div class="song-item-title">' + esc(m.titulo) + '</div><span class="song-meta">Tom: ' + esc(tom) + '</span></div>';
-        d.onclick = function () { abrirPlayer(m.id); };
-        box.appendChild(d);
+      var ps = db.pastas.filter(function (p) { return p.nome.toLowerCase().indexOf(q) >= 0; });
+      var ms = db.musicas.filter(function (m) { return (m.titulo || '').toLowerCase().indexOf(q) >= 0 || (m.conteudo || '').toLowerCase().indexOf(q) >= 0; });
+      if (!ps.length && !ms.length) { box.innerHTML = '<div class="empty-msg">Nenhum resultado.</div>'; return; }
+      ps.forEach(function (p) { box.appendChild(criarCardPasta(p)); });
+      ms.forEach(function (m) {
+        var d = document.createElement('div'); d.className = 'song-item';
+        d.innerHTML = '<div class="song-item-main"><div class="song-item-title">' + esc(m.titulo) + '</div></div>';
+        d.onclick = function () { abrirPlayer(m.id); }; box.appendChild(d);
       });
     }
-
-    function alternarBuscaInline(forcarAbrir) {
+    function alternarBuscaInline(forcar) {
       selecionarAba('pastas');
       var wrap = document.getElementById('search-inline-wrap');
-      var btn = document.getElementById('btn-buscar-topo');
-      if (!wrap) return;
-      var abrir = (typeof forcarAbrir === 'boolean') ? forcarAbrir : !wrap.classList.contains('open');
+      var abrir = (typeof forcar === 'boolean') ? forcar : !wrap.classList.contains('open');
       wrap.classList.toggle('open', abrir);
-      if (btn) btn.classList.toggle('active-toggle', abrir);
-      if (abrir) {
-        setTimeout(function () {
-          var inp = document.getElementById('input-busca-global');
-          if (inp) inp.focus();
-        }, 30);
-      } else {
-        var inp = document.getElementById('input-busca-global');
-        if (inp) inp.value = '';
-        renderizarBusca();
-      }
+      document.getElementById('btn-buscar-topo').classList.toggle('active-toggle', abrir);
+      if (abrir) setTimeout(function () { document.getElementById('input-busca-global').focus(); }, 30);
     }
-
     function selecionarAba(aba) {
       abaAtual = aba;
-      ['pastas', 'recentes', 'fila'].forEach(function (nome) {
-        var tab = document.getElementById('tab-' + nome);
-        var rail = document.getElementById('rail-' + nome);
-        var panel = document.getElementById('panel-' + nome);
-        if (tab) tab.classList.toggle('active', nome === aba);
-        if (rail) rail.classList.toggle('active', nome === aba);
-        if (panel) panel.style.display = (nome === aba) ? 'block' : 'none';
+      ['pastas', 'recentes', 'fila'].forEach(function (n) {
+        document.getElementById('tab-' + n).classList.toggle('active', n === aba);
+        document.getElementById('rail-' + n).classList.toggle('active', n === aba);
+        document.getElementById('panel-' + n).style.display = (n === aba) ? 'block' : 'none';
       });
       if (aba === 'pastas') renderizarBiblioteca();
       if (aba === 'recentes') renderizarRecentes();
       if (aba === 'fila') renderizarFila();
-    }
-
-    function abrirEditarMusica(id) {
-      var m = db.musicas.find(function (x) { return x.id === id; });
-      if (!m) return;
-      musicaEditandoId = id;
-      document.getElementById('modal-musica-titulo').textContent = 'Editar Cifra';
-      document.getElementById('input-musica-titulo').value = m.titulo || '';
-      preencherSelect('select-musica-pasta', m.pastaId, false);
-      document.getElementById('input-musica-conteudo').value = m.conteudo || '';
-      document.getElementById('modal-musica').classList.add('open');
     }
 
     function abrirPasta(id) {
@@ -1725,567 +906,217 @@ Eis-me aqui, Senhor</div>
       document.getElementById('current-folder-title').textContent = p ? p.nome : 'Pasta';
       atualizarFabContexto('view-folder');
       var sub = db.pastas.filter(function (x) { return x.parentId === id; });
-      var subSec = document.getElementById('subfolders-section');
-      var subList = document.getElementById('subfolders-list');
-      subList.innerHTML = '';
+      var subSec = document.getElementById('subfolders-section'); var subList = document.getElementById('subfolders-list'); subList.innerHTML = '';
       subSec.style.display = sub.length ? 'block' : 'none';
       sub.forEach(function (s) { subList.appendChild(criarCardPasta(s)); });
-
-      var songs = document.getElementById('songs-list');
-      songs.innerHTML = '';
+      var songs = document.getElementById('songs-list'); songs.innerHTML = '';
       var ms = db.musicas.filter(function (m) { return m.pastaId === id; });
       if (!ms.length) songs.innerHTML = '<div class="empty-msg">Nenhuma cifra nesta pasta.</div>';
       ms.forEach(function (m) {
-        var tom = detectarTom(m.conteudo, 0, !!db.preferFlats);
-        var naFila = (db.fila || []).indexOf(m.id) >= 0;
-        var d = document.createElement('div');
-        d.className = 'song-item';
-        d.innerHTML =
-          '<div class="song-item-main"><div class="song-item-title">' + esc(m.titulo) + '</div><span class="song-meta">Tom: ' + esc(tom) + '</span></div>' +
-          '<div class="song-item-actions">' +
-            '<button class="icon-btn compact ' + (naFila ? 'active-toggle' : '') + '" type="button" title="Fila">☰</button>' +
-            '<button class="icon-btn" type="button">Editar</button>' +
-            '<button class="icon-btn" type="button">Mover</button>' +
-            '<button class="icon-btn danger" type="button">✕</button>' +
-          '</div>';
+        var d = document.createElement('div'); d.className = 'song-item';
+        d.innerHTML = '<div class="song-item-main"><div class="song-item-title">' + esc(m.titulo) + '</div><span class="song-meta">Tom: ' + esc(detectarTom(m.conteudo, 0, !!db.preferFlats)) + '</span></div>' +
+          '<div class="song-item-actions"><button class="icon-btn compact" type="button">☰</button><button class="icon-btn" type="button">Editar</button><button class="icon-btn" type="button">Mover</button><button class="icon-btn danger" type="button">✕</button></div>';
         d.querySelector('.song-item-main').onclick = function () { abrirPlayer(m.id); };
         var btns = d.querySelectorAll('button');
         btns[0].onclick = function () { toggleFila(m.id); abrirPasta(id); };
-        btns[1].onclick = function () { abrirEditarMusica(m.id); };
-        btns[2].onclick = function () { abrirModalMover(m.id); };
-        btns[3].onclick = function () {
-          abrirConfirmacao({
-            titulo: 'Excluir cifra?',
-            mensagem: 'Tem certeza que deseja excluir "' + (m.titulo || 'esta cifra') + '"?',
-            textoBotao: 'Excluir',
-            onConfirm: function () {
-              db.musicas = db.musicas.filter(function (x) { return x.id !== m.id; });
-              db.recentes = (db.recentes || []).filter(function (r) { return r.musicaId !== m.id; });
-              db.fila = (db.fila || []).filter(function (qId) { return qId !== m.id; });
-              salvarDados();
-              abrirPasta(id);
-            }
-          });
-        };
+        btns[1].onclick = function () { musicaEditandoId = m.id; document.getElementById('modal-musica-titulo').textContent = 'Editar Cifra'; document.getElementById('input-musica-titulo').value = m.titulo; preencherSelect('select-musica-pasta', m.pastaId, false); document.getElementById('input-musica-conteudo').value = m.conteudo; document.getElementById('modal-musica').classList.add('open'); };
+        btns[2].onclick = function () { musicaParaMoverId = m.id; preencherSelect('select-mover-pasta', m.pastaId, false); document.getElementById('modal-mover').classList.add('open'); };
+        btns[3].onclick = function () { abrirConfirmacao({ titulo: 'Excluir cifra?', mensagem: 'Excluir "' + m.titulo + '"?', onConfirm: function () { db.musicas = db.musicas.filter(function (x) { return x.id !== m.id; }); salvarDados(); abrirPasta(id); } }); };
         songs.appendChild(d);
       });
       trocarTela('view-folder');
     }
 
     function formatarCifra(txt, semitons, useFlats) {
-      try {
-        var texto = normalizarChordPro(txt)
-          .replace(/\r\n?/g, '\n')
-          .replace(/[\u00A0\u200B\uFEFF]/g, ' ');
-        var linhas = texto.split('\n');
-
-        var notaRe = '(?:[A-G]|H)';
-        var acidRe = '(?:##|bb|♯|♭|#|b|x)?';
-        var qualRe = '(?:maj|M|min|m|dim|aug|sus|add|alt|º|°|o|ø|Ø|\\+|Δ|7M|M7|m7b5)?';
-        var extRe = '(?:13|11|9|7|6|5|4|2)?';
-        var sufRe = '(?:\\([^\\n)]*\\)|[b#♯♭+-]?(?:13|11|9|7|6|5|4|2)[+-]?|alt|6\\/9|7\\/9|7\\/11)*';
-        var baixoRe = '(?:\\/' + notaRe + acidRe + '(?:\\([^\\n)]*\\))?|\\/\\d{1,2})*';
-        var chordRe = new RegExp('^' + notaRe + acidRe + qualRe + extRe + sufRe + baixoRe + '$', 'i');
-        var secaoRe = /^(?:intro|refr[aã]o|verso|estrofe|ponte|solo|final|coda|coro|parte|tag|interl[uú]dio|pre-?refr[aã]o|bis|x\d+):?$/i;
-        var prefixRe = /^[\s\[{(<|"'“‘]+/;
-        var suffixRe = /[\s\]})>|"'”’.,;:!?]+$/;
-
-        function splitToken(tok) {
-          var s = String(tok || '');
-          var preM = s.match(prefixRe);
-          var pre = preM ? preM[0] : '';
-          var rest = s.slice(pre.length);
-          var sufM = rest.match(suffixRe);
-          var suf = sufM ? sufM[0] : '';
-          var core = rest.slice(0, rest.length - suf.length);
-          if (core && /\([^)]*$/.test(core) && /\)/.test(suf)) {
-            core = core + ')';
-            suf = suf.replace(/^\)/, '');
-          }
-          return { pre: pre, core: core, suf: suf };
-        }
-
-        function ehAcorde(core) {
-          if (!core || core.length > 500) return false;
-          if (/^[|\-–—]+$/.test(core) || /^x\d+$/i.test(core)) return false;
-          if (secaoRe.test(core)) return false;
-          return chordRe.test(core);
-        }
-
-        var meta = linhas.map(function (linha) {
-          var trimmed = linha.trim();
-          if (!trimmed) return { tipo: 'vazia', partes: [], acordes: 0, sig: 0 };
-          var partes = linha.split(/(\s+|\|+)/);
-          var sig = 0, acordes = 0, temComplexo = false;
-          partes.forEach(function (p) {
-            if (!p || !p.trim() || /^[|]+$/.test(p)) return;
-            var sp = splitToken(p);
-            if (!sp.core || /^[|\-–—]+$/.test(sp.core) || /^x\d+$/i.test(sp.core) || secaoRe.test(sp.core)) return;
-            sig++;
-            if (ehAcorde(sp.core)) {
-              acordes++;
-              if (/[#b♯♭\/()°º+øØΔ0-9]|maj|min|dim|aug|sus|add|alt/i.test(sp.core)) temComplexo = true;
-            }
-          });
-          var prop = sig ? (acordes / sig) : 0;
-          var pareceCifra = sig > 0 && ((acordes >= 2 && prop >= 0.5) || (temComplexo && prop >= 0.4) || prop >= 0.75);
-          return { tipo: pareceCifra ? 'cifra' : 'letra', partes: partes, acordes: acordes, sig: sig };
-        });
-
-        return linhas.map(function (linha, idx) {
-          var m = meta[idx];
-          if (m.tipo === 'vazia') return esc(linha);
-          var destacarTodos = (m.tipo === 'cifra');
-          return m.partes.map(function (parte) {
-            if (!parte) return '';
-            if (!parte.trim() || /^[|]+$/.test(parte)) return esc(parte);
-            var sp = splitToken(parte);
-            if (!sp.core) return esc(parte);
-            if (destacarTodos && ehAcorde(sp.core)) {
-              var acordado = transporAcorde(sp.core, semitons || 0, !!useFlats);
-              return esc(sp.pre) + '<span class="cifra">' + esc(acordado) + '</span>' + esc(sp.suf);
-            }
-            return esc(parte);
-          }).join('');
-        }).join('\n');
-      } catch (e) {
-        return esc(txt);
-      }
-    }
-
-    function atualizarIndicadorTom(m) {
-      var ind = document.getElementById('transpose-indicator');
-      var pill = document.getElementById('player-key-pill');
-      var tomAtual = detectarTom(m.conteudo, semitonsAtual, !!db.preferFlats);
-      if (ind) {
-        if (semitonsAtual === 0) ind.textContent = 'Orig (' + tomAtual + ')';
-        else ind.textContent = (semitonsAtual > 0 ? '+' + semitonsAtual : semitonsAtual) + ' (' + tomAtual + ')';
-      }
-      if (pill) pill.textContent = 'Tom ' + tomAtual;
+      var chordRe = /^(?:[A-GH])(?:##|bb|♯|♭|#|b|x)?(?:maj|M|min|m|dim|aug|sus|add|alt|º|°|o|ø|Ø|\+|Δ|7M|M7|m7b5)?(?:13|11|9|7|6|5|4|2)?(?:\([^)]*\)|[b#♯♭+-]?(?:13|11|9|7|6|5|4|2)[+-]?|alt|6\/9|7\/9|7\/11)*(?:\/[A-GH](?:##|bb|♯|♭|#|b|x)?(?:\([^)]*\))?|\/\d{1,2})*$/i;
+      return normalizarChordPro(txt).split('\n').map(function (linha) {
+        var partes = linha.split(/(\s+|\|+)/);
+        var sig = 0, acordes = 0;
+        partes.forEach(function (p) { var t = p.trim(); if (!t || /^[|]+$/.test(t)) return; sig++; if (chordRe.test(t.replace(/^[([{]+|[)\]}.,;:]+$/g, ''))) acordes++; });
+        var ehLinhaCifra = sig > 0 && acordes / sig >= 0.5;
+        return partes.map(function (p) {
+          var core = p.replace(/^[([{]+|[)\]}.,;:]+$/g, '');
+          if (ehLinhaCifra && core && chordRe.test(core)) return '<span class="cifra">' + esc(transporAcorde(p, semitons, useFlats)) + '</span>';
+          return esc(p);
+        }).join('');
+      }).join('\n');
     }
 
     function renderizarPlayerConteudo() {
-      var m = db.musicas.find(function (x) { return x.id === musicaAtualId; });
-      if (!m) return;
+      var m = db.musicas.find(function (x) { return x.id === musicaAtualId; }); if (!m) return;
       document.getElementById('player-folder-name').textContent = m.titulo;
       document.getElementById('titulo').textContent = m.titulo;
       document.getElementById('letra').innerHTML = formatarCifra(m.conteudo, semitonsAtual, !!db.preferFlats);
-      atualizarIndicadorTom(m);
+      var tom = detectarTom(m.conteudo, semitonsAtual, !!db.preferFlats);
+      document.getElementById('transpose-indicator').textContent = (semitonsAtual === 0 ? 'Orig' : (semitonsAtual > 0 ? '+' + semitonsAtual : semitonsAtual)) + ' (' + tom + ')';
+      document.getElementById('player-key-pill').textContent = 'Tom ' + tom;
       atualizarBotaoFilaPlayer();
     }
-
     function abrirPlayer(id) {
-      var m = db.musicas.find(function (x) { return x.id === id; });
-      if (!m) return;
-      musicaAtualId = id;
-      pastaAtualId = m.pastaId;
-      semitonsAtual = 0;
+      var m = db.musicas.find(function (x) { return x.id === id; }); if (!m) return;
+      musicaAtualId = id; pastaAtualId = m.pastaId; semitonsAtual = 0;
       db.recentes = [{ musicaId: id, t: Date.now() }].concat((db.recentes || []).filter(function (r) { return r.musicaId !== id; })).slice(0, 20);
       salvarDados();
-
-      var lista = (db.fila && db.fila.indexOf(id) >= 0)
-        ? db.fila.map(function (qId) { return db.musicas.find(function (x) { return x.id === qId; }); }).filter(Boolean)
-        : db.musicas.filter(function (x) { return x.pastaId === pastaAtualId; });
+      var lista = db.musicas.filter(function (x) { return x.pastaId === pastaAtualId; });
       var idx = lista.findIndex(function (x) { return x.id === id; });
-      document.getElementById('prevBtn').disabled = idx <= 0;
-      document.getElementById('nextBtn').disabled = idx >= lista.length - 1;
-
-      var cont = document.getElementById('lyrics-container');
-      if (cont) cont.scrollTop = 0;
-      renderizarPlayerConteudo();
-      trocarTela('view-player');
+      document.getElementById('prevBtn').disabled = idx <= 0; document.getElementById('nextBtn').disabled = idx >= lista.length - 1;
+      document.getElementById('lyrics-container').scrollTop = 0;
+      renderizarPlayerConteudo(); trocarTela('view-player');
     }
 
-    function coletarDescendentes(pastaId) {
-      var bloqueados = {}, fila = [pastaId];
-      while (fila.length) {
-        var atual = fila.shift();
-        bloqueados[atual] = true;
-        db.pastas.forEach(function (p) { if (p.parentId === atual && !bloqueados[p.id]) fila.push(p.id); });
-      }
-      return bloqueados;
-    }
-
-    function preencherSelect(id, sel, raiz, excluirId) {
-      var s = document.getElementById(id);
-      s.innerHTML = '';
+    function preencherSelect(id, sel, raiz) {
+      var s = document.getElementById(id); s.innerHTML = '';
       if (raiz) { var o = document.createElement('option'); o.value = ''; o.textContent = 'Raiz'; s.appendChild(o); }
-      var bloqueados = excluirId ? coletarDescendentes(excluirId) : {};
-      function adicionarNivel(parentId, nivel) {
-        db.pastas.filter(function (p) { return (p.parentId || null) === parentId; }).forEach(function (p) {
-          if (bloqueados[p.id]) return;
-          var prefixo = nivel === 0 ? '' : '\u00A0\u00A0'.repeat(nivel - 1) + '↳ ';
-          var o = document.createElement('option');
-          o.value = p.id;
-          o.textContent = prefixo + p.nome;
-          if (p.id === sel) o.selected = true;
-          s.appendChild(o);
-          adicionarNivel(p.id, nivel + 1);
-        });
-      }
-      adicionarNivel(null, 0);
+      db.pastas.forEach(function (p) { var o = document.createElement('option'); o.value = p.id; o.textContent = (p.parentId ? '↳ ' : '') + p.nome; if (p.id === sel) o.selected = true; s.appendChild(o); });
     }
 
-    function abrirModalPasta(modo, parentIdPadrao, tituloModal) {
-      modoCriacaoPasta = modo || 'pasta';
-      var ehSubpasta = (modoCriacaoPasta === 'subpasta');
-      if (ehSubpasta) {
-        var pastaPai = db.pastas.find(function (p) { return p.id === parentIdPadrao; });
-        if (!pastaPai || pastaPai.parentId) return;
-      }
-      document.getElementById('modal-pasta-titulo').textContent = tituloModal || (ehSubpasta ? 'Criar Subpasta' : 'Criar Nova Pasta');
-      document.getElementById('input-pasta-nome').value = '';
-      document.getElementById('modal-pasta').classList.add('open');
-      setTimeout(function () { document.getElementById('input-pasta-nome').focus(); }, 30);
-    }
-
-    function abrirModalMover(id) {
-      musicaParaMoverId = id;
-      var m = db.musicas.find(function (x) { return x.id === id; });
-      preencherSelect('select-mover-pasta', m && m.pastaId, false);
-      document.getElementById('modal-mover').classList.add('open');
-    }
-
-    function passoAutoScroll(ts) {
-      var cont = document.getElementById('lyrics-container');
-      if (!cont) { pararAutoScroll(); return; }
-      if (!scrollLastTs) scrollLastTs = ts;
-      var dt = Math.min(100, ts - scrollLastTs);
-      scrollLastTs = ts;
-      var speed = parseFloat((document.getElementById('select-scroll-speed') || {}).value || '1') || 1;
-      cont.scrollTop += (dt * 0.024 * speed);
-      if (cont.scrollTop + cont.clientHeight >= cont.scrollHeight - 2) { pararAutoScroll(); return; }
-      scrollRafId = requestAnimationFrame(passoAutoScroll);
-    }
-
-    function alternarAutoScroll() {
-      if (scrollRafId) { pararAutoScroll(); return; }
-      var btn = document.getElementById('btn-auto-scroll');
-      if (btn) { btn.textContent = 'Pausar'; btn.classList.add('active-toggle'); }
-      scrollLastTs = 0;
-      scrollRafId = requestAnimationFrame(passoAutoScroll);
-    }
-
-    function alternarWakeLock() {
-      if (!('wakeLock' in navigator)) { toast('Wake Lock não suportado neste navegador.'); return; }
-      if (wakeLockSentinel) {
-        wakeLockSentinel.release().catch(function () {});
-        wakeLockSentinel = null;
-        document.getElementById('btn-wakelock').classList.remove('active-toggle');
-        toast('Tela livre');
-        return;
-      }
-      navigator.wakeLock.request('screen').then(function (sentinel) {
-        wakeLockSentinel = sentinel;
-        document.getElementById('btn-wakelock').classList.add('active-toggle');
-        toast('Tela mantida ativa');
-        sentinel.addEventListener('release', function () {
-          wakeLockSentinel = null;
-          document.getElementById('btn-wakelock').classList.remove('active-toggle');
-        });
-      }).catch(function () { toast('Não foi possível ativar Wake Lock.'); });
-    }
-
-    function fecharSplash() {
-      if (splashFechado) return;
-      splashFechado = true;
-      if (splashTimerId) { clearInterval(splashTimerId); splashTimerId = null; }
-      var fill = document.getElementById('splash-progress-fill');
-      var pct = document.getElementById('splash-percent');
-      if (fill) fill.style.width = '100%';
-      if (pct) pct.textContent = '100%';
-      var sp = document.getElementById('splash-screen');
-      if (sp && !sp.classList.contains('done')) {
-        sp.classList.add('hide');
-        setTimeout(function () { sp.classList.add('done'); }, 450);
-      }
-      animarMarca();
-      iniciarLoopMarca();
-    }
-
-    function iniciarCarregamentoSplash(duracaoMs) {
-      var inicio = Date.now();
-      var fill = document.getElementById('splash-progress-fill');
-      var pct = document.getElementById('splash-percent');
-      splashTimerId = setInterval(function () {
-        if (splashFechado) { clearInterval(splashTimerId); return; }
-        var ratio = Math.min(1, (Date.now() - inicio) / duracaoMs);
-        var eased = 1 - Math.pow(1 - ratio, 2);
-        var valor = Math.round(eased * 100);
-        if (fill) fill.style.width = valor + '%';
-        if (pct) pct.textContent = valor + '%';
-        if (ratio >= 1) fecharSplash();
-      }, 50);
-      setTimeout(fecharSplash, duracaoMs + 600);
-    }
-
-    var splashImg = document.getElementById('splash-img');
-    if (splashImg) {
-      splashImg.addEventListener('error', function () {
-        var wrap = document.getElementById('splash-logo-wrap');
-        splashImg.style.display = 'none';
-        if (wrap) wrap.classList.add('is-fallback');
-      });
-    }
-    document.getElementById('splash-screen').onclick = fecharSplash;
-    document.querySelectorAll('[data-splash-link]').forEach(function (a) { a.onclick = function (e) { e.stopPropagation(); }; });
-    document.getElementById('brand-title').onclick = animarMarca;
-
-    document.getElementById('fab-main').onclick = function (e) { e.stopPropagation(); alternarFab(); };
-    document.getElementById('fab-container').onclick = function (e) { e.stopPropagation(); };
-    document.getElementById('fab-nova-pasta').onclick = function () { fecharFab(); abrirModalPasta('pasta', '', 'Criar Nova Pasta'); };
-    document.getElementById('fab-nova-subpasta').onclick = function () { fecharFab(); abrirModalPasta('subpasta', pastaAtualId || '', 'Criar Subpasta'); };
-    document.getElementById('fab-nova-cifra').onclick = function () { fecharFab(); abrirNovaMusica(); };
+    document.getElementById('fab-main').onclick = function (e) { e.stopPropagation(); document.getElementById('fab-container').classList.toggle('open'); };
+    document.getElementById('fab-nova-pasta').onclick = function () { fecharFab(); modoCriacaoPasta = 'pasta'; document.getElementById('input-pasta-nome').value = ''; document.getElementById('modal-pasta').classList.add('open'); };
+    document.getElementById('fab-nova-subpasta').onclick = function () { fecharFab(); modoCriacaoPasta = 'subpasta'; document.getElementById('input-pasta-nome').value = ''; document.getElementById('modal-pasta').classList.add('open'); };
+    document.getElementById('fab-nova-cifra').onclick = function () { fecharFab(); musicaEditandoId = null; document.getElementById('modal-musica-titulo').textContent = 'Adicionar Cifra'; document.getElementById('input-musica-titulo').value = ''; document.getElementById('input-musica-conteudo').value = ''; preencherSelect('select-musica-pasta', pastaAtualId || 'entrada', false); document.getElementById('modal-musica').classList.add('open'); };
 
     document.getElementById('btn-configuracoes').onclick = function (e) { e.stopPropagation(); fecharMenus(); document.getElementById('settings-menu').classList.toggle('open'); };
     document.getElementById('btn-buscar-topo').onclick = function (e) { e.stopPropagation(); fecharMenus(); alternarBuscaInline(); };
     document.getElementById('btn-acoes-pasta').onclick = function (e) { e.stopPropagation(); fecharMenus(); document.getElementById('folder-menu').classList.toggle('open'); };
     document.addEventListener('click', fecharMenus);
 
+    document.getElementById('btn-conta-nuvem').onclick = function () { fecharMenus(); window.tfOpenCloudModal(); };
+    document.getElementById('rail-nuvem').onclick = function () { fecharMenus(); window.tfOpenCloudModal(); };
     document.getElementById('btn-cores-lib').onclick = function () { fecharMenus(); document.getElementById('modal-cores').classList.add('open'); };
     document.getElementById('btn-cores-pasta').onclick = function () { fecharMenus(); document.getElementById('modal-cores').classList.add('open'); };
     document.getElementById('btn-ajuda').onclick = function () { fecharMenus(); document.getElementById('modal-ajuda').classList.add('open'); };
     document.getElementById('rail-ajuda').onclick = function () { fecharMenus(); document.getElementById('modal-ajuda').classList.add('open'); };
     document.getElementById('btn-fechar-ajuda').onclick = fecharModais;
-    document.getElementById('btn-resetar-cores').onclick = function () {
-      abrirConfirmacao({
-        titulo: 'Restaurar padrão?',
-        mensagem: 'Deseja voltar as cores e fontes para o padrão inicial?',
-        textoBotao: 'Restaurar',
-        perigoso: false,
-        onConfirm: function () {
-          db.cores = { letra: 'branco', cifra: 'cinza' };
-          db.fonte = 'moderna'; db.fundo = 'cristal'; db.contorno = 'branco'; db.tema = 'branco';
-          salvarDados(); aplicarCores();
-        }
-      });
-    };
     document.getElementById('btn-fechar-cores').onclick = fecharModais;
+    document.getElementById('btn-resetar-cores').onclick = function () { db.cores = { letra: 'branco', cifra: 'cinza' }; db.fonte = 'moderna'; db.fundo = 'cristal'; db.contorno = 'branco'; salvarDados(); aplicarCores(); };
 
-    ['pastas', 'recentes', 'fila'].forEach(function (nome) {
-      var tab = document.getElementById('tab-' + nome);
-      var rail = document.getElementById('rail-' + nome);
-      if (tab) tab.onclick = function () { selecionarAba(nome); };
-      if (rail) rail.onclick = function () { selecionarAba(nome); };
+    ['pastas', 'recentes', 'fila'].forEach(function (n) {
+      document.getElementById('tab-' + n).onclick = function () { selecionarAba(n); };
+      document.getElementById('rail-' + n).onclick = function () { selecionarAba(n); };
     });
     document.getElementById('input-busca-global').oninput = renderizarBusca;
 
-    document.getElementById('btn-limpar-fila').onclick = function () {
-      abrirConfirmacao({
-        titulo: 'Limpar fila?',
-        mensagem: 'Tem certeza que deseja remover todas as cifras da fila?',
-        textoBotao: 'Limpar',
-        onConfirm: function () { db.fila = []; salvarDados(); atualizarContadoresRail(); renderizarFila(); }
-      });
-    };
-
-    document.getElementById('btn-limpar-recentes').onclick = function () {
-      abrirConfirmacao({
-        titulo: 'Limpar recentes?',
-        mensagem: 'Tem certeza que deseja limpar todo o histórico de cifras visitadas recentemente?',
-        textoBotao: 'Limpar',
-        onConfirm: function () { db.recentes = []; salvarDados(); atualizarContadoresRail(); renderizarRecentes(); }
-      });
-    };
-
     document.getElementById('btn-criar-pasta').onclick = function () {
-      var nome = document.getElementById('input-pasta-nome').value.trim();
-      if (!nome) return;
-      var parentId = null;
-      if (modoCriacaoPasta === 'subpasta') {
-        var pai = db.pastas.find(function (p) { return p.id === pastaAtualId; });
-        if (!pai || pai.parentId) return;
-        parentId = pai.id;
-      }
-      db.pastas.push({ id: 'p_' + Date.now(), nome: nome, parentId: parentId });
-      salvarDados(); fecharModais();
-      pastaAtualId ? abrirPasta(pastaAtualId) : renderizarBiblioteca();
+      var nome = document.getElementById('input-pasta-nome').value.trim(); if (!nome) return;
+      db.pastas.push({ id: 'p_' + Date.now(), nome: nome, parentId: modoCriacaoPasta === 'subpasta' ? pastaAtualId : null });
+      salvarDados(); fecharModais(); pastaAtualId ? abrirPasta(pastaAtualId) : renderizarBiblioteca();
     };
     document.getElementById('btn-cancelar-pasta').onclick = fecharModais;
 
-    function abrirNovaMusica() {
-      musicaEditandoId = null;
-      document.getElementById('modal-musica-titulo').textContent = 'Adicionar Cifra';
-      document.getElementById('input-musica-titulo').value = '';
-      document.getElementById('input-musica-conteudo').value = '';
-      var padraoId = pastaAtualId || (db.pastas[0] && db.pastas[0].id) || '';
-      preencherSelect('select-musica-pasta', padraoId, false);
-      document.getElementById('modal-musica').classList.add('open');
-    }
-    document.getElementById('btn-normalizar-cifra').onclick = function () {
-      var ta = document.getElementById('input-musica-conteudo');
-      ta.value = normalizarChordPro(ta.value);
-      toast('Cifra normalizada');
-    };
+    document.getElementById('btn-normalizar-cifra').onclick = function () { var ta = document.getElementById('input-musica-conteudo'); ta.value = normalizarChordPro(ta.value); toast('Cifra normalizada'); };
     document.getElementById('btn-salvar-musica').onclick = function () {
-      var t = document.getElementById('input-musica-titulo').value.trim();
-      var pid = document.getElementById('select-musica-pasta').value;
-      var conteudo = document.getElementById('input-musica-conteudo').value;
+      var t = document.getElementById('input-musica-titulo').value.trim(); var pid = document.getElementById('select-musica-pasta').value; var c = document.getElementById('input-musica-conteudo').value;
       if (!t || !pid) return;
-      if (musicaEditandoId) {
-        var m = db.musicas.find(function (x) { return x.id === musicaEditandoId; });
-        if (m) { m.titulo = t; m.pastaId = pid; m.conteudo = conteudo; }
-      } else {
-        db.musicas.push({ id: 'm_' + Date.now(), pastaId: pid, titulo: t, conteudo: conteudo });
-      }
+      if (musicaEditandoId) { var m = db.musicas.find(function (x) { return x.id === musicaEditandoId; }); if (m) { m.titulo = t; m.pastaId = pid; m.conteudo = c; } }
+      else db.musicas.push({ id: 'm_' + Date.now(), pastaId: pid, titulo: t, conteudo: c });
       salvarDados(); fecharModais(); abrirPasta(pid);
     };
     document.getElementById('btn-cancelar-musica').onclick = fecharModais;
 
     document.getElementById('btn-fila-player').onclick = function () { if (musicaAtualId) toggleFila(musicaAtualId); };
-    document.getElementById('btn-mover-player').onclick = function () { abrirModalMover(musicaAtualId); };
-    document.getElementById('btn-confirmar-mover').onclick = function () {
-      var m = db.musicas.find(function (x) { return x.id === musicaParaMoverId; });
-      if (!m) return;
-      m.pastaId = document.getElementById('select-mover-pasta').value;
-      salvarDados(); fecharModais(); abrirPlayer(m.id);
-    };
+    document.getElementById('btn-mover-player').onclick = function () { musicaParaMoverId = musicaAtualId; preencherSelect('select-mover-pasta', pastaAtualId, false); document.getElementById('modal-mover').classList.add('open'); };
+    document.getElementById('btn-confirmar-mover').onclick = function () { var m = db.musicas.find(function (x) { return x.id === musicaParaMoverId; }); if (m) { m.pastaId = document.getElementById('select-mover-pasta').value; salvarDados(); fecharModais(); abrirPlayer(m.id); } };
     document.getElementById('btn-cancelar-mover').onclick = fecharModais;
 
     document.getElementById('btn-confirm-cancelar').onclick = fecharConfirmacao;
-    document.getElementById('btn-confirm-acao').onclick = function () {
-      var fn = acaoConfirmacaoPendente;
-      fecharConfirmacao();
-      if (typeof fn === 'function') fn();
-    };
+    document.getElementById('btn-confirm-acao').onclick = function () { var fn = acaoConfirmacaoPendente; fecharConfirmacao(); if (fn) fn(); };
 
-    document.getElementById('btn-voltar-pastas').onclick = function () {
-      var p = db.pastas.find(function (x) { return x.id === pastaAtualId; });
-      if (p && p.parentId) abrirPasta(p.parentId);
-      else { pastaAtualId = null; trocarTela('view-library'); renderizarBiblioteca(); }
-    };
+    document.getElementById('btn-voltar-pastas').onclick = function () { var p = db.pastas.find(function (x) { return x.id === pastaAtualId; }); if (p && p.parentId) abrirPasta(p.parentId); else { pastaAtualId = null; trocarTela('view-library'); renderizarBiblioteca(); } };
     document.getElementById('btn-voltar-lista').onclick = function () { abrirPasta(pastaAtualId); };
     document.getElementById('btn-excluir-pasta-atual').onclick = function () {
       if (!pastaAtualId) return;
-      var pasta = db.pastas.find(function (p) { return p.id === pastaAtualId; });
-      var bloqueados = coletarDescendentes(pastaAtualId);
-      abrirConfirmacao({
-        titulo: 'Excluir pasta?',
-        mensagem: 'Tem certeza que deseja excluir "' + (pasta ? pasta.nome : 'esta pasta') + '" e seu conteúdo?',
-        textoBotao: 'Excluir',
-        onConfirm: function () {
-          var paiId = pasta ? pasta.parentId : null;
-          var musicasRemovidas = db.musicas.filter(function (m) { return bloqueados[m.pastaId]; }).map(function (m) { return m.id; });
-          db.pastas = db.pastas.filter(function (p) { return !bloqueados[p.id]; });
-          db.musicas = db.musicas.filter(function (m) { return !bloqueados[m.pastaId]; });
-          db.recentes = (db.recentes || []).filter(function (r) { return musicasRemovidas.indexOf(r.musicaId) === -1; });
-          db.fila = (db.fila || []).filter(function (qId) { return musicasRemovidas.indexOf(qId) === -1; });
-          salvarDados();
-          if (paiId) abrirPasta(paiId);
-          else { pastaAtualId = null; trocarTela('view-library'); renderizarBiblioteca(); }
-        }
-      });
+      abrirConfirmacao({ titulo: 'Excluir pasta?', mensagem: 'Excluir esta pasta e seu conteúdo?', onConfirm: function () {
+        db.pastas = db.pastas.filter(function (p) { return p.id !== pastaAtualId && p.parentId !== pastaAtualId; });
+        db.musicas = db.musicas.filter(function (m) { return m.pastaId !== pastaAtualId; });
+        salvarDados(); pastaAtualId = null; trocarTela('view-library'); renderizarBiblioteca();
+      } });
     };
 
-    function navMusica(dir) {
-      var lista = (db.fila && db.fila.indexOf(musicaAtualId) >= 0)
-        ? db.fila.map(function (qId) { return db.musicas.find(function (x) { return x.id === qId; }); }).filter(Boolean)
-        : db.musicas.filter(function (m) { return m.pastaId === pastaAtualId; });
-      var i = lista.findIndex(function (m) { return m.id === musicaAtualId; });
-      if (lista[i + dir]) abrirPlayer(lista[i + dir].id);
-    }
-    document.getElementById('prevBtn').onclick = function () { navMusica(-1); };
-    document.getElementById('nextBtn').onclick = function () { navMusica(1); };
-
+    document.getElementById('prevBtn').onclick = function () { var l = db.musicas.filter(function (m) { return m.pastaId === pastaAtualId; }); var i = l.findIndex(function (m) { return m.id === musicaAtualId; }); if (l[i - 1]) abrirPlayer(l[i - 1].id); };
+    document.getElementById('nextBtn').onclick = function () { var l = db.musicas.filter(function (m) { return m.pastaId === pastaAtualId; }); var i = l.findIndex(function (m) { return m.id === musicaAtualId; }); if (l[i + 1]) abrirPlayer(l[i + 1].id); };
     document.getElementById('btn-tom-menos').onclick = function () { semitonsAtual = Math.max(-6, semitonsAtual - 1); renderizarPlayerConteudo(); };
     document.getElementById('btn-tom-mais').onclick = function () { semitonsAtual = Math.min(6, semitonsAtual + 1); renderizarPlayerConteudo(); };
     document.getElementById('transpose-indicator').onclick = function () { semitonsAtual = 0; renderizarPlayerConteudo(); };
     document.getElementById('btn-enarmonia').onclick = function () { db.preferFlats = !db.preferFlats; salvarDados(); aplicarCores(); renderizarPlayerConteudo(); };
     document.getElementById('btn-fonte-menos').onclick = function () { db.fontSizeRem = Math.max(0.8, Number(((db.fontSizeRem || 1.05) - 0.08).toFixed(2))); salvarDados(); aplicarCores(); };
     document.getElementById('btn-fonte-mais').onclick = function () { db.fontSizeRem = Math.min(1.8, Number(((db.fontSizeRem || 1.05) + 0.08).toFixed(2))); salvarDados(); aplicarCores(); };
-    document.getElementById('btn-auto-scroll').onclick = alternarAutoScroll;
-    document.getElementById('btn-wakelock').onclick = alternarWakeLock;
+    document.getElementById('btn-auto-scroll').onclick = function () {
+      if (scrollRafId) { pararAutoScroll(); return; }
+      var btn = document.getElementById('btn-auto-scroll'); btn.textContent = 'Pausar'; btn.classList.add('active-toggle'); scrollLastTs = 0;
+      function step(ts) {
+        var cont = document.getElementById('lyrics-container'); if (!scrollLastTs) scrollLastTs = ts;
+        var dt = Math.min(100, ts - scrollLastTs); scrollLastTs = ts;
+        var speed = parseFloat(document.getElementById('select-scroll-speed').value || '1') || 1;
+        cont.scrollTop += dt * 0.024 * speed;
+        if (cont.scrollTop + cont.clientHeight >= cont.scrollHeight - 2) { pararAutoScroll(); return; }
+        scrollRafId = requestAnimationFrame(step);
+      }
+      scrollRafId = requestAnimationFrame(step);
+    };
+    document.getElementById('btn-wakelock').onclick = function () {
+      if (!('wakeLock' in navigator)) { toast('Wake Lock não suportado'); return; }
+      if (wakeLockSentinel) { wakeLockSentinel.release().catch(function () {}); wakeLockSentinel = null; document.getElementById('btn-wakelock').classList.remove('active-toggle'); return; }
+      navigator.wakeLock.request('screen').then(function (s) { wakeLockSentinel = s; document.getElementById('btn-wakelock').classList.add('active-toggle'); toast('Tela mantida ativa'); }).catch(function () {});
+    };
     document.getElementById('btn-colunas').onclick = function () { db.twoCols = !db.twoCols; salvarDados(); aplicarCores(); };
 
-    var lyricsContainer = document.getElementById('lyrics-container');
-    if (lyricsContainer) {
-      lyricsContainer.addEventListener('scroll', function () {
-        var max = lyricsContainer.scrollHeight - lyricsContainer.clientHeight;
-        var pct = max > 0 ? Math.min(100, Math.max(0, (lyricsContainer.scrollTop / max) * 100)) : 0;
-        var fill = document.getElementById('scroll-progress-fill');
-        if (fill) fill.style.width = pct.toFixed(1) + '%';
-      }, { passive: true });
-    }
+    document.getElementById('lyrics-container').addEventListener('scroll', function () {
+      var c = this; var max = c.scrollHeight - c.clientHeight;
+      document.getElementById('scroll-progress-fill').style.width = (max > 0 ? (c.scrollTop / max) * 100 : 0).toFixed(1) + '%';
+    }, { passive: true });
 
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') { fecharMenus(); fecharModais(); return; }
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); trocarTela('view-library'); alternarBuscaInline(true); return; }
-      var playerAtivo = document.getElementById('view-player').classList.contains('active');
-      var modalAberto = !!document.querySelector('.modal-overlay.open');
-      if (!playerAtivo || modalAberto) return;
-      if (e.key === 'ArrowLeft') navMusica(-1);
-      else if (e.key === 'ArrowRight') navMusica(1);
-      else if (e.code === 'Space') { e.preventDefault(); alternarAutoScroll(); }
+      if (e.key === 'Escape') { fecharMenus(); fecharModais(); }
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); trocarTela('view-library'); alternarBuscaInline(true); }
     });
 
-    function acaoExportarBackup() {
-      var u = URL.createObjectURL(new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' }));
-      var a = document.createElement('a');
-      a.href = u; a.download = 'tf-cifras-backup.json'; a.click();
-      URL.revokeObjectURL(u);
-      toast('Backup exportado');
-    }
-    function acaoImportarBackup() { document.getElementById('input-import-json').click(); }
-    document.getElementById('btn-exportar').onclick = function () { fecharMenus(); acaoExportarBackup(); };
-    document.getElementById('rail-exportar').onclick = function () { fecharMenus(); acaoExportarBackup(); };
-    document.getElementById('btn-importar').onclick = function () { fecharMenus(); acaoImportarBackup(); };
-    document.getElementById('rail-importar').onclick = function () { fecharMenus(); acaoImportarBackup(); };
+    function acaoExportar() { var u = URL.createObjectURL(new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' })); var a = document.createElement('a'); a.href = u; a.download = 'tf-cifras-backup.json'; a.click(); URL.revokeObjectURL(u); toast('Backup exportado'); }
+    document.getElementById('btn-exportar').onclick = function () { fecharMenus(); acaoExportar(); };
+    document.getElementById('rail-exportar').onclick = function () { fecharMenus(); acaoExportar(); };
+    document.getElementById('btn-importar').onclick = function () { fecharMenus(); document.getElementById('input-import-json').click(); };
+    document.getElementById('rail-importar').onclick = function () { fecharMenus(); document.getElementById('input-import-json').click(); };
     document.getElementById('input-import-json').onchange = function (e) {
-      var f = e.target.files && e.target.files[0];
-      e.target.value = '';
-      if (!f) return;
+      var f = e.target.files && e.target.files[0]; e.target.value = ''; if (!f) return;
       f.text().then(function (txt) {
         var raw = JSON.parse(txt);
-        if (!raw || !Array.isArray(raw.pastas) || !Array.isArray(raw.musicas)) { mostrarAviso('Arquivo de backup inválido.'); return; }
-        abrirConfirmacao({
-          titulo: 'Importar backup?',
-          mensagem: 'Isso vai substituir a biblioteca atual pelos dados do arquivo "' + f.name + '".',
-          textoBotao: 'Importar',
-          perigoso: false,
-          onConfirm: function () {
-            db = Object.assign(clonarPadrao(), raw);
-            db.pastas = mesclarPastasPadrao(raw.pastas);
-            salvarDados(); aplicarCores(); renderizarBiblioteca(); renderizarFila(); renderizarRecentes();
-            toast('Backup restaurado');
-          }
-        });
+        if (!raw || !Array.isArray(raw.pastas) || !Array.isArray(raw.musicas)) { mostrarAviso('Backup inválido.'); return; }
+        window.tfApplyCloudDb(raw);
       }).catch(function () { mostrarAviso('Erro ao ler backup.'); });
     };
 
-    document.getElementById('btn-sw-reload').onclick = function () {
-      if (pendingWorker) pendingWorker.postMessage({ type: 'SKIP_WAITING' });
-      window.location.reload();
-    };
+    function fecharSplash() {
+      if (splashFechado) return; splashFechado = true; clearInterval(splashTimerId);
+      document.getElementById('splash-progress-fill').style.width = '100%';
+      document.getElementById('splash-percent').textContent = '100%';
+      var sp = document.getElementById('splash-screen'); sp.classList.add('hide'); setTimeout(function () { sp.classList.add('done'); }, 450);
+      animarMarca(); iniciarLoopMarca();
+    }
+    var inicioSplash = Date.now();
+    splashTimerId = setInterval(function () {
+      var r = Math.min(1, (Date.now() - inicioSplash) / 1400);
+      var v = Math.round((1 - Math.pow(1 - r, 2)) * 100);
+      document.getElementById('splash-progress-fill').style.width = v + '%';
+      document.getElementById('splash-percent').textContent = v + '%';
+      if (r >= 1) fecharSplash();
+    }, 50);
+    setTimeout(fecharSplash, 2200);
+    document.getElementById('splash-screen').onclick = fecharSplash;
+    document.getElementById('brand-title').onclick = animarMarca;
 
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', function () {
         navigator.serviceWorker.register('./sw.js').then(function (reg) {
           if (reg.waiting) { pendingWorker = reg.waiting; document.getElementById('sw-update-banner').classList.add('show'); }
           reg.addEventListener('updatefound', function () {
-            var nw = reg.installing;
-            if (!nw) return;
-            nw.addEventListener('statechange', function () {
-              if (nw.state === 'installed' && navigator.serviceWorker.controller) {
-                pendingWorker = nw;
-                document.getElementById('sw-update-banner').classList.add('show');
-              }
-            });
+            var nw = reg.installing; if (!nw) return;
+            nw.addEventListener('statechange', function () { if (nw.state === 'installed' && navigator.serviceWorker.controller) { pendingWorker = nw; document.getElementById('sw-update-banner').classList.add('show'); } });
           });
         }).catch(function () {});
       });
     }
+    document.getElementById('btn-sw-reload').onclick = function () { if (pendingWorker) pendingWorker.postMessage({ type: 'SKIP_WAITING' }); window.location.reload(); };
 
-    try {
-      db = carregarDados();
-      salvarDados();
-      prepararMarca();
-      aplicarCores();
-      renderizarBiblioteca();
-      iniciarCarregamentoSplash(1800);
-    } catch (err) {
-      fecharSplash();
-      mostrarAviso('Falha ao inicializar biblioteca.');
-    }
+    prepararMarca(); aplicarCores(); renderizarBiblioteca();
   })();
 </script>
 </body>
