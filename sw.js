@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'tf-cifras-v20-2026-12-29';
+const CACHE_VERSION = 'tf-cifras-v21-2026-12-29';
 const APP_SHELL_CACHE = `app-shell-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `runtime-${CACHE_VERSION}`;
 
@@ -45,12 +45,10 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(request.url);
 
-  // Nunca intercepta chamadas de autenticação ou banco do Supabase
   if (isSupabaseOrAuthRequest(url)) {
     return;
   }
 
-  // Navegação / HTML: network-first com fallback para cache e index.html
   if (request.mode === 'navigate' || request.destination === 'document') {
     event.respondWith(
       fetch(request)
@@ -69,7 +67,6 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Arquivos locais do app (manifest, ícones, etc.): stale-while-revalidate
   if (url.origin === self.location.origin) {
     event.respondWith(
       caches.match(request).then((cached) => {
@@ -89,7 +86,6 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Fontes e CDNs externas: cache-first com atualização em segundo plano
   event.respondWith(
     caches.match(request).then((cached) => {
       if (cached) return cached;
