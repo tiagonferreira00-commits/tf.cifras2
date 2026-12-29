@@ -27,5 +27,12 @@
 "type": "image/png",
 "purpose": "any maskable"
 }
+],
+"shortcuts": [
+{
+"name": "Pastas",
+"short_name": "Pastas",
+"url": "./"
+}
 ]
 }
