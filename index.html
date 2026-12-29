@@ -131,7 +131,6 @@
     .icon-btn.primary { background: rgba(255, 255, 255, 0.12); border-color: var(--accent-line); }
     .icon-btn.danger { color: #fca5a5; border-color: rgba(248, 113, 113, 0.28); background: rgba(248, 113, 113, 0.08); }
 
-    /* Botão verde minimalista de confirmação de nuvem no canto superior direito */
     .cloud-pill-btn {
       height: 32px;
       padding: 0 10px;
@@ -232,10 +231,29 @@
     .folder-arrow svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2; }
     .song-item-main { flex: 1; min-width: 0; }
     .song-item-actions { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
-    .mini-action-btn { height: 30px; min-width: 30px; padding: 0 7px; border-radius: 8px; background: transparent; border: 1px solid var(--glass-line-soft); color: var(--ui-muted-color); display: inline-flex; align-items: center; justify-content: center; gap: 4px; cursor: pointer; font-size: 0.72rem; font-weight: 600; font-family: inherit; }
+
+    /* Botão de fila minimalista idêntico ao botão × ao lado */
+    .mini-action-btn {
+      height: 30px;
+      min-width: 30px;
+      padding: 0 7px;
+      border-radius: 8px;
+      background: transparent;
+      border: 1px solid var(--glass-line-soft);
+      color: var(--ui-muted-color);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+      font-size: 0.72rem;
+      font-weight: 500;
+      font-family: inherit;
+      transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+    }
     .mini-action-btn:hover:not(:disabled) { background: rgba(255, 255, 255, 0.08); color: var(--ui-text-color); border-color: var(--glass-line); }
-    .mini-action-btn.in-queue { border-color: rgba(74, 222, 128, 0.35); color: #86efac; background: rgba(34, 197, 94, 0.1); }
-    .mini-action-btn.danger-btn:hover { border-color: rgba(248, 113, 113, 0.4); color: #fca5a5; background: rgba(248, 113, 113, 0.1); }
+    .mini-action-btn.in-queue { border-color: var(--glass-line-soft); color: var(--ui-text-color); background: transparent; opacity: 0.85; }
+    .mini-action-btn.danger-btn:hover { border-color: var(--glass-line); color: var(--ui-text-color); background: rgba(255, 255, 255, 0.08); }
     .mini-action-btn svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 1.9; }
     .empty-msg { text-align: center; color: var(--ui-muted-color); margin: 48px 16px; font-size: 0.88rem; line-height: 1.6; opacity: 0.8; }
 
@@ -679,7 +697,7 @@
       </div>
       <div id="theme-panel-fonte" style="display:none;"><div id="palette-fonte" class="font-card-list"></div></div>
       <div class="theme-preview">
-        <div id="preview-chords-only"><span class="theme-preview-chords">G  A7/9/13  Em7  A7(9/13)</span></div>
+        <div id="preview-chords-only"><span class="theme-preview-chords">G  A7/9/13  Em7(b5)  C#7(#5b9)/G#</span></div>
         <div id="preview-lyrics-only" style="display:none;"><span class="theme-preview-lyrics">Eis-me aqui, pronto pra começar</span></div>
         <span id="preview-arrow" class="theme-preview-arrow">›</span>
       </div>
@@ -1054,7 +1072,7 @@
         } catch (e) { return clonarPadrao(); }
       }
 
-      // ===== MOTOR REVISADO DE RECONHECIMENTO E TRANSPOSIÇÃO DE CIFRAS =====
+      // ===== MOTOR UNIVERSAL DE CIFRAS E VARIAÇÕES =====
       var NOTES_SHARP = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
       var NOTES_FLAT  = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'Gb', 'G', 'Ab', 'A', 'Bb', 'B'];
       var NOTE_TO_INDEX = {
@@ -1069,7 +1087,7 @@
         'G#': 8, 'Ab': 8,
         'A': 9,
         'A#': 10, 'Bb': 10,
-        'B': 11, 'Cb': 11
+        'B': 11, 'Cb': 11, 'H': 11
       };
       var SOLFEGE_WORDS = {
         'do': true, 'dó': true, 're': true, 'ré': true, 'mi': true,
@@ -1078,7 +1096,7 @@
       var PT_COMMON_WORDS = {
         'de': true, 'da': true, 'do': true, 'das': true, 'dos': true, 'em': true, 'no': true, 'na': true,
         'nos': true, 'nas': true, 'um': true, 'uma': true, 'uns': true, 'umas': true, 'eu': true, 'tu': true,
-        'ele': true, 'ela': true, 'nos': true, 'eles': true, 'elas': true, 'me': true, 'te': true, 'se': true,
+        'ele': true, 'ela': true, 'eles': true, 'elas': true, 'me': true, 'te': true, 'se': true,
         'ao': true, 'aos': true, 'que': true, 'com': true, 'por': true, 'para': true, 'pra': true, 'mas': true,
         'ou': true, 'e': true, 'ja': true, 'já': true, 'so': true, 'só': true, 'vai': true, 'vem': true,
         'ser': true, 'ter': true, 'foi': true, 'era': true, 'sem': true, 'sob': true, 'ate': true, 'até': true,
@@ -1089,10 +1107,24 @@
       var SECTION_WORDS_SOURCE = '(?:intro|introdu[cç][aã]o|refr[aã]o|coro|verso|estrofe|pr[eé]-?refr[aã]o|ponte|solo|interl[uú]dio|final|outro|coda|tag|instrumental|primeira parte|segunda parte|parte)(?:\\s*\\d+[a-z]?)?';
       var SECTION_LABEL_RE = new RegExp('^(?:\\[' + SECTION_WORDS_SOURCE + '\\]|' + SECTION_WORDS_SOURCE + ')\\s*:?$', 'i');
       var SECTION_PREFIX_RE = new RegExp('^((?:\\[' + SECTION_WORDS_SOURCE + '\\]|' + SECTION_WORDS_SOURCE + ')\\s*:?\\s+)', 'i');
-      var KEY_HEADER_RE = /^\s*tom\s*:\s*([A-G](?:##|bb|#|b|♯|♭)?(?:m(?!aj))?)\s*$/i;
+      var KEY_HEADER_RE = /^\s*tom\s*:\s*([A-GH](?:##|bb|#|b|♯|♭)?(?:m(?!aj)|min|maj|M|7M|M7)?)\s*$/i;
 
-      // Aceita acordes simples e complexos (Djavan/MPB): C, G/D, A7/9/13, A7(9/13), C#m7(11/13), F#7(b13), Bm7(b5), Cº, Dø, G7M(9), alt
-      var CHORD_CORE_RE = /^[A-G](?:##|bb|#|b|♯|♭)?(?:maj|MAJ|M|min|m|dim|aug|sus|add|alt|º|°|o|ø|Ø|\+|Δ)?(?:7M|M7|m7|13|11|9|7|6|5|4|2)?(?:(?:maj|min|dim|aug|sus|add|alt|º|°|ø|Ø|\+|Δ|b|#|\+|-)?(?:13|11|9|7|6|5|4|2|M)(?:\+|-)?|\((?:[b#♯♭+\-\/,\s]|\d|add|sus|maj|dim|aug|alt|M|m|º|°)+\))*(?:\/(?:[A-G](?:##|bb|#|b|♯|♭)?|13|11|9|7|6|5|4|2|add\d+|sus\d+|#?\d+|b?\d+))*$/;
+      // Cobre praticamente todas as variações de notação: C, Cm, C#, Db, H, maj7, M7, 7M, 7+, dim, m7(b5), ø, °, º, sus2/4, add9, 6/9, 7/9/13, 7(9/13), alt, no5, /G, /F#m, /5-, /5+
+      var CHORD_ROOT_PART = '[A-GH](?:##|bb|#|b|♯|♭)?';
+      var CHORD_QUAL_PART = '(?:maj|MAJ|Maj|min|MIN|Min|dim|DIM|aug|AUG|sus|SUS|add|ADD|alt|ALT|no|NO|º|°|o|ø|Ø|Δ|\\+|\\-)?';
+      var CHORD_EXT_PART = '(?:13|11|9|7|6|5|4|2)';
+      var CHORD_MOD_TOKEN = '(?:maj|MAJ|min|dim|aug|sus|add|alt|no|º|°|ø|Ø|Δ|7M|M7|m7|b|#|♯|♭|\\+|\\-)?' + CHORD_EXT_PART + '(?:M|m|\\+|\\-)?';
+      var CHORD_PARENS_PART = '\\((?:[b#♯♭+\\-\\/.,\\s]|' + CHORD_EXT_PART + '|maj|MAJ|min|dim|aug|sus|add|alt|no|M|m|º|°|ø|Ø)+\\)';
+      var CHORD_BASS_PART = '(?:\\/(?:' + CHORD_ROOT_PART + '|13|11|9|7|6|5|4|2|5[+-]|5-|[+-]5|add\\d+|sus\\d+|#?\\d+|b?\\d+))';
+      var CHORD_CORE_RE = new RegExp(
+        '^' +
+        CHORD_ROOT_PART +
+        '(?:' +
+          '(?:' + CHORD_QUAL_PART + '(?:' + CHORD_MOD_TOKEN + '|' + CHORD_PARENS_PART + ')*)*' +
+          '(?:' + CHORD_QUAL_PART + ')?' +
+        ')' +
+        CHORD_BASS_PART + '*$'
+      );
 
       function normalizarQuebras(texto) { return String(texto || '').replace(/\r\n?/g, '\n'); }
       function limparTokenAcorde(tok) {
@@ -1109,8 +1141,7 @@
         if (/^(?:\(?[x×]\d+\)?|\d+[x×]|[|/\-–—]+)$/i.test(core)) return false;
         var lower = core.toLowerCase();
         if (SOLFEGE_WORDS[lower] || PT_COMMON_WORDS[lower]) return false;
-        // Evita confundir palavras curtas em minúsculo (ex.: "a", "m", "d") com acordes quando não têm extensão/alteração
-        if (/^[a-g]$/i.test(core) && core === core.toLowerCase()) return false;
+        if (/^[a-gh]$/i.test(core) && core === core.toLowerCase()) return false;
         return CHORD_CORE_RE.test(core);
       }
       function transporNota(nota, semitons, usarBemol) {
@@ -1122,19 +1153,17 @@
       }
       function transporAcorde(acorde, semitons, usarBemol) {
         if (!semitons && usarBemol === null) return acorde;
-        var m = String(acorde || '').match(/^([([{'"«»]*)([A-G](?:##|bb|#|b|♯|♭)?)(.*?)([)\]}.,;:!?'"»«]*)$/);
+        var m = String(acorde || '').match(/^([([{'"«»]*)([A-GH](?:##|bb|#|b|♯|♭)?)(.*?)([)\]}.,;:!?'"»«]*)$/);
         if (!m) return acorde;
         var prefix = m[1], root = m[2], rest = m[3], suffix = m[4];
         var bemol = usarBemol !== null ? usarBemol : /b|♭/.test(root);
         var novaRaiz = transporNota(root, semitons, bemol);
-        // Transpõe apenas baixos invertidos com letra de nota (ex.: /D, /F#, /Bb), preservando /9/13
-        rest = rest.replace(/\/([A-G](?:##|bb|#|b|♯|♭)?)(?=$|\/|\(|\s|\))/g, function (_, bass) {
+        rest = rest.replace(/\/([A-GH](?:##|bb|#|b|♯|♭)?)(?=$|\/|\(|\s|\))/g, function (_, bass) {
           return '/' + transporNota(bass, semitons, bemol);
         });
         return prefix + novaRaiz + rest + suffix;
       }
 
-      // Agrupa tokens de cifras que possuem extensões separadas por espaço colado (ex.: "A7" "9/13" -> "A7 9/13" quando a próxima linha é letra)
       function tokenizarLinhaCifra(linha) {
         var prefMatch = String(linha || '').match(SECTION_PREFIX_RE);
         var prefix = prefMatch ? prefMatch[1] : '';
@@ -1171,9 +1200,9 @@
         var nextIsLyric = proximaLinha !== undefined && String(proximaLinha || '').trim() !== '' && !linhaEhCifra(proximaLinha);
 
         if (hasPrefix && valid >= 1 && ratio >= 0.45) return true;
-        if (valid >= 2 && ratio >= 0.6) return true;
-        if (valid === 1 && total === 1 && ratio === 1 && (nextIsLyric || /^[A-G]/.test(t))) return true;
-        if (nextIsLyric && ratio >= 0.5 && valid >= 1) return true;
+        if (valid >= 2 && ratio >= 0.55) return true;
+        if (valid === 1 && total === 1 && ratio === 1 && (nextIsLyric || /^[A-GH]/.test(t))) return true;
+        if (nextIsLyric && ratio >= 0.45 && valid >= 1) return true;
         return ratio >= 0.7;
       }
 
@@ -1190,7 +1219,7 @@
               var tk = parsed.tokens[j];
               if (tk.type === 'word' && ehAcordeValido(tk.text)) {
                 var core = limparTokenAcorde(tk.text);
-                var mm = core.match(/^([A-G](?:##|bb|#|b|♯|♭)?)(m(?!aj))?/);
+                var mm = core.match(/^([A-GH](?:##|bb|#|b|♯|♭)?)(m(?!aj))?/);
                 if (mm) return mm[1].replace(/♯/g, '#').replace(/♭/g, 'b') + (mm[2] ? 'm' : '');
               }
             }
@@ -1206,7 +1235,7 @@
           var l = linhas[i];
           if (SECTION_LABEL_RE.test(l.trim())) { out.push('<span class="section-tag">' + esc(l) + '</span>'); continue; }
           if (KEY_HEADER_RE.test(l.trim())) {
-            var transKey = l.replace(/\b([A-G](?:#|b)?)\b/g, function (m) {
+            var transKey = l.replace(/\b([A-GH](?:#|b)?)\b/g, function (m) {
               var bemol = useFlatsOverride !== null ? useFlatsOverride : /b|♭/.test(m);
               return transporNota(m, transposeOffset, bemol);
             });
@@ -1394,7 +1423,7 @@
         if (!container) return;
         var rep = (db.repertorio || []).map(String);
         if (!rep.length) {
-          container.innerHTML = '<div class="empty-msg">Sua fila está vazia.<br>Adicione cifras usando o botão <strong>+ Fila</strong> dentro de uma pasta.</div>';
+          container.innerHTML = '<div class="empty-msg">Sua fila está vazia.<br>Adicione cifras usando o botão <strong>+</strong> dentro de uma pasta.</div>';
           return;
         }
         container.innerHTML = '';
@@ -1489,7 +1518,7 @@
             var item = document.createElement('div');
             item.className = 'song-item stagger-item';
             item.style.setProperty('--idx', i);
-            item.innerHTML = '<div class="song-item-main"><span class="song-item-title">' + esc(m.titulo) + '</span><span class="song-meta">Tom: ' + esc(detectarTomOriginal(m.conteudo)) + '</span></div><div class="song-item-actions"><button class="mini-action-btn' + (inQueue ? ' in-queue' : '') + '" type="button" title="Adicionar à fila">' + (inQueue ? '✓ Fila' : '+ Fila') + '</button><button class="mini-action-btn danger-btn" type="button" title="Excluir">×</button></div>';
+            item.innerHTML = '<div class="song-item-main"><span class="song-item-title">' + esc(m.titulo) + '</span><span class="song-meta">Tom: ' + esc(detectarTomOriginal(m.conteudo)) + '</span></div><div class="song-item-actions"><button class="mini-action-btn' + (inQueue ? ' in-queue' : '') + '" type="button" title="Adicionar à fila" aria-label="Adicionar à fila">+</button><button class="mini-action-btn danger-btn" type="button" title="Excluir" aria-label="Excluir">×</button></div>';
             item.querySelector('.song-item-main').addEventListener('click', function () { abrirMusica(m.id, songs.map(function (x) { return x.id; })); });
             var btns = item.querySelectorAll('button');
             btns[0].addEventListener('click', function (e) { e.stopPropagation(); adicionarNaFila(m.id); });
@@ -1529,7 +1558,7 @@
           meta.innerHTML = '<span>Tom original: <span class="tone-chip">' + esc(tomOrig) + '</span></span>';
         } else {
           var bemol = useFlatsOverride !== null ? useFlatsOverride : /b|♭/.test(tomOrig);
-          var rootMatch = tomOrig.match(/^([A-G](?:#|b)?)(m?)$/);
+          var rootMatch = tomOrig.match(/^([A-GH](?:#|b)?)(m?)$/);
           var tomAtual = rootMatch ? transporNota(rootMatch[1], transposeOffset, bemol) + (rootMatch[2] || '') : tomOrig;
           var sinal = transposeOffset > 0 ? '+' + transposeOffset : String(transposeOffset);
           tomDisp.textContent = tomAtual + ' (' + sinal + ')'; tomDisp.classList.remove('is-original');
