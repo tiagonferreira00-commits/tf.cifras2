@@ -313,13 +313,29 @@
       font-variant-numeric: tabular-nums;
     }
     .rail-spacer { flex: 1; }
-    .rail-hint {
-      font-size: 0.74rem;
-      color: var(--ui-muted-color);
-      opacity: 0.75;
-      padding: 0 8px;
-      line-height: 1.45;
+    .rail-footer-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-top: 10px;
+      border-top: 1px solid var(--glass-line-soft);
     }
+    .rail-action-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--glass-line-soft);
+      background: var(--glass-surface);
+      color: var(--ui-text-color);
+      font-size: 0.84rem;
+      cursor: pointer;
+      text-align: left;
+      transition: background-color 0.16s ease, border-color 0.16s ease;
+    }
+    .rail-action-btn:hover { background: var(--glass-surface-hover); border-color: var(--accent-line); }
 
     #app-container {
       position: relative;
@@ -353,7 +369,6 @@
         border-radius: 0 22px 22px 0;
         border: 1px solid var(--glass-line-soft);
       }
-      /* Remove abas duplicadas no PC, mantendo apenas a barra lateral esquerda */
       #view-library .main-tabs { display: none; }
       #lyrics-container.estante-two-cols #song-content {
         column-count: 2;
@@ -508,6 +523,11 @@
     .icon-btn:hover { background: var(--glass-surface-hover); }
     .icon-btn:active { transform: scale(0.96); }
     .icon-btn.compact { min-width: 38px; padding: 8px 10px; font-size: 1.02rem; font-weight: 600; line-height: 1; }
+    .icon-btn.compact svg {
+      display: block;
+      width: 17px;
+      height: 17px;
+    }
     .icon-btn.primary { background: var(--glass-surface-hover); border-color: var(--accent-line); }
     .icon-btn.active-toggle { background: var(--glass-surface-hover); border-color: var(--arrow-color); color: var(--chord-color); }
     .icon-btn.danger { color: #ff9f9f; border-color: rgba(248, 113, 113, 0.32); background: rgba(248, 113, 113, 0.08); }
@@ -520,19 +540,47 @@
     .section-actions button { flex: 1 1 150px; }
     .section-label { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ui-muted-color); margin: 10px 0 10px; }
 
-    /* Busca global */
-    .search-bar-wrap { padding: 12px 16px 0; }
+    /* Busca inline acima da lista de pastas (PC e celular) */
+    .search-inline-wrap {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .search-inline-wrap.open { display: flex; }
     .search-input {
       width: 100%;
       padding: 10px 14px;
       border-radius: 13px;
-      border: 1px solid var(--glass-line);
-      background: rgba(14, 15, 22, 0.72);
+      border: 1px solid var(--accent-line);
+      background: rgba(14, 15, 22, 0.86);
       color: var(--ui-text-color);
       font-size: 0.92rem;
       outline: none;
     }
-    .search-input:focus { border-color: var(--accent-line); }
+    .search-input:focus { border-color: var(--arrow-color); }
+    .search-inline-results {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--glass-line-soft);
+    }
+    .help-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.88rem;
+      line-height: 1.5;
+      color: var(--ui-muted-color);
+    }
+    .help-item {
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--glass-line-soft);
+      background: var(--glass-surface);
+    }
+    .help-item strong { color: var(--ui-text-color); display: block; margin-bottom: 2px; }
 
     /* FAB visível e centralizado no canto inferior direito no celular e no PC */
     .fab-container {
@@ -865,20 +913,20 @@
       <span>Pastas</span>
       <span id="rail-count-pastas" class="rail-count">0</span>
     </button>
-    <button id="rail-fila" class="rail-nav-btn" type="button">
-      <span>Fila</span>
-      <span id="rail-count-fila" class="rail-count">0</span>
-    </button>
     <button id="rail-recentes" class="rail-nav-btn" type="button">
       <span>Recentes</span>
       <span id="rail-count-recentes" class="rail-count">0</span>
     </button>
-    <button id="rail-buscar" class="rail-nav-btn" type="button">
-      <span>Buscar</span>
-      <span class="rail-count">⌘K</span>
+    <button id="rail-fila" class="rail-nav-btn" type="button">
+      <span>Fila</span>
+      <span id="rail-count-fila" class="rail-count">0</span>
     </button>
     <div class="rail-spacer"></div>
-    <div class="rail-hint">Atalhos: ←/→ troca cifra · Espaço rola · Esc fecha</div>
+    <div class="rail-footer-actions">
+      <button id="rail-exportar" class="rail-action-btn" type="button">☁↑ Exportar backup</button>
+      <button id="rail-importar" class="rail-action-btn" type="button">☁↓ Importar backup</button>
+      <button id="rail-ajuda" class="rail-action-btn" type="button">? Ajuda e atalhos</button>
+    </div>
   </aside>
 
   <div id="app-container">
@@ -888,12 +936,19 @@
       <header>
         <h1 id="brand-title" class="brand-title" title="Clique para repetir a animação"></h1>
         <div class="header-actions">
+          <button id="btn-buscar-topo" class="icon-btn compact" type="button" aria-label="Buscar" title="Buscar (⌘K)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"></circle>
+              <line x1="20" y1="20" x2="16.65" y2="16.65"></line>
+            </svg>
+          </button>
           <div class="settings-wrap">
             <button id="btn-configuracoes" class="icon-btn compact" type="button" aria-label="Configurações" title="Configurações">⚙</button>
             <div id="settings-menu" class="settings-menu">
               <button id="btn-cores-lib" class="settings-item" type="button">Cores e fontes</button>
-              <button id="btn-exportar" class="settings-item" type="button">Exportar backup</button>
-              <button id="btn-importar" class="settings-item" type="button">Importar backup</button>
+              <button id="btn-exportar" class="settings-item" type="button">☁↑ Exportar backup</button>
+              <button id="btn-importar" class="settings-item" type="button">☁↓ Importar backup</button>
+              <button id="btn-ajuda" class="settings-item" type="button">Ajuda</button>
             </div>
           </div>
         </div>
@@ -901,18 +956,15 @@
       </header>
       <div class="main-tabs">
         <button id="tab-pastas" class="tab-btn active" type="button">Pastas</button>
-        <button id="tab-fila" class="tab-btn" type="button">Fila</button>
         <button id="tab-recentes" class="tab-btn" type="button">Recentes</button>
-        <button id="tab-buscar" class="tab-btn" type="button">Buscar</button>
+        <button id="tab-fila" class="tab-btn" type="button">Fila</button>
       </div>
       <div id="panel-pastas" class="scroll-area">
-        <div id="folders-list"></div>
-      </div>
-      <div id="panel-fila" class="scroll-area" style="display:none">
-        <div class="section-actions">
-          <button id="btn-limpar-fila" class="icon-btn danger" type="button">Limpar Fila</button>
+        <div id="search-inline-wrap" class="search-inline-wrap">
+          <input id="input-busca-global" class="search-input" type="search" placeholder="Buscar por título, tom, pasta ou trecho da cifra...">
+          <div id="search-results" class="search-inline-results" style="display:none"></div>
         </div>
-        <div id="queue-list"></div>
+        <div id="folders-list"></div>
       </div>
       <div id="panel-recentes" class="scroll-area" style="display:none">
         <div class="section-actions">
@@ -920,11 +972,11 @@
         </div>
         <div id="recents-list"></div>
       </div>
-      <div id="panel-buscar" class="view" style="display:none">
-        <div class="search-bar-wrap">
-          <input id="input-busca-global" class="search-input" type="search" placeholder="Buscar por título, tom, pasta ou trecho da cifra...">
+      <div id="panel-fila" class="scroll-area" style="display:none">
+        <div class="section-actions">
+          <button id="btn-limpar-fila" class="icon-btn danger" type="button">Limpar Fila</button>
         </div>
-        <div id="search-results" class="scroll-area"></div>
+        <div id="queue-list"></div>
       </div>
     </div>
 
@@ -1082,6 +1134,22 @@ Eis-me aqui, Senhor</div>
     <div class="modal-actions">
       <button id="btn-confirm-cancelar" class="icon-btn" type="button">Cancelar</button>
       <button id="btn-confirm-acao" class="icon-btn danger" type="button">Excluir</button>
+    </div>
+  </div>
+</div>
+
+<div id="modal-ajuda" class="modal-overlay">
+  <div class="modal">
+    <h2>Ajuda e Atalhos</h2>
+    <div class="help-list">
+      <div class="help-item"><strong>Navegação</strong>Pastas, Recentes e Fila ficam na barra lateral no PC e no topo no celular.</div>
+      <div class="help-item"><strong>Busca rápida</strong>Clique na lupa para pesquisar pastas, cifras, tons ou trechos acima da lista.</div>
+      <div class="help-item"><strong>Player e transposição</strong>Ajuste o tom (−½ / +½), sustenidos/bemóis (♯/♭), tamanho da fonte (A−/A+), rolagem automática, Wake Lock e 2 colunas.</div>
+      <div class="help-item"><strong>Backup</strong>Exporte e importe sua biblioteca em JSON pelas configurações (ou rodapé lateral no PC).</div>
+      <div class="help-item"><strong>Atalhos no PC</strong>⌘K / Ctrl+K abre a busca · ← / → troca de cifra · Espaço inicia/pausa a rolagem · Esc fecha menus e modais.</div>
+    </div>
+    <div class="modal-actions">
+      <button id="btn-fechar-ajuda" class="icon-btn primary" type="button">Entendi</button>
     </div>
   </div>
 </div>
@@ -1579,9 +1647,10 @@ Eis-me aqui, Senhor</div>
       if (!box) return;
       box.innerHTML = '';
       if (!q) {
-        box.innerHTML = '<div class="empty-msg">Digite para buscar pastas, títulos, tons ou trechos de cifras.</div>';
+        box.style.display = 'none';
         return;
       }
+      box.style.display = 'flex';
       var pastasMatch = db.pastas.filter(function (p) { return p.nome.toLowerCase().indexOf(q) >= 0; });
       var musicasMatch = db.musicas.filter(function (m) {
         var tom = detectarTom(m.conteudo, 0, !!db.preferFlats).toLowerCase();
@@ -1590,7 +1659,7 @@ Eis-me aqui, Senhor</div>
                tom.indexOf(q) >= 0;
       });
       if (!pastasMatch.length && !musicasMatch.length) {
-        box.innerHTML = '<div class="empty-msg">Nenhum resultado encontrado.</div>';
+        box.innerHTML = '<div class="empty-msg" style="margin:8px 0">Nenhum resultado encontrado.</div>';
         return;
       }
       pastasMatch.forEach(function (p) { box.appendChild(criarCardPasta(p)); });
@@ -1604,26 +1673,39 @@ Eis-me aqui, Senhor</div>
       });
     }
 
+    function alternarBuscaInline(forcarAbrir) {
+      selecionarAba('pastas');
+      var wrap = document.getElementById('search-inline-wrap');
+      var btn = document.getElementById('btn-buscar-topo');
+      if (!wrap) return;
+      var abrir = (typeof forcarAbrir === 'boolean') ? forcarAbrir : !wrap.classList.contains('open');
+      wrap.classList.toggle('open', abrir);
+      if (btn) btn.classList.toggle('active-toggle', abrir);
+      if (abrir) {
+        setTimeout(function () {
+          var inp = document.getElementById('input-busca-global');
+          if (inp) inp.focus();
+        }, 30);
+      } else {
+        var inp = document.getElementById('input-busca-global');
+        if (inp) inp.value = '';
+        renderizarBusca();
+      }
+    }
+
     function selecionarAba(aba) {
       abaAtual = aba;
-      ['pastas', 'fila', 'recentes', 'buscar'].forEach(function (nome) {
+      ['pastas', 'recentes', 'fila'].forEach(function (nome) {
         var tab = document.getElementById('tab-' + nome);
         var rail = document.getElementById('rail-' + nome);
         var panel = document.getElementById('panel-' + nome);
         if (tab) tab.classList.toggle('active', nome === aba);
         if (rail) rail.classList.toggle('active', nome === aba);
-        if (panel) panel.style.display = (nome === aba) ? (nome === 'buscar' ? 'flex' : 'block') : 'none';
+        if (panel) panel.style.display = (nome === aba) ? 'block' : 'none';
       });
       if (aba === 'pastas') renderizarBiblioteca();
-      if (aba === 'fila') renderizarFila();
       if (aba === 'recentes') renderizarRecentes();
-      if (aba === 'buscar') {
-        renderizarBusca();
-        setTimeout(function () {
-          var inp = document.getElementById('input-busca-global');
-          if (inp) inp.focus();
-        }, 30);
-      }
+      if (aba === 'fila') renderizarFila();
     }
 
     function abrirEditarMusica(id) {
@@ -1956,11 +2038,15 @@ Eis-me aqui, Senhor</div>
     document.getElementById('fab-nova-cifra').onclick = function () { fecharFab(); abrirNovaMusica(); };
 
     document.getElementById('btn-configuracoes').onclick = function (e) { e.stopPropagation(); fecharMenus(); document.getElementById('settings-menu').classList.toggle('open'); };
+    document.getElementById('btn-buscar-topo').onclick = function (e) { e.stopPropagation(); fecharMenus(); alternarBuscaInline(); };
     document.getElementById('btn-acoes-pasta').onclick = function (e) { e.stopPropagation(); fecharMenus(); document.getElementById('folder-menu').classList.toggle('open'); };
     document.addEventListener('click', fecharMenus);
 
     document.getElementById('btn-cores-lib').onclick = function () { fecharMenus(); document.getElementById('modal-cores').classList.add('open'); };
     document.getElementById('btn-cores-pasta').onclick = function () { fecharMenus(); document.getElementById('modal-cores').classList.add('open'); };
+    document.getElementById('btn-ajuda').onclick = function () { fecharMenus(); document.getElementById('modal-ajuda').classList.add('open'); };
+    document.getElementById('rail-ajuda').onclick = function () { fecharMenus(); document.getElementById('modal-ajuda').classList.add('open'); };
+    document.getElementById('btn-fechar-ajuda').onclick = fecharModais;
     document.getElementById('btn-resetar-cores').onclick = function () {
       abrirConfirmacao({
         titulo: 'Restaurar padrão?',
@@ -1976,7 +2062,7 @@ Eis-me aqui, Senhor</div>
     };
     document.getElementById('btn-fechar-cores').onclick = fecharModais;
 
-    ['pastas', 'fila', 'recentes', 'buscar'].forEach(function (nome) {
+    ['pastas', 'recentes', 'fila'].forEach(function (nome) {
       var tab = document.getElementById('tab-' + nome);
       var rail = document.getElementById('rail-' + nome);
       if (tab) tab.onclick = function () { selecionarAba(nome); };
@@ -2123,7 +2209,7 @@ Eis-me aqui, Senhor</div>
 
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') { fecharMenus(); fecharModais(); return; }
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); trocarTela('view-library'); selecionarAba('buscar'); return; }
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); trocarTela('view-library'); alternarBuscaInline(true); return; }
       var playerAtivo = document.getElementById('view-player').classList.contains('active');
       var modalAberto = !!document.querySelector('.modal-overlay.open');
       if (!playerAtivo || modalAberto) return;
@@ -2132,14 +2218,18 @@ Eis-me aqui, Senhor</div>
       else if (e.code === 'Space') { e.preventDefault(); alternarAutoScroll(); }
     });
 
-    document.getElementById('btn-exportar').onclick = function () {
+    function acaoExportarBackup() {
       var u = URL.createObjectURL(new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' }));
       var a = document.createElement('a');
       a.href = u; a.download = 'tf-cifras-backup.json'; a.click();
       URL.revokeObjectURL(u);
       toast('Backup exportado');
-    };
-    document.getElementById('btn-importar').onclick = function () { document.getElementById('input-import-json').click(); };
+    }
+    function acaoImportarBackup() { document.getElementById('input-import-json').click(); }
+    document.getElementById('btn-exportar').onclick = function () { fecharMenus(); acaoExportarBackup(); };
+    document.getElementById('rail-exportar').onclick = function () { fecharMenus(); acaoExportarBackup(); };
+    document.getElementById('btn-importar').onclick = function () { fecharMenus(); acaoImportarBackup(); };
+    document.getElementById('rail-importar').onclick = function () { fecharMenus(); acaoImportarBackup(); };
     document.getElementById('input-import-json').onchange = function (e) {
       var f = e.target.files && e.target.files[0];
       e.target.value = '';
