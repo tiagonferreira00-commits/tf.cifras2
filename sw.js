@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tf-cifras-v32-2026-12-29';
+const CACHE_NAME = 'tf-cifras-v33-2026-12-29';
 const ASSETS = [
   './',
   './index.html',
@@ -8,6 +8,7 @@ const ASSETS = [
   './Logo_TF_Cifras_512x512.png'
 ];
 
+// Instala o Service Worker e pré-carrega os arquivos essenciais da biblioteca no cache.
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
@@ -17,25 +18,29 @@ self.addEventListener('install', (event) => {
   self.skipWaiting();
 });
 
+// Remove versões antigas de cache após ativação para evitar telas desatualizadas no PC e no celular.
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(
-        keys
-          .filter((key) => key !== CACHE_NAME)
-          .map((key) => caches.delete(key))
+    caches.keys()
+      .then((keys) =>
+        Promise.all(
+          keys
+            .filter((key) => key !== CACHE_NAME)
+            .map((key) => caches.delete(key))
+        )
       )
-    )
+      .then(() => self.clients.claim())
   );
-  self.clients.claim();
 });
 
+// Permite que a página solicite ativação imediata de uma nova versão do Service Worker.
 self.addEventListener('message', (event) => {
   if (event.data && event.data.type === 'SKIP_WAITING') {
     self.skipWaiting();
   }
 });
 
+// Estratégia de rede: network-first para HTML/manifest/sw (garantindo sincronia) e cache-first para ícones.
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
 
@@ -53,7 +58,9 @@ self.addEventListener('fetch', (event) => {
       fetch(event.request)
         .then((res) => {
           const copy = res.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy)).catch(() => {});
+          caches.open(CACHE_NAME)
+            .then((cache) => cache.put(event.request, copy))
+            .catch(() => {});
           return res;
         })
         .catch(() =>
@@ -66,11 +73,15 @@ self.addEventListener('fetch', (event) => {
   event.respondWith(
     caches.match(event.request).then((cached) => {
       if (cached) return cached;
-      return fetch(event.request).then((res) => {
-        const copy = res.clone();
-        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy)).catch(() => {});
-        return res;
-      });
+      return fetch(event.request)
+        .then((res) => {
+          const copy = res.clone();
+          caches.open(CACHE_NAME)
+            .then((cache) => cache.put(event.request, copy))
+            .catch(() => {});
+          return res;
+        })
+        .catch(() => cached);
     })
   );
 });
