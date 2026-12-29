@@ -1,0 +1,2933 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#060609">
+  <meta name="description" content="TF Cifras - Biblioteca litúrgica de cifras e letras minimalista e profissional.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="./logo_tf_cifras_192x192.png">
+  <link rel="apple-touch-icon" href="./Logo_TF_Cifras_512x512.png">
+  <title>TF Cifras</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #060609;
+      --bg-glow-1: rgba(255, 255, 255, 0.085);
+      --bg-glow-2: rgba(255, 255, 255, 0.04);
+      --bg-glow-3: rgba(255, 255, 255, 0.06);
+      --glass-line: rgba(255, 255, 255, 0.16);
+      --glass-line-soft: rgba(255, 255, 255, 0.09);
+      --glass-surface: rgba(255, 255, 255, 0.028);
+      --glass-surface-hover: rgba(255, 255, 255, 0.068);
+      --glass-elevated: rgba(14, 15, 22, 0.90);
+      --arrow-color: #ffffff;
+      --accent: #ffffff;
+      --accent-line: rgba(255, 255, 255, 0.34);
+      --lyric-color: #f8fafc;
+      --ui-text-color: #f8fafc;
+      --ui-muted-color: #94a3b8;
+      --chord-color: #cbd5e1;
+      --song-font: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', sans-serif;
+      --song-font-size: 1.04rem;
+      --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --radius-lg: 18px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --rail-width: 248px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      background-color: var(--bg-base);
+      color: var(--ui-text-color);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      height: 100vh;
+      height: 100dvh;
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+      position: relative;
+      background-image:
+        radial-gradient(ellipse 80% 50% at 15% 8%, var(--bg-glow-1), transparent 55%),
+        radial-gradient(ellipse 65% 45% at 88% 22%, var(--bg-glow-2), transparent 50%),
+        radial-gradient(ellipse 90% 55% at 50% 98%, var(--bg-glow-3), transparent 60%);
+      transition: background-color 0.35s var(--ease-spring), background-image 0.35s var(--ease-spring);
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.028;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.14); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.28); }
+
+    /* Splash Screen */
+    #splash-screen {
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 50% 32%, var(--bg-glow-1), transparent 58%),
+        var(--bg-base);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 9999;
+      cursor: pointer;
+      padding: 48px 24px 36px;
+      transition: opacity 0.52s var(--ease-out-expo), transform 0.52s var(--ease-out-expo), filter 0.52s var(--ease-out-expo);
+      will-change: opacity, transform, filter;
+    }
+    #splash-screen.hide {
+      opacity: 0;
+      transform: scale(1.045);
+      filter: blur(10px);
+      pointer-events: none;
+    }
+    #splash-screen.done { display: none; }
+    .splash-top-spacer { height: 8px; }
+    .splash-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
+      width: 100%;
+      max-width: 300px;
+    }
+    .splash-badge {
+      position: relative;
+      width: 176px;
+      height: 176px;
+      border-radius: 34px;
+      background: #ffffff;
+      border: 1px solid rgba(255,255,255,0.22);
+      box-shadow:
+        0 32px 80px rgba(0, 0, 0, 0.72),
+        inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      animation: splashLogoIn 0.85s var(--ease-spring) both, splashFloat 4.4s ease-in-out 0.85s infinite;
+      will-change: transform, opacity;
+    }
+    .splash-logo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .splash-emblem { width: 64px; height: 64px; color: #060609; }
+    .splash-brand-word {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      color: #060609;
+      text-transform: uppercase;
+    }
+    .splash-loading {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      animation: splashFadeIn 0.7s var(--ease-spring) 0.18s both;
+    }
+    .splash-loading-top {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.74rem;
+      letter-spacing: 0.04em;
+      color: var(--ui-muted-color);
+    }
+    .splash-percent {
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      color: var(--ui-text-color);
+    }
+    .splash-progress-track {
+      width: 100%;
+      height: 2px;
+      border-radius: 999px;
+      overflow: visible;
+      background: rgba(255, 255, 255, 0.1);
+      position: relative;
+    }
+    .splash-progress-fill {
+      width: 0%;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(255,255,255,0.28), var(--arrow-color));
+      transition: width 0.08s linear;
+      position: relative;
+    }
+    .splash-progress-fill::after {
+      content: "";
+      position: absolute;
+      right: -2px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--arrow-color);
+      box-shadow: 0 0 12px var(--arrow-color), 0 0 4px #ffffff;
+    }
+    .splash-footer {
+      width: 100%;
+      max-width: 300px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      animation: splashFadeIn 0.8s var(--ease-spring) 0.28s both;
+    }
+    .splash-credits {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding-top: 14px;
+      border-top: 1px solid var(--glass-line-soft);
+    }
+    .splash-credits-label {
+      font-size: 0.62rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.24em;
+      color: var(--ui-muted-color);
+      opacity: 0.72;
+    }
+    .splash-handles {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .splash-handle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 2px;
+      text-decoration: none;
+      color: var(--ui-text-color);
+      font-size: 0.8rem;
+      transition: opacity 0.2s ease, transform 0.2s var(--ease-spring);
+    }
+    .splash-handle-row:hover { opacity: 0.78; transform: translateX(2px); }
+    .splash-handle-net {
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ui-muted-color);
+    }
+    .splash-handle-value { font-weight: 500; letter-spacing: 0.02em; }
+
+    @keyframes splashLogoIn {
+      0% { opacity: 0; transform: translateY(18px) scale(0.92); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes splashFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+    @keyframes splashFadeIn {
+      0% { opacity: 0; transform: translateY(8px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    /* App Shell */
+    #app-container {
+      position: relative;
+      z-index: 1;
+      background: var(--glass-surface);
+      backdrop-filter: blur(22px) saturate(140%);
+      -webkit-backdrop-filter: blur(22px) saturate(140%);
+      width: 100%;
+      max-width: 720px;
+      height: 100%;
+      display: flex;
+      flex-direction: row;
+      border-left: 1px solid var(--glass-line-soft);
+      border-right: 1px solid var(--glass-line-soft);
+      box-shadow: 0 0 80px rgba(0, 0, 0, 0.45);
+      overflow: hidden;
+    }
+
+    .desktop-rail {
+      display: none;
+      width: var(--rail-width);
+      flex-shrink: 0;
+      flex-direction: column;
+      background: rgba(6, 6, 9, 0.58);
+      border-right: 1px solid var(--glass-line-soft);
+      padding: 16px 12px;
+      gap: 10px;
+      z-index: 30;
+    }
+    .rail-brand {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 8px 12px;
+      border-bottom: 1px solid var(--glass-line-soft);
+    }
+    .rail-brand-sub {
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ui-muted-color);
+    }
+    .rail-nav { display: flex; flex-direction: column; gap: 4px; }
+    .rail-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 11px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ui-muted-color);
+      font-size: 0.85rem;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+      text-align: left;
+      transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+    }
+    .rail-btn svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.8; flex-shrink: 0; }
+    .rail-btn:hover { background: var(--glass-surface-hover); color: var(--ui-text-color); }
+    .rail-btn.active {
+      background: rgba(255, 255, 255, 0.09);
+      color: var(--ui-text-color);
+      border-color: var(--glass-line-soft);
+      font-weight: 600;
+    }
+    .rail-badge {
+      margin-left: auto;
+      font-size: 0.7rem;
+      font-variant-numeric: tabular-nums;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--chord-color);
+    }
+    .rail-section-title {
+      font-size: 0.66rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--ui-muted-color);
+      padding: 10px 10px 4px;
+      opacity: 0.8;
+    }
+    .rail-queue-list {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding-right: 2px;
+    }
+    .rail-queue-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--glass-line-soft);
+      background: rgba(255, 255, 255, 0.025);
+      font-size: 0.79rem;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .rail-queue-item:hover { background: var(--glass-surface-hover); border-color: var(--glass-line); }
+    .rail-queue-item.active { border-color: var(--accent-line); background: rgba(255, 255, 255, 0.09); }
+    .rail-queue-title { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .rail-queue-rm {
+      background: transparent;
+      border: none;
+      color: var(--ui-muted-color);
+      cursor: pointer;
+      font-size: 0.8rem;
+      padding: 0 3px;
+    }
+    .rail-queue-rm:hover { color: #fca5a5; }
+    .rail-footer {
+      border-top: 1px solid var(--glass-line-soft);
+      padding-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .workspace-main {
+      position: relative;
+      flex: 1;
+      min-width: 0;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    @media (min-width: 960px) {
+      body { padding: 14px; }
+      #app-container {
+        max-width: 1240px;
+        height: calc(100dvh - 28px);
+        border-radius: 22px;
+        border: 1px solid var(--glass-line-soft);
+      }
+      .desktop-rail { display: flex; }
+      .tabs-outer { display: none !important; }
+      .fab-container { right: 36px; bottom: 32px; }
+      .song-content-inner { max-width: 780px; }
+      .song-content-inner.two-column .lyrics {
+        column-count: 2;
+        column-gap: 44px;
+        column-rule: 1px solid var(--glass-line-soft);
+      }
+      #btn-columns { display: inline-flex !important; }
+    }
+
+    header {
+      position: relative;
+      padding: calc(12px + env(safe-area-inset-top, 0px)) 16px 12px;
+      background: rgba(6, 6, 9, 0.55);
+      border-bottom: 1px solid var(--glass-line-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      z-index: 20;
+      flex-shrink: 0;
+    }
+    header h1 {
+      flex: 1;
+      min-width: 0;
+      font-size: 0.96rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ui-text-color);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand-title {
+      display: inline-flex;
+      align-items: center;
+      font-size: 1.02rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: var(--ui-text-color);
+      cursor: pointer;
+      user-select: none;
+    }
+    .brand-char { display: inline-block; opacity: 1; transform: none; clip-path: none; }
+    .brand-title.is-animating .brand-char {
+      opacity: 0;
+      transform: translateX(-14px);
+      clip-path: inset(0 100% 0 0);
+      animation: letterSlideIn 0.5s var(--ease-spring) forwards;
+      animation-delay: calc(var(--i, 0) * 55ms);
+    }
+    .brand-title.is-settled .brand-char { opacity: 1; transform: none; clip-path: none; }
+    .brand-char.space { width: 0.42em; }
+    .brand-char.accent { color: var(--chord-color); }
+    @keyframes letterSlideIn {
+      0% { opacity: 0; transform: translateX(-14px); clip-path: inset(0 100% 0 0); }
+      100% { opacity: 1; transform: translateX(0); clip-path: inset(0 0 0 0); }
+    }
+
+    .header-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .icon-btn {
+      background: var(--glass-surface);
+      color: var(--ui-text-color);
+      border: 1px solid var(--glass-line-soft);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+    }
+    .icon-btn:hover { background: var(--glass-surface-hover); border-color: var(--glass-line); }
+    .icon-btn:active { transform: scale(0.96); }
+    .icon-btn.compact { width: 36px; height: 36px; padding: 0; }
+    .icon-btn.compact svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.9; }
+    .icon-btn.primary { background: rgba(255, 255, 255, 0.12); border-color: var(--accent-line); }
+    .icon-btn.danger { color: #fca5a5; border-color: rgba(248, 113, 113, 0.28); background: rgba(248, 113, 113, 0.08); }
+    .icon-btn.danger:hover { background: rgba(248, 113, 113, 0.18); }
+
+    .settings-wrap { position: relative; }
+    .settings-menu {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      min-width: 210px;
+      background: var(--glass-elevated);
+      backdrop-filter: blur(22px) saturate(150%);
+      -webkit-backdrop-filter: blur(22px) saturate(150%);
+      border: 1px solid var(--glass-line);
+      border-radius: 14px;
+      padding: 6px;
+      display: none;
+      flex-direction: column;
+      gap: 2px;
+      z-index: 80;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.65);
+    }
+    .settings-menu.open { display: flex; }
+    .settings-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: transparent;
+      color: var(--ui-text-color);
+      border: none;
+      border-radius: 9px;
+      padding: 10px 12px;
+      text-align: left;
+      font-size: 0.85rem;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .settings-item svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 1.8; opacity: 0.8; }
+    .settings-item:hover { background: var(--glass-surface-hover); color: var(--chord-color); }
+    .settings-item.danger { color: #fca5a5; }
+    .settings-item.danger:hover { background: rgba(248, 113, 113, 0.12); color: #fecaca; }
+
+    .views-stage { position: relative; flex: 1; overflow: hidden; }
+    .view {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(10px) scale(0.992);
+      pointer-events: none;
+      transition: opacity 0.28s var(--ease-spring), transform 0.34s var(--ease-spring);
+      will-change: opacity, transform;
+    }
+    .view.active {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+      z-index: 2;
+    }
+
+    .search-wrap { padding: 12px 16px 6px; flex-shrink: 0; }
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid var(--glass-line-soft);
+      border-radius: 12px;
+      padding: 0 12px;
+      height: 40px;
+      transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .search-box:focus-within {
+      border-color: var(--accent-line);
+      background: rgba(255, 255, 255, 0.06);
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.05);
+    }
+    .search-box svg {
+      width: 15px;
+      height: 15px;
+      stroke: var(--ui-muted-color);
+      fill: none;
+      stroke-width: 2;
+      flex-shrink: 0;
+      margin-right: 9px;
+    }
+    .search-input {
+      flex: 1;
+      min-width: 0;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--ui-text-color);
+      font-size: 0.87rem;
+      font-family: inherit;
+    }
+    .search-input::placeholder { color: var(--ui-muted-color); opacity: 0.72; }
+    .search-kbd {
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--ui-muted-color);
+      border: 1px solid var(--glass-line-soft);
+      background: rgba(255, 255, 255, 0.04);
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      pointer-events: none;
+    }
+    .search-clear {
+      background: transparent;
+      border: none;
+      color: var(--ui-muted-color);
+      cursor: pointer;
+      padding: 4px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      border-radius: 6px;
+    }
+    .search-clear.visible { display: inline-flex; }
+    .search-clear:hover { color: var(--ui-text-color); background: rgba(255,255,255,0.08); }
+    .search-clear svg { margin: 0; width: 14px; height: 14px; }
+    @media (max-width: 640px) { .search-kbd { display: none; } }
+
+    .tabs-outer { padding: 8px 16px 10px; flex-shrink: 0; }
+    .segmented-tabs {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding: 3px;
+      background: rgba(255, 255, 255, 0.032);
+      border: 1px solid var(--glass-line-soft);
+      border-radius: 12px;
+    }
+    .tab-pill {
+      position: absolute;
+      top: 3px;
+      bottom: 3px;
+      left: 3px;
+      width: calc(50% - 3px);
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 9px;
+      transition: transform 0.32s var(--ease-spring);
+      pointer-events: none;
+    }
+    .segmented-tabs[data-active="recentes"] .tab-pill { transform: translateX(100%); }
+    .tab-btn {
+      position: relative;
+      z-index: 1;
+      height: 32px;
+      background: transparent;
+      color: var(--ui-muted-color);
+      border: none;
+      font-size: 0.83rem;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .tab-btn.active { color: var(--ui-text-color); font-weight: 600; }
+
+    .scroll-area {
+      flex: 1;
+      overflow-y: auto;
+      padding: 6px 16px 110px;
+      overscroll-behavior: contain;
+    }
+    .section-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 12px 2px 10px;
+    }
+    .section-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--ui-muted-color);
+      opacity: 0.82;
+    }
+    .section-count {
+      font-size: 0.72rem;
+      color: var(--ui-muted-color);
+      font-variant-numeric: tabular-nums;
+      opacity: 0.75;
+    }
+
+    @keyframes itemReveal {
+      0% { opacity: 0; transform: translateY(10px) scale(0.985); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .stagger-item {
+      opacity: 0;
+      animation: itemReveal 0.36s var(--ease-spring) forwards;
+      animation-delay: calc(var(--idx, 0) * 32ms);
+    }
+
+    .folder-card, .song-item {
+      background: var(--glass-surface);
+      border: 1px solid var(--glass-line-soft);
+      border-radius: var(--radius-md);
+      padding: 13px 15px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.18s var(--ease-spring);
+      cursor: pointer;
+    }
+    .folder-card:hover, .song-item:hover {
+      background: var(--glass-surface-hover);
+      border-color: var(--glass-line);
+      transform: translateY(-1px);
+    }
+    .folder-card:active, .song-item:active { transform: scale(0.988); }
+    .folder-icon-wrap {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid var(--glass-line-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--chord-color);
+    }
+    .folder-icon-wrap svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.8; }
+    .folder-info { flex: 1; min-width: 0; }
+    .folder-name, .song-item-title {
+      font-weight: 500;
+      font-size: 0.93rem;
+      color: var(--ui-text-color);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: block;
+    }
+    .folder-count, .song-meta {
+      font-size: 0.76rem;
+      color: var(--ui-muted-color);
+      display: block;
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .folder-arrow { color: var(--arrow-color); opacity: 0.55; display: flex; align-items: center; }
+    .folder-arrow svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2; }
+
+    .song-item-main { flex: 1; min-width: 0; }
+    .song-item-actions { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+    .mini-action-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--ui-muted-color);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .mini-action-btn:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--ui-text-color);
+      border-color: var(--glass-line-soft);
+    }
+    .mini-action-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+    .mini-action-btn.danger:hover {
+      background: rgba(248, 113, 113, 0.14);
+      color: #fca5a5;
+      border-color: rgba(248, 113, 113, 0.28);
+    }
+    .mini-action-btn svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 1.9; }
+
+    .empty-msg {
+      text-align: center;
+      color: var(--ui-muted-color);
+      margin: 48px 16px;
+      font-size: 0.88rem;
+      line-height: 1.6;
+      opacity: 0.8;
+    }
+
+    .reading-progress-track {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 2px;
+      background: transparent;
+      pointer-events: none;
+    }
+    .reading-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--chord-color), var(--arrow-color));
+      transition: width 0.08s linear;
+      box-shadow: 0 0 8px var(--chord-color);
+    }
+
+    .player-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 14px;
+      border-bottom: 1px solid var(--glass-line-soft);
+      background: rgba(6, 6, 9, 0.35);
+      overflow-x: auto;
+      scrollbar-width: none;
+      flex-shrink: 0;
+    }
+    .player-toolbar::-webkit-scrollbar { display: none; }
+    .tool-group {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid var(--glass-line-soft);
+      border-radius: 10px;
+      padding: 2px;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+    .tool-btn {
+      height: 30px;
+      min-width: 30px;
+      padding: 0 8px;
+      border-radius: 8px;
+      background: transparent;
+      border: none;
+      color: var(--ui-text-color);
+      font-size: 0.78rem;
+      font-weight: 600;
+      font-family: inherit;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+    .tool-btn:hover { background: rgba(255, 255, 255, 0.09); }
+    .tool-btn.active { background: rgba(255, 255, 255, 0.14); color: var(--chord-color); }
+    .tool-value {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--chord-color);
+      padding: 0 6px;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      user-select: none;
+      white-space: nowrap;
+    }
+    .tool-value.is-original { color: var(--ui-muted-color); }
+
+    .controls-nav {
+      display: flex;
+      gap: 8px;
+      padding: 9px 14px;
+      border-bottom: 1px solid var(--glass-line-soft);
+      flex-shrink: 0;
+    }
+    .controls-nav button {
+      flex: 1;
+      height: 36px;
+      font-size: 0.83rem;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+      background: var(--glass-surface);
+      color: var(--ui-text-color);
+      border: 1px solid var(--glass-line-soft);
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .controls-nav button:hover:not(:disabled) { background: var(--glass-surface-hover); border-color: var(--glass-line); }
+    .controls-nav button:disabled { opacity: 0.3; cursor: not-allowed; }
+    .controls-nav button svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2; }
+
+    #lyrics-container {
+      flex: 1;
+      overflow-y: auto;
+      padding: 24px 20px 120px;
+      scroll-behavior: auto;
+    }
+    .song-content-inner { max-width: 600px; margin: 0 auto; }
+    .song-title {
+      font-family: var(--song-font);
+      font-size: 1.38rem;
+      font-weight: 600;
+      text-align: center;
+      color: var(--ui-text-color);
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--glass-line-soft);
+    }
+    .song-subtitle-meta {
+      text-align: center;
+      font-size: 0.76rem;
+      color: var(--ui-muted-color);
+      margin: 8px 0 20px;
+      letter-spacing: 0.04em;
+    }
+    .lyrics {
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-family: var(--song-font);
+      font-size: var(--song-font-size);
+      line-height: 1.78;
+      color: var(--lyric-color);
+    }
+    .cifra {
+      color: var(--chord-color);
+      font-weight: 600;
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.94em;
+    }
+
+    .fab-container {
+      position: fixed;
+      right: max(20px, calc(50% - 340px));
+      bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+    }
+    .fab-menu {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+      opacity: 0;
+      transform: translateY(10px) scale(0.94);
+      pointer-events: none;
+      transform-origin: bottom right;
+      transition: opacity 0.2s var(--ease-spring), transform 0.24s var(--ease-spring);
+    }
+    .fab-container.open .fab-menu { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
+    .fab-option {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 15px;
+      border-radius: 999px;
+      background: var(--glass-elevated);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      color: var(--ui-text-color);
+      border: 1px solid var(--accent-line);
+      font-size: 0.85rem;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+    }
+    .fab-option svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 1.8; }
+    .fab-option:hover { background: var(--glass-surface-hover); transform: translateX(-2px); }
+    .fab-main {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: var(--glass-elevated);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      color: var(--arrow-color);
+      border: 1px solid var(--accent-line);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
+      transition: transform 0.24s var(--ease-spring), background-color 0.18s ease;
+    }
+    .fab-main svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 2.2; }
+    .fab-container.open .fab-main { transform: rotate(45deg); }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.62);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 120;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 520px;
+      max-height: 88dvh;
+      overflow-y: auto;
+      background: rgba(14, 15, 22, 0.96);
+      border: 1px solid var(--glass-line);
+      border-radius: 20px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.72);
+    }
+    .modal.confirm-modal { max-width: 390px; }
+    .modal h2 { font-size: 1.06rem; font-weight: 600; color: var(--ui-text-color); margin-bottom: 2px; }
+    .modal label { font-size: 0.78rem; color: var(--ui-muted-color); margin-top: 4px; }
+    .modal-message { font-size: 0.88rem; line-height: 1.55; color: var(--ui-muted-color); }
+    .modal input, .modal select, .modal textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--glass-line-soft);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--ui-text-color);
+      font-size: 0.9rem;
+      font-family: inherit;
+      outline: none;
+    }
+    .modal input:focus, .modal select:focus, .modal textarea:focus { border-color: var(--accent-line); }
+    .modal select { color-scheme: dark; }
+    .modal select option { background: #12131c; color: #f8fafc; }
+    .modal textarea { min-height: 165px; resize: vertical; line-height: 1.6; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; }
+    .font-grid, .color-palette {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .font-option, .color-option {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 11px;
+      border-radius: 11px;
+      border: 1px solid var(--glass-line-soft);
+      background: var(--glass-surface);
+      color: var(--ui-text-color);
+      font-size: 0.84rem;
+      cursor: pointer;
+      text-align: left;
+    }
+    .font-option.active, .color-option.active {
+      border-color: var(--arrow-color);
+      background: var(--glass-surface-hover);
+    }
+    .color-swatch {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      flex-shrink: 0;
+    }
+
+    #toast-container {
+      position: fixed;
+      left: 50%;
+      bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+      transform: translateX(-50%);
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+    .toast-pill {
+      padding: 9px 15px;
+      border-radius: 999px;
+      background: rgba(18, 19, 28, 0.94);
+      border: 1px solid var(--glass-line);
+      color: var(--ui-text-color);
+      font-size: 0.82rem;
+      font-weight: 500;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55);
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.22s var(--ease-spring), transform 0.26s var(--ease-spring);
+    }
+    .toast-pill.show { opacity: 1; transform: translateY(0); }
+
+    .repertorio-card {
+      background: var(--glass-surface);
+      border: 1px solid var(--glass-line-soft);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .repertorio-pos {
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--glass-line-soft);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--chord-color);
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+    .color-preview {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--glass-line-soft);
+      border-radius: 12px;
+      padding: 13px 14px;
+      font-family: var(--song-font);
+      font-size: 0.9rem;
+      white-space: pre-wrap;
+      line-height: 1.65;
+      color: var(--lyric-color);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .color-preview-arrow { color: var(--arrow-color); font-size: 1.35rem; font-weight: 600; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .brand-char, .stagger-item { opacity: 1; transform: none; clip-path: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="splash-screen" role="button" aria-label="Pular carregamento">
+    <div class="splash-top-spacer"></div>
+    <div class="splash-center">
+      <div class="splash-badge">
+        <img
+          id="splash-img"
+          src="./Logo_TF_Cifras_512x512.png"
+          alt="TF Cifras"
+          class="splash-logo-img"
+          onerror="if (!this.dataset.fallback) { this.dataset.fallback = '1'; this.src = './logo_tf_cifras_192x192.png'; } else { this.style.display = 'none'; var fb = document.getElementById('splash-svg-fallback'); if (fb) fb.style.display = 'flex'; }"
+        >
+        <div id="splash-svg-fallback" style="display:none;width:100%;height:100%;align-items:center;justify-content:center;flex-direction:column;gap:8px;">
+          <svg class="splash-emblem" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4">
+            <rect x="10" y="10" width="44" height="44" rx="12" opacity="0.35"/>
+            <path d="M23 42V22l18-3v19" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="19" cy="42" r="4"/>
+            <circle cx="37" cy="38" r="4"/>
+          </svg>
+          <span class="splash-brand-word">TF CIFRAS</span>
+        </div>
+      </div>
+      <div class="splash-loading" aria-live="polite">
+        <div class="splash-loading-top">
+          <span>Preparando biblioteca...</span>
+          <span id="splash-percent" class="splash-percent">0%</span>
+        </div>
+        <div class="splash-progress-track">
+          <div id="splash-progress-fill" class="splash-progress-fill"></div>
+        </div>
+      </div>
+    </div>
+    <div class="splash-footer">
+      <div class="splash-credits">
+        <span class="splash-credits-label">Desenvolvido por</span>
+        <div class="splash-handles">
+          <a class="splash-handle-row" href="https://x.com/ferreiraav7" target="_blank" rel="noopener noreferrer" data-splash-link>
+            <span class="splash-handle-net">X · Twitter</span>
+            <span class="splash-handle-value">@ferreiraav7</span>
+          </a>
+          <a class="splash-handle-row" href="https://www.tiktok.com/@ferreiraav7" target="_blank" rel="noopener noreferrer" data-splash-link>
+            <span class="splash-handle-net">TikTok</span>
+            <span class="splash-handle-value">@ferreiraav7</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="app-container">
+    <aside class="desktop-rail" aria-label="Navegação principal">
+      <div class="rail-brand">
+        <span class="brand-title is-settled" style="font-size:0.92rem;">TF CIFRAS</span>
+        <span class="rail-brand-sub">PWA</span>
+      </div>
+      <nav class="rail-nav">
+        <button id="rail-pastas" class="rail-btn active" type="button">
+          <svg viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+          Pastas
+          <span id="rail-count-pastas" class="rail-badge">0</span>
+        </button>
+        <button id="rail-recentes" class="rail-btn" type="button">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          Recentes
+        </button>
+        <button id="rail-repertorio" class="rail-btn" type="button">
+          <svg viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+          Repertório
+          <span id="rail-count-repertorio" class="rail-badge">0</span>
+        </button>
+        <button id="rail-busca" class="rail-btn" type="button">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          Busca
+        </button>
+      </nav>
+      <div class="rail-section-title">Fila da Celebração</div>
+      <div id="rail-queue-list" class="rail-queue-list"></div>
+      <div class="rail-footer">
+        <button id="rail-cores" class="rail-btn" type="button">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          Cores e fontes
+        </button>
+        <button id="rail-exportar" class="rail-btn" type="button">
+          <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Exportar backup
+        </button>
+      </div>
+    </aside>
+
+    <div class="workspace-main">
+      <div class="views-stage">
+        <div id="view-library" class="view active">
+          <header>
+            <h1 id="brand-title" class="brand-title" title="Clique para repetir a animação"></h1>
+            <div class="header-actions">
+              <div class="settings-wrap">
+                <button id="btn-configuracoes" class="icon-btn compact" type="button" aria-label="Configurações" title="Configurações">
+                  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                </button>
+                <div id="settings-menu" class="settings-menu">
+                  <button id="btn-cores-lib" class="settings-item" type="button">
+                    <svg viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+                    Cores e fontes
+                  </button>
+                  <button id="btn-exportar" class="settings-item" type="button">
+                    <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    Exportar backup
+                  </button>
+                  <button id="btn-importar" class="settings-item" type="button">
+                    <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                    Importar backup
+                  </button>
+                </div>
+              </div>
+            </div>
+            <input type="file" id="input-import-json" accept=".json,application/json" style="display:none">
+          </header>
+
+          <div class="search-wrap">
+            <div class="search-box">
+              <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input id="global-search" class="search-input" type="text" placeholder="Buscar pastas, cifras ou letras..." autocomplete="off" spellcheck="false">
+              <span class="search-kbd">⌘K</span>
+              <button id="search-clear" class="search-clear" type="button" aria-label="Limpar busca">
+                <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="tabs-outer" id="tabs-outer">
+            <div class="segmented-tabs" id="segmented-tabs" data-active="pastas">
+              <div class="tab-pill"></div>
+              <button id="tab-pastas" class="tab-btn active" type="button">Pastas</button>
+              <button id="tab-recentes" class="tab-btn" type="button">Recentes</button>
+            </div>
+          </div>
+
+          <div id="panel-search" class="scroll-area" style="display:none">
+            <div id="search-results"></div>
+          </div>
+          <div id="panel-pastas" class="scroll-area">
+            <div id="folders-list"></div>
+          </div>
+          <div id="panel-recentes" class="scroll-area" style="display:none">
+            <div style="display:flex;justify-content:flex-end;margin:6px 0 10px;">
+              <button id="btn-limpar-recentes" class="icon-btn danger" type="button" style="padding:6px 12px;font-size:0.78rem;">Limpar Recentes</button>
+            </div>
+            <div id="recents-list"></div>
+          </div>
+          <div id="panel-repertorio" class="scroll-area" style="display:none">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin:6px 0 12px;gap:8px;">
+              <span class="section-label" style="margin:0;">Repertório da Celebração</span>
+              <button id="btn-limpar-repertorio" class="icon-btn danger" type="button" style="padding:6px 12px;font-size:0.78rem;">Limpar Fila</button>
+            </div>
+            <div id="repertorio-list"></div>
+          </div>
+        </div>
+
+        <div id="view-folder" class="view">
+          <header>
+            <button id="btn-voltar-pastas" class="icon-btn compact" type="button" aria-label="Voltar" title="Voltar">
+              <svg viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+            </button>
+            <h1 id="current-folder-title">Pasta</h1>
+            <div class="header-actions">
+              <div class="settings-wrap">
+                <button id="btn-acoes-pasta" class="icon-btn compact" type="button" aria-label="Opções da pasta" title="Opções da pasta">
+                  <svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg>
+                </button>
+                <div id="folder-menu" class="settings-menu">
+                  <button id="btn-cores-pasta" class="settings-item" type="button">
+                    <svg viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+                    Cores e fontes
+                  </button>
+                  <button id="btn-excluir-pasta-atual" class="settings-item danger" type="button">
+                    <svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
+                    Excluir pasta
+                  </button>
+                </div>
+              </div>
+            </div>
+          </header>
+          <div class="scroll-area">
+            <div id="subfolders-section" style="display:none">
+              <div class="section-header-row">
+                <span class="section-label">Subpastas</span>
+                <span id="subfolders-count" class="section-count"></span>
+              </div>
+              <div id="subfolders-list"></div>
+            </div>
+            <div class="section-header-row">
+              <span class="section-label">Cifras</span>
+              <span id="songs-count" class="section-count"></span>
+            </div>
+            <div id="songs-list"></div>
+          </div>
+        </div>
+
+        <div id="view-player" class="view">
+          <header>
+            <button id="btn-voltar-lista" class="icon-btn compact" type="button" aria-label="Voltar para a lista" title="Voltar para a lista">
+              <svg viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+            </button>
+            <h1 id="player-folder-name">Cifra</h1>
+            <div class="header-actions">
+              <button id="btn-editar-player" class="icon-btn compact" type="button" title="Editar cifra" aria-label="Editar cifra">
+                <svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+              </button>
+              <button id="btn-mover-player" class="icon-btn" type="button" style="padding:7px 11px;font-size:0.8rem;">Mover</button>
+            </div>
+            <div class="reading-progress-track">
+              <div id="reading-progress-bar" class="reading-progress-bar"></div>
+            </div>
+          </header>
+
+          <div class="player-toolbar">
+            <div class="tool-group" title="Transposição de tom">
+              <button id="btn-tom-menos" class="tool-btn" type="button" aria-label="Descer meio tom">−½</button>
+              <span id="tom-display" class="tool-value is-original" title="Clique para voltar ao tom original">Original</span>
+              <button id="btn-tom-mais" class="tool-btn" type="button" aria-label="Subir meio tom">+½</button>
+            </div>
+
+            <div class="tool-group" title="Rolagem automática (Espaço)">
+              <button id="btn-autoscroll" class="tool-btn" type="button" aria-label="Iniciar ou pausar rolagem">
+                <svg id="icon-play" viewBox="0 0 24 24" width="13" height="13"><polygon points="5 3 19 12 5 21 5 3" fill="currentColor"/></svg>
+                <svg id="icon-pause" viewBox="0 0 24 24" width="13" height="13" style="display:none"><rect x="6" y="4" width="4" height="16" fill="currentColor"/><rect x="14" y="4" width="4" height="16" fill="currentColor"/></svg>
+                <span>Rolar</span>
+              </button>
+              <button id="btn-scroll-speed" class="tool-btn" type="button" title="Velocidade da rolagem" style="color:var(--chord-color);min-width:38px;">1x</button>
+            </div>
+
+            <div class="tool-group" title="Tamanho do texto">
+              <button id="btn-font-menos" class="tool-btn" type="button" aria-label="Diminuir fonte">A−</button>
+              <button id="btn-font-mais" class="tool-btn" type="button" aria-label="Aumentar fonte">A+</button>
+            </div>
+
+            <div class="tool-group" title="Tela sempre ativa e layout">
+              <button id="btn-wakelock" class="tool-btn" type="button" aria-label="Manter tela ativa">Tela</button>
+              <button id="btn-columns" class="tool-btn" type="button" aria-label="Alternar duas colunas" style="display:none">2 col</button>
+            </div>
+          </div>
+
+          <div class="controls-nav">
+            <button id="prevBtn" type="button">
+              <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+              Anterior
+            </button>
+            <button id="nextBtn" type="button">
+              Próxima
+              <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+          </div>
+
+          <div id="lyrics-container">
+            <div id="song-content-inner" class="song-content-inner">
+              <h2 id="titulo" class="song-title"></h2>
+              <div id="song-subtitle-meta" class="song-subtitle-meta"></div>
+              <pre id="letra" class="lyrics"></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="fab-container" class="fab-container">
+      <div id="fab-menu" class="fab-menu" role="menu">
+        <button id="fab-nova-cifra" class="fab-option" type="button" role="menuitem">
+          <svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+          Adicionar cifra
+        </button>
+        <button id="fab-nova-pasta" class="fab-option" type="button" role="menuitem">
+          <svg viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+          Criar nova pasta
+        </button>
+        <button id="fab-nova-subpasta" class="fab-option" type="button" role="menuitem" style="display:none">
+          <svg viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/><line x1="12" y1="11" x2="12" y2="17"/><line x1="9" y1="14" x2="15" y2="14"/></svg>
+          Criar subpasta
+        </button>
+      </div>
+      <button id="fab-main" class="fab-main" type="button" aria-label="Adicionar" aria-expanded="false" title="Adicionar">
+        <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div id="toast-container" aria-live="polite"></div>
+
+  <div id="modal-cores" class="modal-overlay">
+    <div class="modal">
+      <h2>Cores e Fontes</h2>
+      <label>Fonte</label><div id="palette-fonte" class="font-grid"></div>
+      <label>Cores das Letras</label><div id="palette-letra" class="color-palette"></div>
+      <label>Cores das Cifras</label><div id="palette-cifra" class="color-palette"></div>
+      <label>Cores do Fundo</label><div id="palette-fundo" class="color-palette"></div>
+      <label>Cores dos Contornos</label><div id="palette-contorno" class="color-palette"></div>
+      <label>Cores das Setas</label><div id="palette-tema" class="color-palette"></div>
+      <div class="color-preview">
+        <div><span class="cifra">D7(9)   B7(9-)   Em7(5-)   A7(5+)</span>
+Eis-me aqui, Senhor</div>
+        <span class="color-preview-arrow">›</span>
+      </div>
+      <div class="modal-actions">
+        <button id="btn-resetar-cores" class="icon-btn" type="button">Padrão</button>
+        <button id="btn-fechar-cores" class="icon-btn primary" type="button">Concluir</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-pasta" class="modal-overlay">
+    <div class="modal">
+      <h2 id="modal-pasta-titulo">Criar Nova Pasta</h2>
+      <label for="input-pasta-nome">Nome</label>
+      <input type="text" id="input-pasta-nome" placeholder="Ex.: Cantos Marianos">
+      <div id="pasta-pai-row" style="display:none">
+        <label for="select-pasta-pai">Pasta pai</label>
+        <select id="select-pasta-pai"></select>
+      </div>
+      <div class="modal-actions">
+        <button id="btn-cancelar-pasta" class="icon-btn" type="button">Cancelar</button>
+        <button id="btn-criar-pasta" class="icon-btn primary" type="button">Criar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-musica" class="modal-overlay">
+    <div class="modal">
+      <h2 id="modal-musica-titulo">Adicionar Cifra</h2>
+      <label for="input-musica-titulo">Título</label>
+      <input type="text" id="input-musica-titulo" placeholder="Ex.: Eis-me Aqui, Senhor">
+      <label for="select-musica-pasta">Pasta</label>
+      <select id="select-musica-pasta"></select>
+      <label for="input-musica-conteudo">Cifra e Letra</label>
+      <textarea id="input-musica-conteudo" placeholder="Cole a cifra com os acordes acima da letra..."></textarea>
+      <div class="modal-actions">
+        <button id="btn-cancelar-musica" class="icon-btn" type="button">Cancelar</button>
+        <button id="btn-salvar-musica" class="icon-btn primary" type="button">Salvar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-mover" class="modal-overlay">
+    <div class="modal">
+      <h2>Mover Cifra</h2>
+      <label for="select-mover-pasta">Nova pasta</label>
+      <select id="select-mover-pasta"></select>
+      <div class="modal-actions">
+        <button id="btn-cancelar-mover" class="icon-btn" type="button">Cancelar</button>
+        <button id="btn-confirmar-mover" class="icon-btn primary" type="button">Mover</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-confirmar" class="modal-overlay">
+    <div class="modal confirm-modal">
+      <h2 id="confirm-titulo">Tem certeza?</h2>
+      <p id="confirm-mensagem" class="modal-message"></p>
+      <div class="modal-actions">
+        <button id="btn-confirm-cancelar" class="icon-btn" type="button">Cancelar</button>
+        <button id="btn-confirm-acao" class="icon-btn danger" type="button">Excluir</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var STORAGE_KEY = 'biblioteca_cifras_missa_v16';
+
+      var CORES_LETRA = [
+        { id: 'branco', nome: 'Branco', hex: '#f8fafc' },
+        { id: 'cinza', nome: 'Cinza claro', hex: '#cbd5e1' },
+        { id: 'ciano', nome: 'Ciano', hex: '#22d3ee' }
+      ];
+
+      var CORES_CIFRA = [
+        { id: 'branco', nome: 'Branco', hex: '#ffffff' },
+        { id: 'cinza', nome: 'Cinza claro', hex: '#cbd5e1' },
+        { id: 'amarelo', nome: 'Amarelo', hex: '#ffd43b' },
+        { id: 'verde', nome: 'Verde', hex: '#4ade80' },
+        { id: 'azul', nome: 'Azul', hex: '#60a5fa' },
+        { id: 'laranja', nome: 'Laranja', hex: '#ff8c00' },
+        { id: 'ciano', nome: 'Ciano', hex: '#22d3ee' },
+        { id: 'rosa', nome: 'Rosa', hex: '#f472b6' }
+      ];
+
+      var FUNDOS = [
+        { id: 'cristal', nome: 'Bem translúcido', hex: '#ffffff', base: '#060609', glow1: 'rgba(255, 255, 255, 0.085)', glow2: 'rgba(255, 255, 255, 0.04)', glow3: 'rgba(255, 255, 255, 0.06)', surface: 'rgba(255, 255, 255, 0.028)', hover: 'rgba(255, 255, 255, 0.068)' },
+        { id: 'branco', nome: 'Branco névoa', hex: '#f8fafc', base: '#090b10', glow1: 'rgba(248, 250, 252, 0.16)', glow2: 'rgba(226, 232, 240, 0.10)', glow3: 'rgba(248, 250, 252, 0.12)', surface: 'rgba(255, 255, 255, 0.075)', hover: 'rgba(255, 255, 255, 0.14)' },
+        { id: 'ambar', nome: 'Âmbar suave', hex: '#ff8c00', base: '#0c0702', glow1: 'rgba(255, 140, 0, 0.22)', glow2: 'rgba(255, 168, 52, 0.12)', glow3: 'rgba(234, 88, 12, 0.16)', surface: 'rgba(255, 140, 0, 0.06)', hover: 'rgba(255, 140, 0, 0.13)' },
+        { id: 'safira', nome: 'Safira', hex: '#60a5fa', base: '#030812', glow1: 'rgba(59, 130, 246, 0.22)', glow2: 'rgba(96, 165, 250, 0.12)', glow3: 'rgba(37, 99, 235, 0.16)', surface: 'rgba(59, 130, 246, 0.07)', hover: 'rgba(59, 130, 246, 0.14)' },
+        { id: 'esmeralda', nome: 'Esmeralda', hex: '#34d399', base: '#030d09', glow1: 'rgba(16, 185, 129, 0.20)', glow2: 'rgba(52, 211, 153, 0.12)', glow3: 'rgba(5, 150, 105, 0.16)', surface: 'rgba(16, 185, 129, 0.07)', hover: 'rgba(16, 185, 129, 0.14)' },
+        { id: 'ametista', nome: 'Ametista', hex: '#c084fc', base: '#080410', glow1: 'rgba(168, 85, 247, 0.22)', glow2: 'rgba(192, 132, 252, 0.12)', glow3: 'rgba(126, 34, 206, 0.16)', surface: 'rgba(168, 85, 247, 0.07)', hover: 'rgba(168, 85, 247, 0.14)' }
+      ];
+
+      var CONTORNOS = [
+        { id: 'branco', nome: 'Branco', hex: '#ffffff', line: 'rgba(255,255,255,0.16)', soft: 'rgba(255,255,255,0.09)', accent: 'rgba(255,255,255,0.34)' },
+        { id: 'cinza', nome: 'Cinza claro', hex: '#cbd5e1', line: 'rgba(203,213,225,0.22)', soft: 'rgba(203,213,225,0.11)', accent: 'rgba(226,232,240,0.42)' },
+        { id: 'ambar', nome: 'Âmbar', hex: '#ff8c00', line: 'rgba(255,140,0,0.32)', soft: 'rgba(255,140,0,0.14)', accent: 'rgba(255,140,0,0.58)' },
+        { id: 'esmeralda', nome: 'Esmeralda', hex: '#34d399', line: 'rgba(52,211,153,0.32)', soft: 'rgba(52,211,153,0.14)', accent: 'rgba(52,211,153,0.58)' },
+        { id: 'safira', nome: 'Safira', hex: '#60a5fa', line: 'rgba(96,165,250,0.32)', soft: 'rgba(96,165,250,0.14)', accent: 'rgba(96,165,250,0.58)' },
+        { id: 'ametista', nome: 'Ametista', hex: '#c084fc', line: 'rgba(192,132,252,0.32)', soft: 'rgba(192,132,252,0.14)', accent: 'rgba(192,132,252,0.58)' }
+      ];
+
+      var SETAS = [
+        { id: 'branco', nome: 'Branca', hex: '#ffffff', arrow: '#ffffff' },
+        { id: 'safira', nome: 'Safira', hex: '#60a5fa', arrow: '#60a5fa' }
+      ];
+
+      var FONTES = [
+        { id: 'moderna', nome: 'Moderna', stack: "'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', sans-serif" },
+        { id: 'editorial', nome: 'Editorial', stack: "'Newsreader', Georgia, serif" },
+        { id: 'mono', nome: 'Monoespaçada', stack: "'JetBrains Mono', Consolas, 'Courier New', monospace" }
+      ];
+
+      var PASTAS_PADRAO = [
+        { id: 'entrada', nome: 'Canto de Entrada', parentId: null },
+        { id: 'penitencial', nome: 'Ato Penitencial', parentId: null },
+        { id: 'gloria', nome: 'Glória', parentId: null },
+        { id: 'salmo', nome: 'Salmo Responsorial', parentId: null },
+        { id: 'aclamacao', nome: 'Aclamação', parentId: null },
+        { id: 'ofertorio', nome: 'Ofertório', parentId: null },
+        { id: 'comunhao', nome: 'Comunhão', parentId: null },
+        { id: 'pos-comunhao', nome: 'Pós-Comunhão', parentId: null },
+        { id: 'final', nome: 'Canto Final', parentId: null },
+        { id: 'adoracao', nome: 'Adoração ao Santíssimo', parentId: null }
+      ];
+
+      var SEED_MUSICAS = [
+        {
+          id: 'seed_entrada_1',
+          pastaId: 'entrada',
+          titulo: 'Eis-me Aqui, Senhor',
+          conteudo:
+            'Intro: G  D/F#  Em7  C9  D\n\n' +
+            'G           D/F#       Em7\n' +
+            'Eis-me aqui, Senhor, eis-me aqui, Senhor\n' +
+            'C9          Am7        D7(4)  D7\n' +
+            'Para fazer Tua vontade, para viver do Teu amor\n' +
+            'G           D/F#       Em7\n' +
+            'Eis-me aqui, Senhor, eis-me aqui, Senhor\n' +
+            'C9          D7         G\n' +
+            'Para fazer Tua vontade, Senhor\n\n' +
+            'Refrão:\n' +
+            'C9          D/C        Bm7    Em7\n' +
+            'O Senhor é o pastor que me conduz\n' +
+            'Am7         D7         G   G7\n' +
+            'Por caminhos nunca vistos me enviou\n' +
+            'C9          D/C        Bm7    Em7\n' +
+            'Sou chamado a ser fermento, sal e luz\n' +
+            'Am7         D7         G\n' +
+            'E por isso respondi: aqui estou!'
+        },
+        {
+          id: 'seed_ofertorio_1',
+          pastaId: 'ofertorio',
+          titulo: 'Sabes, Senhor',
+          conteudo:
+            'C         G/B        Am7       Am7/G\n' +
+            'Sabes, Senhor, o que temos é tão pouco pra dar\n' +
+            'F         C/E        Dm7       G7\n' +
+            'Mas este pouco, nós queremos com os irmãos compartilhar\n\n' +
+            'C         Em7        Am7       F\n' +
+            'Queremos nesta hora, diante dos irmãos\n' +
+            'C         G7         C\n' +
+            'Comprometer a vida, buscando a união'
+        },
+        {
+          id: 'seed_comunhao_1',
+          pastaId: 'comunhao',
+          titulo: 'Pão da Vida',
+          conteudo:
+            'D           A/C#       Bm7\n' +
+            'Na comunhão recebemos Teu corpo e sangue, Senhor\n' +
+            'G           Em7        A7(4)  A7\n' +
+            'E Tua vida divina faz morada em nós\n\n' +
+            'Refrão:\n' +
+            'D           F#m7       G      Em7\n' +
+            'Pão da vida, fonte de eterna alegria\n' +
+            'A7          F#7/A#     Bm7\n' +
+            'Alimento do céu que nos conduz\n' +
+            'G           A7         D\n' +
+            'No caminho da paz e do amor'
+        }
+      ];
+
+      function clonarPadrao(incluirSeed) {
+        return {
+          pastas: JSON.parse(JSON.stringify(PASTAS_PADRAO)),
+          musicas: incluirSeed ? JSON.parse(JSON.stringify(SEED_MUSICAS)) : [],
+          recentes: [],
+          repertorio: [],
+          cores: { letra: 'branco', cifra: 'amarelo' },
+          fonte: 'moderna',
+          fundo: 'cristal',
+          contorno: 'branco',
+          tema: 'branco',
+          fontSize: 1.04,
+          twoColumns: false
+        };
+      }
+
+      var db = clonarPadrao(false);
+      var pastaAtualId = null;
+      var musicaAtualId = null;
+      var musicaParaMoverId = null;
+      var musicaEditandoId = null;
+      var abaAtual = 'pastas';
+      var modoCriacaoPasta = 'pasta';
+      var acaoConfirmacaoPendente = null;
+      var splashFechado = false;
+      var splashTimerId = null;
+      var marcaSettleTimer = null;
+      var marcaLoopTimer = null;
+
+      var transposeOffset = 0;
+      var autoScrollActive = false;
+      var autoScrollRaf = null;
+      var autoScrollLastTime = 0;
+      var autoScrollAccum = 0;
+      var scrollSpeeds = [0.5, 1, 1.5, 2, 3];
+      var scrollSpeedIdx = 1;
+      var wakeLockSentinel = null;
+      var wakeLockActive = false;
+
+      function esc(s) {
+        return String(s || '').replace(/[&<>"']/g, function (c) {
+          return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+        });
+      }
+
+      function findById(arr, id, fb) {
+        return arr.find(function (x) { return x.id === id; }) || fb;
+      }
+
+      function toast(msg) {
+        var container = document.getElementById('toast-container');
+        if (!container) return;
+        var el = document.createElement('div');
+        el.className = 'toast-pill';
+        el.textContent = msg;
+        container.appendChild(el);
+        requestAnimationFrame(function () { el.classList.add('show'); });
+        setTimeout(function () {
+          el.classList.remove('show');
+          setTimeout(function () {
+            if (el.parentNode) el.parentNode.removeChild(el);
+          }, 320);
+        }, 2200);
+      }
+
+      function abrirConfirmacao(opcoes) {
+        acaoConfirmacaoPendente = opcoes.onConfirm || null;
+        document.getElementById('confirm-titulo').textContent = opcoes.titulo || 'Tem certeza?';
+        document.getElementById('confirm-mensagem').textContent = opcoes.mensagem || 'Essa ação não pode ser desfeita.';
+        var btnAcao = document.getElementById('btn-confirm-acao');
+        btnAcao.textContent = opcoes.textoBotao || 'Excluir';
+        btnAcao.className = 'icon-btn ' + (opcoes.perigoso === false ? 'primary' : 'danger');
+        document.getElementById('modal-confirmar').classList.add('open');
+      }
+
+      function fecharConfirmacao() {
+        acaoConfirmacaoPendente = null;
+        document.getElementById('modal-confirmar').classList.remove('open');
+      }
+
+      function salvarDados() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(db)); } catch (e) {}
+      }
+
+      function limparNomePasta(pasta) {
+        if (!pasta || typeof pasta.nome !== 'string') return '';
+        if (pasta.id === 'penitencial') return 'Ato Penitencial';
+        return pasta.nome.replace(/\s*\(kyrie\)\s*/ig, '').trim();
+      }
+
+      function mesclarPastasPadrao(pastasSalvas) {
+        var base = [], ids = {};
+        if (Array.isArray(pastasSalvas)) {
+          pastasSalvas.forEach(function (p) {
+            if (!p || !p.id) return;
+            ids[p.id] = true;
+            base.push({ id: p.id, nome: limparNomePasta(p), parentId: p.parentId || null });
+          });
+        }
+        PASTAS_PADRAO.forEach(function (padrao) {
+          if (!ids[padrao.id]) {
+            ids[padrao.id] = true;
+            base.push({ id: padrao.id, nome: padrao.nome, parentId: null });
+          }
+        });
+        return base;
+      }
+
+      function carregarDados() {
+        try {
+          var texto = localStorage.getItem(STORAGE_KEY);
+          if (!texto) return clonarPadrao(true);
+          var raw = JSON.parse(texto);
+          if (!raw || !Array.isArray(raw.pastas) || !Array.isArray(raw.musicas)) return clonarPadrao(true);
+          var merged = Object.assign(clonarPadrao(false), raw);
+          merged.pastas = mesclarPastasPadrao(raw.pastas);
+          merged.cores = Object.assign({ letra: 'branco', cifra: 'amarelo' }, raw.cores || {});
+          if (!CORES_LETRA.some(function (c) { return c.id === merged.cores.letra; })) merged.cores.letra = 'branco';
+          if (!FONTES.some(function (f) { return f.id === merged.fonte; })) merged.fonte = 'moderna';
+          if (!SETAS.some(function (s) { return s.id === merged.tema; })) merged.tema = 'branco';
+          if (typeof merged.fontSize !== 'number' || isNaN(merged.fontSize)) merged.fontSize = 1.04;
+          if (!Array.isArray(merged.repertorio)) merged.repertorio = [];
+          merged.twoColumns = Boolean(merged.twoColumns);
+          return merged;
+        } catch (e) {
+          return clonarPadrao(true);
+        }
+      }
+
+      function aplicarLayoutColunas() {
+        var inner = document.getElementById('song-content-inner');
+        var btn = document.getElementById('btn-columns');
+        if (inner) inner.classList.toggle('two-column', Boolean(db.twoColumns));
+        if (btn) btn.classList.toggle('active', Boolean(db.twoColumns));
+      }
+
+      function atualizarRailEstado() {
+        var totalPastas = db.pastas.filter(function (p) { return !p.parentId; }).length;
+        var rep = (db.repertorio || []).filter(function (id) {
+          return db.musicas.some(function (m) { return m.id === id; });
+        });
+        var elP = document.getElementById('rail-count-pastas');
+        var elR = document.getElementById('rail-count-repertorio');
+        if (elP) elP.textContent = String(totalPastas);
+        if (elR) elR.textContent = String(rep.length);
+
+        document.getElementById('rail-pastas').classList.toggle('active', abaAtual === 'pastas');
+        document.getElementById('rail-recentes').classList.toggle('active', abaAtual === 'recentes');
+        document.getElementById('rail-repertorio').classList.toggle('active', abaAtual === 'repertorio');
+
+        var qList = document.getElementById('rail-queue-list');
+        if (!qList) return;
+        qList.innerHTML = '';
+        if (!rep.length) {
+          qList.innerHTML = '<div style="font-size:0.74rem;color:var(--ui-muted-color);padding:8px 10px;opacity:0.7;">Use o ícone de fila nas cifras para montar a missa.</div>';
+          return;
+        }
+        rep.forEach(function (id, idx) {
+          var m = db.musicas.find(function (x) { return x.id === id; });
+          if (!m) return;
+          var row = document.createElement('div');
+          row.className = 'rail-queue-item' + (id === musicaAtualId ? ' active' : '');
+          row.innerHTML =
+            '<span style="color:var(--chord-color);font-variant-numeric:tabular-nums;font-weight:600;">' + (idx + 1) + '</span>' +
+            '<span class="rail-queue-title">' + esc(m.titulo) + '</span>' +
+            '<button class="rail-queue-rm" type="button" title="Remover da fila">✕</button>';
+          row.onclick = function () { abrirPlayer(m.id); };
+          row.querySelector('.rail-queue-rm').onclick = function (e) {
+            e.stopPropagation();
+            removerDoRepertorio(m.id);
+          };
+          qList.appendChild(row);
+        });
+      }
+
+      function alternarRepertorio(id) {
+        db.repertorio = db.repertorio || [];
+        var idx = db.repertorio.indexOf(id);
+        if (idx === -1) {
+          db.repertorio.push(id);
+          toast('Adicionada ao repertório');
+        } else {
+          db.repertorio.splice(idx, 1);
+          toast('Removida do repertório');
+        }
+        salvarDados();
+        atualizarRailEstado();
+        if (abaAtual === 'repertorio') renderizarRepertorio();
+      }
+
+      function removerDoRepertorio(id) {
+        db.repertorio = (db.repertorio || []).filter(function (x) { return x !== id; });
+        salvarDados();
+        atualizarRailEstado();
+        if (abaAtual === 'repertorio') renderizarRepertorio();
+      }
+
+      function moverRepertorio(idx, delta) {
+        var arr = db.repertorio || [];
+        var target = idx + delta;
+        if (target < 0 || target >= arr.length) return;
+        var tmp = arr[idx];
+        arr[idx] = arr[target];
+        arr[target] = tmp;
+        salvarDados();
+        renderizarRepertorio();
+        atualizarRailEstado();
+      }
+
+      function renderizarRepertorio() {
+        var list = document.getElementById('repertorio-list');
+        list.innerHTML = '';
+        var arr = (db.repertorio || []).filter(function (id) {
+          return db.musicas.some(function (m) { return m.id === id; });
+        });
+        if (!arr.length) {
+          list.innerHTML = '<div class="empty-msg">Seu repertório está vazio.<br>Fixe cifras de qualquer pasta para seguir a ordem da celebração.</div>';
+          return;
+        }
+        arr.forEach(function (id, idx) {
+          var m = db.musicas.find(function (x) { return x.id === id; });
+          if (!m) return;
+          var pasta = db.pastas.find(function (p) { return p.id === m.pastaId; });
+          var row = document.createElement('div');
+          row.className = 'repertorio-card stagger-item';
+          row.style.setProperty('--idx', String(Math.min(idx, 12)));
+          row.innerHTML =
+            '<span class="repertorio-pos">' + (idx + 1) + '</span>' +
+            '<div class="song-item-main" style="cursor:pointer;">' +
+              '<span class="song-item-title">' + esc(m.titulo) + '</span>' +
+              '<span class="song-meta">' + esc(pasta ? pasta.nome : 'Biblioteca') + '</span>' +
+            '</div>' +
+            '<div class="song-item-actions">' +
+              '<button class="mini-action-btn" type="button" title="Subir" ' + (idx === 0 ? 'disabled' : '') + '>↑</button>' +
+              '<button class="mini-action-btn" type="button" title="Descer" ' + (idx === arr.length - 1 ? 'disabled' : '') + '>↓</button>' +
+              '<button class="mini-action-btn danger" type="button" title="Remover">✕</button>' +
+            '</div>';
+          row.querySelector('.song-item-main').onclick = function () { abrirPlayer(m.id); };
+          var btns = row.querySelectorAll('.mini-action-btn');
+          btns[0].onclick = function (e) { e.stopPropagation(); moverRepertorio(idx, -1); };
+          btns[1].onclick = function (e) { e.stopPropagation(); moverRepertorio(idx, 1); };
+          btns[2].onclick = function (e) { e.stopPropagation(); removerDoRepertorio(m.id); };
+          list.appendChild(row);
+        });
+      }
+
+      function selecionarAba(aba) {
+        abaAtual = aba;
+        var searchInput = document.getElementById('global-search');
+        if (searchInput && searchInput.value.trim()) {
+          searchInput.value = '';
+          executarBusca();
+        }
+        var tabs = document.getElementById('segmented-tabs');
+        if (tabs) tabs.setAttribute('data-active', aba === 'recentes' ? 'recentes' : 'pastas');
+        document.getElementById('tab-pastas').classList.toggle('active', aba === 'pastas');
+        document.getElementById('tab-recentes').classList.toggle('active', aba === 'recentes');
+
+        document.getElementById('panel-pastas').style.display = (aba === 'pastas') ? 'block' : 'none';
+        document.getElementById('panel-recentes').style.display = (aba === 'recentes') ? 'block' : 'none';
+        document.getElementById('panel-repertorio').style.display = (aba === 'repertorio') ? 'block' : 'none';
+        document.getElementById('panel-search').style.display = 'none';
+
+        if (aba === 'pastas') renderizarBiblioteca();
+        if (aba === 'recentes') renderizarRecentes();
+        if (aba === 'repertorio') renderizarRepertorio();
+        atualizarRailEstado();
+        trocarTela('view-library');
+      }
+
+      function renderizarBiblioteca() {
+        var list = document.getElementById('folders-list');
+        list.innerHTML = '';
+        db.pastas.filter(function (p) { return !p.parentId; }).forEach(function (p, i) {
+          list.appendChild(criarCardPasta(p, i));
+        });
+        atualizarRailEstado();
+      }
+
+      function aplicarCores() {
+        var letra = findById(CORES_LETRA, db.cores.letra, CORES_LETRA[0]).hex;
+        var cifra = findById(CORES_CIFRA, db.cores.cifra, CORES_CIFRA[2]).hex;
+        var fundo = findById(FUNDOS, db.fundo, FUNDOS[0]);
+        var contorno = findById(CONTORNOS, db.contorno, CONTORNOS[0]);
+        var seta = findById(SETAS, db.tema, SETAS[0]);
+        var fonte = findById(FONTES, db.fonte, FONTES[0]).stack;
+        var r = document.documentElement.style;
+        r.setProperty('--lyric-color', letra);
+        r.setProperty('--ui-text-color', letra);
+        r.setProperty('--ui-muted-color', letra === '#f8fafc' ? '#94a3b8' : letra);
+        r.setProperty('--chord-color', cifra);
+        r.setProperty('--bg-base', fundo.base);
+        r.setProperty('--bg-glow-1', fundo.glow1);
+        r.setProperty('--bg-glow-2', fundo.glow2);
+        r.setProperty('--bg-glow-3', fundo.glow3);
+        r.setProperty('--glass-surface', fundo.surface);
+        r.setProperty('--glass-surface-hover', fundo.hover);
+        r.setProperty('--glass-line', contorno.line);
+        r.setProperty('--glass-line-soft', contorno.soft);
+        r.setProperty('--accent-line', contorno.accent);
+        r.setProperty('--arrow-color', seta.arrow);
+        r.setProperty('--accent', seta.arrow);
+        r.setProperty('--song-font', fonte);
+        r.setProperty('--song-font-size', (db.fontSize || 1.04).toFixed(2) + 'rem');
+        renderPaletas();
+      }
+
+      function renderLista(id, items, getActive, onSelect, showSwatch) {
+        var el = document.getElementById(id);
+        el.innerHTML = '';
+        items.forEach(function (it) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = (showSwatch ? 'color-option' : 'font-option') + (getActive() === it.id ? ' active' : '');
+          if (showSwatch) {
+            b.innerHTML = '<span class="color-swatch" style="background:' + it.hex + '"></span><span>' + esc(it.nome) + '</span>';
+          } else {
+            b.style.fontFamily = it.stack;
+            b.textContent = it.nome;
+          }
+          b.onclick = function () {
+            onSelect(it.id);
+            salvarDados();
+            aplicarCores();
+          };
+          el.appendChild(b);
+        });
+      }
+
+      function renderPaletas() {
+        renderLista('palette-fonte', FONTES, function () { return db.fonte; }, function (v) { db.fonte = v; }, false);
+        renderLista('palette-letra', CORES_LETRA, function () { return db.cores.letra; }, function (v) { db.cores.letra = v; }, true);
+        renderLista('palette-cifra', CORES_CIFRA, function () { return db.cores.cifra; }, function (v) { db.cores.cifra = v; }, true);
+        renderLista('palette-fundo', FUNDOS, function () { return db.fundo; }, function (v) { db.fundo = v; }, true);
+        renderLista('palette-contorno', CONTORNOS, function () { return db.contorno; }, function (v) { db.contorno = v; }, true);
+        renderLista('palette-tema', SETAS, function () { return db.tema; }, function (v) { db.tema = v; }, true);
+      }
+
+      function prepararMarca() {
+        var el = document.getElementById('brand-title');
+        el.innerHTML = '';
+        'TF CIFRAS'.split('').forEach(function (ch, i) {
+          var s = document.createElement('span');
+          s.className = 'brand-char' + (ch === ' ' ? ' space' : (i >= 3 ? ' accent' : ''));
+          s.style.setProperty('--i', String(i));
+          if (ch !== ' ') s.textContent = ch;
+          el.appendChild(s);
+        });
+      }
+
+      function animarMarca() {
+        var el = document.getElementById('brand-title');
+        if (!el) return;
+        if (!el.childNodes.length) prepararMarca();
+        clearTimeout(marcaSettleTimer);
+        el.classList.remove('is-animating', 'is-settled');
+        void el.offsetWidth;
+        el.classList.add('is-animating');
+        marcaSettleTimer = setTimeout(function () {
+          el.classList.remove('is-animating');
+          el.classList.add('is-settled');
+        }, 1200);
+      }
+
+      function iniciarLoopMarca() {
+        clearInterval(marcaLoopTimer);
+        marcaLoopTimer = setInterval(function () {
+          var viewLib = document.getElementById('view-library');
+          if (splashFechado && viewLib && viewLib.classList.contains('active')) animarMarca();
+        }, 9000);
+      }
+
+      function atualizarFabContexto(telaId) {
+        var btnSub = document.getElementById('fab-nova-subpasta');
+        if (!btnSub) return;
+        if (telaId !== 'view-folder' || !pastaAtualId) {
+          btnSub.style.display = 'none';
+          return;
+        }
+        var pastaAtual = db.pastas.find(function (p) { return p.id === pastaAtualId; });
+        btnSub.style.display = (pastaAtual && !pastaAtual.parentId) ? 'inline-flex' : 'none';
+      }
+
+      function fecharFab() {
+        var fab = document.getElementById('fab-container');
+        var btn = document.getElementById('fab-main');
+        if (fab) fab.classList.remove('open');
+        if (btn) btn.setAttribute('aria-expanded', 'false');
+      }
+
+      function alternarFab() {
+        var fab = document.getElementById('fab-container');
+        var btn = document.getElementById('fab-main');
+        if (!fab) return;
+        var aberto = fab.classList.toggle('open');
+        if (btn) btn.setAttribute('aria-expanded', aberto ? 'true' : 'false');
+      }
+
+      function fecharMenus() {
+        document.querySelectorAll('.settings-menu').forEach(function (m) { m.classList.remove('open'); });
+        fecharFab();
+      }
+
+      function fecharModais() {
+        musicaEditandoId = null;
+        acaoConfirmacaoPendente = null;
+        document.querySelectorAll('.modal-overlay').forEach(function (m) { m.classList.remove('open'); });
+      }
+
+      function trocarTela(id) {
+        fecharMenus();
+        if (id !== 'view-player') pararAutoScroll();
+        document.querySelectorAll('.view').forEach(function (v) {
+          v.classList.toggle('active', v.id === id);
+        });
+        var fab = document.getElementById('fab-container');
+        if (fab) fab.style.display = (id === 'view-player') ? 'none' : 'flex';
+        atualizarFabContexto(id);
+        if (id === 'view-library' && splashFechado) animarMarca();
+      }
+
+      function contarCifras(pid) {
+        var total = db.musicas.filter(function (m) { return m.pastaId === pid; }).length;
+        db.pastas.filter(function (p) { return p.parentId === pid; }).forEach(function (f) {
+          total += contarCifras(f.id);
+        });
+        return total;
+      }
+
+      function criarCardPasta(p, idx) {
+        var d = document.createElement('div');
+        d.className = 'folder-card stagger-item';
+        d.style.setProperty('--idx', String(Math.min(idx || 0, 14)));
+        var qtd = contarCifras(p.id);
+        d.innerHTML =
+          '<div class="folder-icon-wrap"><svg viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></div>' +
+          '<div class="folder-info">' +
+            '<span class="folder-name">' + esc(p.nome) + '</span>' +
+            '<span class="folder-count">' + qtd + (qtd === 1 ? ' cifra' : ' cifras') + '</span>' +
+          '</div>' +
+          '<span class="folder-arrow"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></span>';
+        d.onclick = function () { abrirPasta(p.id); };
+        return d;
+      }
+
+      function renderizarRecentes() {
+        var list = document.getElementById('recents-list');
+        list.innerHTML = '';
+        var items = (db.recentes || []).map(function (r) {
+          return db.musicas.find(function (m) { return m.id === r.musicaId; });
+        }).filter(Boolean);
+        if (!items.length) {
+          list.innerHTML = '<div class="empty-msg">Nenhuma cifra aberta recentemente.<br>Toque em uma música para vê-la aqui.</div>';
+          return;
+        }
+        items.forEach(function (m, i) {
+          var pasta = db.pastas.find(function (p) { return p.id === m.pastaId; });
+          var d = document.createElement('div');
+          d.className = 'song-item stagger-item';
+          d.style.setProperty('--idx', String(Math.min(i, 12)));
+          d.innerHTML =
+            '<div class="song-item-main">' +
+              '<span class="song-item-title">' + esc(m.titulo) + '</span>' +
+              '<span class="song-meta">' + esc(pasta ? pasta.nome : 'Sem pasta') + '</span>' +
+            '</div>' +
+            '<span class="folder-arrow"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></span>';
+          d.onclick = function () { abrirPlayer(m.id); };
+          list.appendChild(d);
+        });
+      }
+
+      function executarBusca() {
+        var input = document.getElementById('global-search');
+        var clearBtn = document.getElementById('search-clear');
+        var q = (input.value || '').trim().toLowerCase();
+        var panelSearch = document.getElementById('panel-search');
+        var panelPastas = document.getElementById('panel-pastas');
+        var panelRecentes = document.getElementById('panel-recentes');
+        var panelRepertorio = document.getElementById('panel-repertorio');
+        var tabsOuter = document.getElementById('tabs-outer');
+
+        clearBtn.classList.toggle('visible', q.length > 0);
+
+        if (!q) {
+          panelSearch.style.display = 'none';
+          tabsOuter.style.display = 'block';
+          panelPastas.style.display = (abaAtual === 'pastas') ? 'block' : 'none';
+          panelRecentes.style.display = (abaAtual === 'recentes') ? 'block' : 'none';
+          panelRepertorio.style.display = (abaAtual === 'repertorio') ? 'block' : 'none';
+          return;
+        }
+
+        tabsOuter.style.display = 'none';
+        panelPastas.style.display = 'none';
+        panelRecentes.style.display = 'none';
+        panelRepertorio.style.display = 'none';
+        panelSearch.style.display = 'block';
+
+        var container = document.getElementById('search-results');
+        container.innerHTML = '';
+
+        var pastasMatch = db.pastas.filter(function (p) {
+          return (p.nome || '').toLowerCase().indexOf(q) !== -1;
+        });
+        var musicasMatch = db.musicas.filter(function (m) {
+          return (m.titulo || '').toLowerCase().indexOf(q) !== -1 ||
+                 (m.conteudo || '').toLowerCase().indexOf(q) !== -1;
+        });
+
+        if (!pastasMatch.length && !musicasMatch.length) {
+          container.innerHTML = '<div class="empty-msg">Nenhum resultado para "<strong>' + esc(q) + '</strong>".</div>';
+          return;
+        }
+
+        var idx = 0;
+        if (pastasMatch.length) {
+          var hP = document.createElement('div');
+          hP.className = 'section-header-row';
+          hP.innerHTML = '<span class="section-label">Pastas</span><span class="section-count">' + pastasMatch.length + '</span>';
+          container.appendChild(hP);
+          pastasMatch.forEach(function (p) { container.appendChild(criarCardPasta(p, idx++)); });
+        }
+
+        if (musicasMatch.length) {
+          var hM = document.createElement('div');
+          hM.className = 'section-header-row';
+          hM.innerHTML = '<span class="section-label">Cifras</span><span class="section-count">' + musicasMatch.length + '</span>';
+          container.appendChild(hM);
+          musicasMatch.forEach(function (m) {
+            var pasta = db.pastas.find(function (p) { return p.id === m.pastaId; });
+            var d = document.createElement('div');
+            d.className = 'song-item stagger-item';
+            d.style.setProperty('--idx', String(Math.min(idx++, 14)));
+            d.innerHTML =
+              '<div class="song-item-main">' +
+                '<span class="song-item-title">' + esc(m.titulo) + '</span>' +
+                '<span class="song-meta">' + esc(pasta ? pasta.nome : 'Sem pasta') + '</span>' +
+              '</div>' +
+              '<span class="folder-arrow"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></span>';
+            d.onclick = function () { abrirPlayer(m.id); };
+            container.appendChild(d);
+          });
+        }
+      }
+
+      var NOTES_SHARP = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
+      var NOTES_FLAT  = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'Gb', 'G', 'Ab', 'A', 'Bb', 'B'];
+      var NOTE_TO_INDEX = {
+        'C': 0, 'B#': 0, 'C#': 1, 'Db': 1, 'D': 2, 'D#': 3, 'Eb': 3,
+        'E': 4, 'Fb': 4, 'F': 5, 'E#': 5, 'F#': 6, 'Gb': 6, 'G': 7,
+        'G#': 8, 'Ab': 8, 'A': 9, 'A#': 10, 'Bb': 10, 'B': 11, 'Cb': 11
+      };
+
+      function transporNota(nota, semitons, usarBemol) {
+        var norm = nota.replace('♯', '#').replace('♭', 'b');
+        var upper = norm.charAt(0).toUpperCase() + norm.slice(1);
+        if (typeof NOTE_TO_INDEX[upper] === 'undefined') return nota;
+        var novoIdx = (NOTE_TO_INDEX[upper] + semitons) % 12;
+        if (novoIdx < 0) novoIdx += 12;
+        return usarBemol ? NOTES_FLAT[novoIdx] : NOTES_SHARP[novoIdx];
+      }
+
+      function transporAcorde(acorde, semitons) {
+        if (!semitons) return acorde;
+        var usarBemol = /b|♭/.test(acorde) && !/#|♯/.test(acorde);
+        return acorde.replace(/^([A-G][#b♯♭]?)(.*?)(\/[A-G][#b♯♭]?)?$/, function (_, root, rest, bass) {
+          var novaRoot = transporNota(root, semitons, usarBemol);
+          var novoBass = bass ? ('/' + transporNota(bass.slice(1), semitons, usarBemol)) : '';
+          return novaRoot + rest + novoBass;
+        });
+      }
+
+      function formatarCifra(txt, semitons) {
+        try {
+          var texto = String(txt || '').replace(/\r\n?/g, '\n').replace(/[\u00A0\u200B\uFEFF]/g, ' ');
+          var linhas = texto.split('\n');
+          var notaRe = '(?:[A-G]|H)';
+          var acidRe = '(?:##|bb|♯|♭|#|b|x)?';
+          var qualRe = '(?:maj|M|min|m|dim|aug|sus|add|alt|º|°|o|ø|Ø|\\+|Δ|7M|M7|m7b5)?';
+          var extRe = '(?:13|11|9|7|6|5|4|2)?';
+          var sufRe = '(?:\\([^\\n)]*\\)|[b#♯♭+-]?(?:13|11|9|7|6|5|4|2)[+-]?|alt|6\\/9|7\\/9|7\\/11)*';
+          var baixoRe = '(?:\\/' + notaRe + acidRe + '(?:\\([^\\n)]*\\))?|\\/\\d{1,2})*';
+          var chordRe = new RegExp('^' + notaRe + acidRe + qualRe + extRe + sufRe + baixoRe + '$', 'i');
+          var secaoRe = /^(?:intro|refr[aã]o|verso|estrofe|ponte|solo|final|coda|coro|parte|tag|interl[uú]dio|pre-?refr[aã]o|bis|x\d+):?$/i;
+          var tabLineRe = /^(?:[eEBGDA][|#b]?|tab)\s*[:|]?[\s\d\-\/hpb~x|()r]+$/i;
+          var tabNoteRe = /^\d{1,2}(?:[hpb~\/]\d{1,2})*$/i;
+          var prefixRe = /^[\s\[{(<|"'“‘]+/;
+          var suffixRe = /[\s\]})>|"'”’.,;:!?]+$/;
+
+          function splitToken(tok) {
+            var s = String(tok || '');
+            var preM = s.match(prefixRe);
+            var pre = preM ? preM[0] : '';
+            var rest = s.slice(pre.length);
+            var sufM = rest.match(suffixRe);
+            var suf = sufM ? sufM[0] : '';
+            var core = rest.slice(0, rest.length - suf.length);
+            if (core && /\([^)]*$/.test(core) && /\)/.test(suf)) {
+              core = core + ')';
+              suf = suf.replace(/^\)/, '');
+            }
+            return { pre: pre, core: core, suf: suf };
+          }
+
+          function ehAcorde(core) {
+            if (!core || core.length > 500) return false;
+            if (/^[|\-–—]+$/.test(core) || /^x\d+$/i.test(core)) return false;
+            if (secaoRe.test(core)) return false;
+            return chordRe.test(core);
+          }
+
+          var meta = linhas.map(function (linha) {
+            var trimmed = linha.trim();
+            if (!trimmed) return { tipo: 'vazia', partes: [], acordes: 0, sig: 0 };
+            if (tabLineRe.test(trimmed)) return { tipo: 'tab', partes: [], acordes: 0, sig: 0 };
+            var partes = linha.split(/(\s+|\|+)/);
+            var sig = 0, acordes = 0, temComplexo = false;
+            partes.forEach(function (p) {
+              if (!p || !p.trim() || /^[|]+$/.test(p)) return;
+              var sp = splitToken(p);
+              if (!sp.core || /^[|\-–—]+$/.test(sp.core) || /^x\d+$/i.test(sp.core)) return;
+              if (secaoRe.test(sp.core)) return;
+              sig++;
+              if (ehAcorde(sp.core)) {
+                acordes++;
+                if (/[#b♯♭\/()°º+øØΔ0-9]|maj|min|dim|aug|sus|add|alt/i.test(sp.core)) temComplexo = true;
+              }
+            });
+            var prop = sig ? (acordes / sig) : 0;
+            var pareceCifra = sig > 0 && ((acordes >= 2 && prop >= 0.5) || (temComplexo && prop >= 0.4) || prop >= 0.75);
+            return { tipo: pareceCifra ? 'cifra' : 'letra', partes: partes, acordes: acordes, sig: sig };
+          });
+
+          for (var i = 0; i < meta.length; i++) {
+            if (meta[i].tipo === 'letra' && meta[i].acordes >= 1) {
+              var j = i + 1;
+              while (j < meta.length && meta[j].tipo === 'vazia') j++;
+              if (j < meta.length && meta[j].tipo === 'letra' && meta[j].acordes === 0) meta[i].tipo = 'cifra';
+            }
+          }
+
+          for (var k = 1; k < meta.length; k++) {
+            if (meta[k].tipo === 'letra' && meta[k].sig > 0 && meta[k].acordes === meta[k].sig) {
+              var prevIdx = k - 1;
+              while (prevIdx >= 0 && meta[prevIdx].tipo === 'vazia') prevIdx--;
+              var prevTemCifra = (prevIdx >= 0 && (meta[prevIdx].tipo === 'cifra' || meta[prevIdx].acordes > 0));
+              var prevEhLetra = (prevIdx >= 0 && meta[prevIdx].tipo === 'letra' && meta[prevIdx].acordes === 0);
+              if (prevTemCifra || prevEhLetra) meta[k].tipo = 'cifra';
+            }
+          }
+
+          return linhas.map(function (linha, idx) {
+            var m = meta[idx];
+            if (m.tipo === 'vazia') return esc(linha);
+            if (m.tipo === 'tab') {
+              return linha.split(/(\s+|\|+)/).map(function (p) {
+                if (!p || !p.trim() || /^[|]+$/.test(p)) return esc(p);
+                var sp = splitToken(p);
+                if (sp.core && tabNoteRe.test(sp.core)) {
+                  return esc(sp.pre) + '<span class="cifra">' + esc(sp.core) + '</span>' + esc(sp.suf);
+                }
+                return esc(p);
+              }).join('');
+            }
+            var destacarTodos = (m.tipo === 'cifra');
+            return m.partes.map(function (parte) {
+              if (!parte) return '';
+              if (!parte.trim() || /^[|]+$/.test(parte)) return esc(parte);
+              var sp = splitToken(parte);
+              if (!sp.core) return esc(parte);
+              if (destacarTodos && ehAcorde(sp.core)) {
+                return esc(sp.pre) + '<span class="cifra">' + esc(transporAcorde(sp.core, semitons || 0)) + '</span>' + esc(sp.suf);
+              }
+              return esc(parte);
+            }).join('');
+          }).join('\n');
+        } catch (e) {
+          return esc(txt);
+        }
+      }
+
+      function atualizarUiAutoScroll() {
+        var btn = document.getElementById('btn-autoscroll');
+        var iPlay = document.getElementById('icon-play');
+        var iPause = document.getElementById('icon-pause');
+        btn.classList.toggle('active', autoScrollActive);
+        iPlay.style.display = autoScrollActive ? 'none' : 'block';
+        iPause.style.display = autoScrollActive ? 'block' : 'none';
+      }
+
+      function autoScrollStep(ts) {
+        if (!autoScrollActive) return;
+        if (!autoScrollLastTime) autoScrollLastTime = ts;
+        var dt = (ts - autoScrollLastTime) / 1000;
+        autoScrollLastTime = ts;
+        var scroller = document.getElementById('lyrics-container');
+        autoScrollAccum += (26 * scrollSpeeds[scrollSpeedIdx]) * dt;
+        if (autoScrollAccum >= 1) {
+          var move = Math.floor(autoScrollAccum);
+          scroller.scrollTop += move;
+          autoScrollAccum -= move;
+        }
+        if (scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 2) {
+          pararAutoScroll();
+          toast('Fim da cifra');
+          return;
+        }
+        autoScrollRaf = requestAnimationFrame(autoScrollStep);
+      }
+
+      function iniciarAutoScroll() {
+        autoScrollActive = true;
+        autoScrollLastTime = 0;
+        autoScrollAccum = 0;
+        atualizarUiAutoScroll();
+        autoScrollRaf = requestAnimationFrame(autoScrollStep);
+      }
+
+      function pararAutoScroll() {
+        autoScrollActive = false;
+        if (autoScrollRaf) { cancelAnimationFrame(autoScrollRaf); autoScrollRaf = null; }
+        atualizarUiAutoScroll();
+      }
+
+      function alternarAutoScroll() {
+        if (autoScrollActive) pararAutoScroll();
+        else iniciarAutoScroll();
+      }
+
+      async function alternarWakeLock() {
+        var btn = document.getElementById('btn-wakelock');
+        if (wakeLockActive && wakeLockSentinel) {
+          try { await wakeLockSentinel.release(); } catch (e) {}
+          wakeLockSentinel = null;
+          wakeLockActive = false;
+          btn.classList.remove('active');
+          toast('Tela livre para apagar');
+          return;
+        }
+        if (!('wakeLock' in navigator)) {
+          toast('Wake Lock não suportado neste navegador');
+          return;
+        }
+        try {
+          wakeLockSentinel = await navigator.wakeLock.request('screen');
+          wakeLockActive = true;
+          btn.classList.add('active');
+          toast('Tela mantida ativa');
+          wakeLockSentinel.addEventListener('release', function () {
+            wakeLockActive = false;
+            btn.classList.remove('active');
+          });
+        } catch (e) {
+          toast('Não foi possível ativar Tela');
+        }
+      }
+
+      document.getElementById('lyrics-container').addEventListener('scroll', function () {
+        var el = this;
+        var max = el.scrollHeight - el.clientHeight;
+        var pct = max > 0 ? Math.min(100, Math.max(0, (el.scrollTop / max) * 100)) : 0;
+        document.getElementById('reading-progress-bar').style.width = pct + '%';
+      }, { passive: true });
+
+      function abrirEditarMusica(id) {
+        var m = db.musicas.find(function (x) { return x.id === id; });
+        if (!m) return;
+        musicaEditandoId = id;
+        document.getElementById('modal-musica-titulo').textContent = 'Editar Cifra';
+        document.getElementById('input-musica-titulo').value = m.titulo || '';
+        preencherSelect('select-musica-pasta', m.pastaId, false);
+        document.getElementById('input-musica-conteudo').value = m.conteudo || '';
+        document.getElementById('modal-musica').classList.add('open');
+      }
+
+      function abrirPasta(id) {
+        pastaAtualId = id;
+        var p = db.pastas.find(function (x) { return x.id === id; });
+        document.getElementById('current-folder-title').textContent = p ? p.nome : 'Pasta';
+        atualizarFabContexto('view-folder');
+
+        var sub = db.pastas.filter(function (x) { return x.parentId === id; });
+        var subSec = document.getElementById('subfolders-section');
+        var subList = document.getElementById('subfolders-list');
+        subList.innerHTML = '';
+        subSec.style.display = sub.length ? 'block' : 'none';
+        document.getElementById('subfolders-count').textContent = String(sub.length);
+        sub.forEach(function (s, i) { subList.appendChild(criarCardPasta(s, i)); });
+
+        var songs = document.getElementById('songs-list');
+        songs.innerHTML = '';
+        var ms = db.musicas.filter(function (m) { return m.pastaId === id; });
+        document.getElementById('songs-count').textContent = String(ms.length);
+        if (!ms.length) {
+          songs.innerHTML = '<div class="empty-msg">Nenhuma cifra nesta pasta.<br>Toque no botão <strong>+</strong> para adicionar.</div>';
+        }
+        ms.forEach(function (m, i) {
+          var d = document.createElement('div');
+          d.className = 'song-item stagger-item';
+          d.style.setProperty('--idx', String(Math.min(i, 14)));
+          var naFila = (db.repertorio || []).indexOf(m.id) !== -1;
+          d.innerHTML =
+            '<div class="song-item-main"><span class="song-item-title">' + esc(m.titulo) + '</span></div>' +
+            '<div class="song-item-actions">' +
+              '<button class="mini-action-btn" type="button" title="' + (naFila ? 'No repertório' : 'Adicionar ao repertório') + '" style="' + (naFila ? 'color:var(--chord-color);' : '') + '"><svg viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg></button>' +
+              '<button class="mini-action-btn" type="button" title="Editar"><svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>' +
+              '<button class="mini-action-btn" type="button" title="Mover"><svg viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg></button>' +
+              '<button class="mini-action-btn danger" type="button" title="Excluir"><svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg></button>' +
+            '</div>';
+          d.querySelector('.song-item-main').onclick = function () { abrirPlayer(m.id); };
+          var btns = d.querySelectorAll('.mini-action-btn');
+          btns[0].onclick = function (e) { e.stopPropagation(); alternarRepertorio(m.id); abrirPasta(id); };
+          btns[1].onclick = function (e) { e.stopPropagation(); abrirEditarMusica(m.id); };
+          btns[2].onclick = function (e) { e.stopPropagation(); abrirModalMover(m.id); };
+          btns[3].onclick = function (e) {
+            e.stopPropagation();
+            abrirConfirmacao({
+              titulo: 'Excluir cifra?',
+              mensagem: 'Tem certeza que deseja excluir "' + (m.titulo || 'esta cifra') + '"? Essa ação não pode ser desfeita.',
+              textoBotao: 'Excluir',
+              onConfirm: function () {
+                db.musicas = db.musicas.filter(function (x) { return x.id !== m.id; });
+                db.recentes = (db.recentes || []).filter(function (r) { return r.musicaId !== m.id; });
+                db.repertorio = (db.repertorio || []).filter(function (rid) { return rid !== m.id; });
+                salvarDados();
+                abrirPasta(id);
+                toast('Cifra excluída');
+              }
+            });
+          };
+          songs.appendChild(d);
+        });
+        trocarTela('view-folder');
+      }
+
+      function atualizarDisplayTom() {
+        var el = document.getElementById('tom-display');
+        if (transposeOffset === 0) {
+          el.textContent = 'Original';
+          el.classList.add('is-original');
+        } else {
+          el.textContent = 'Tom: ' + (transposeOffset > 0 ? '+' + transposeOffset : transposeOffset);
+          el.classList.remove('is-original');
+        }
+      }
+
+      function renderizarCifraNoPlayer() {
+        var m = db.musicas.find(function (x) { return x.id === musicaAtualId; });
+        if (!m) return;
+        document.getElementById('letra').innerHTML = formatarCifra(m.conteudo, transposeOffset);
+        atualizarDisplayTom();
+      }
+
+      function abrirPlayer(id) {
+        var m = db.musicas.find(function (x) { return x.id === id; });
+        if (!m) return;
+        musicaAtualId = id;
+        pastaAtualId = m.pastaId;
+        transposeOffset = 0;
+        pararAutoScroll();
+
+        db.recentes = [{ musicaId: id, t: Date.now() }]
+          .concat((db.recentes || []).filter(function (r) { return r.musicaId !== id; }))
+          .slice(0, 20);
+        salvarDados();
+
+        var pasta = db.pastas.find(function (p) { return p.id === pastaAtualId; });
+        var lista = db.musicas.filter(function (x) { return x.pastaId === pastaAtualId; });
+        var idx = lista.findIndex(function (x) { return x.id === id; });
+
+        document.getElementById('player-folder-name').textContent = pasta ? pasta.nome : 'Cifra';
+        document.getElementById('titulo').textContent = m.titulo;
+        document.getElementById('song-subtitle-meta').textContent =
+          (pasta ? pasta.nome : 'Biblioteca') + '  ·  ' + (idx + 1) + ' de ' + lista.length;
+
+        renderizarCifraNoPlayer();
+        document.getElementById('prevBtn').disabled = idx <= 0;
+        document.getElementById('nextBtn').disabled = idx >= lista.length - 1;
+        document.getElementById('lyrics-container').scrollTop = 0;
+        document.getElementById('reading-progress-bar').style.width = '0%';
+        aplicarLayoutColunas();
+        atualizarRailEstado();
+        trocarTela('view-player');
+      }
+
+      function coletarDescendentes(pastaId) {
+        var bloqueados = {}, fila = [pastaId];
+        while (fila.length) {
+          var atual = fila.shift();
+          bloqueados[atual] = true;
+          db.pastas.forEach(function (p) {
+            if (p.parentId === atual && !bloqueados[p.id]) fila.push(p.id);
+          });
+        }
+        return bloqueados;
+      }
+
+      function preencherSelect(id, sel, raiz, excluirId) {
+        var s = document.getElementById(id);
+        s.innerHTML = '';
+        if (raiz) {
+          var o = document.createElement('option');
+          o.value = '';
+          o.textContent = 'Raiz';
+          s.appendChild(o);
+        }
+        var bloqueados = excluirId ? coletarDescendentes(excluirId) : {};
+        function adicionarNivel(parentId, nivel) {
+          var filhos = db.pastas.filter(function (p) { return (p.parentId || null) === parentId; });
+          filhos.forEach(function (p) {
+            if (bloqueados[p.id]) return;
+            var prefixo = nivel === 0 ? '' : '\u00A0\u00A0'.repeat(nivel - 1) + '↳ ';
+            var o = document.createElement('option');
+            o.value = p.id;
+            o.textContent = prefixo + p.nome;
+            if (p.id === sel) o.selected = true;
+            s.appendChild(o);
+            adicionarNivel(p.id, nivel + 1);
+          });
+        }
+        adicionarNivel(null, 0);
+      }
+
+      function abrirModalPasta(modo, parentIdPadrao, tituloModal) {
+        modoCriacaoPasta = modo || 'pasta';
+        var ehSubpasta = (modoCriacaoPasta === 'subpasta');
+        if (ehSubpasta) {
+          var pastaPai = db.pastas.find(function (p) { return p.id === parentIdPadrao; });
+          if (!pastaPai || pastaPai.parentId) return;
+        }
+        document.getElementById('modal-pasta-titulo').textContent = tituloModal || (ehSubpasta ? 'Criar Subpasta' : 'Criar Nova Pasta');
+        document.getElementById('input-pasta-nome').value = '';
+        document.getElementById('pasta-pai-row').style.display = 'none';
+        document.getElementById('select-pasta-pai').value = ehSubpasta ? (parentIdPadrao || '') : '';
+        document.getElementById('modal-pasta').classList.add('open');
+        setTimeout(function () { document.getElementById('input-pasta-nome').focus(); }, 60);
+      }
+
+      function abrirModalMover(id) {
+        musicaParaMoverId = id;
+        var m = db.musicas.find(function (x) { return x.id === id; });
+        preencherSelect('select-mover-pasta', m && m.pastaId, false);
+        document.getElementById('modal-mover').classList.add('open');
+      }
+
+      function abrirNovaMusica() {
+        musicaEditandoId = null;
+        document.getElementById('modal-musica-titulo').textContent = 'Adicionar Cifra';
+        document.getElementById('input-musica-titulo').value = '';
+        document.getElementById('input-musica-conteudo').value = '';
+        var padraoId = pastaAtualId || (db.pastas[0] && db.pastas[0].id) || '';
+        preencherSelect('select-musica-pasta', padraoId, false);
+        document.getElementById('modal-musica').classList.add('open');
+        setTimeout(function () { document.getElementById('input-musica-titulo').focus(); }, 60);
+      }
+
+      function navMusica(dir) {
+        var lista = db.musicas.filter(function (m) { return m.pastaId === pastaAtualId; });
+        var i = lista.findIndex(function (m) { return m.id === musicaAtualId; });
+        if (lista[i + dir]) abrirPlayer(lista[i + dir].id);
+      }
+
+      function exportarBackup() {
+        var u = URL.createObjectURL(new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' }));
+        var a = document.createElement('a');
+        a.href = u;
+        a.download = 'tf-cifras-backup.json';
+        a.click();
+        URL.revokeObjectURL(u);
+        toast('Backup exportado');
+      }
+
+      function fecharSplash() {
+        if (splashFechado) return;
+        splashFechado = true;
+        if (splashTimerId) { clearInterval(splashTimerId); splashTimerId = null; }
+        var fill = document.getElementById('splash-progress-fill');
+        var pct = document.getElementById('splash-percent');
+        if (fill) fill.style.width = '100%';
+        if (pct) pct.textContent = '100%';
+        var sp = document.getElementById('splash-screen');
+        if (sp && !sp.classList.contains('done')) {
+          sp.classList.add('hide');
+          setTimeout(function () { sp.classList.add('done'); }, 540);
+        }
+        animarMarca();
+        iniciarLoopMarca();
+      }
+
+      function iniciarCarregamentoSplash(duracaoMs) {
+        var inicio = Date.now();
+        var duracao = Math.max(400, Number(duracaoMs) || 1200);
+        var fill = document.getElementById('splash-progress-fill');
+        var pct = document.getElementById('splash-percent');
+        if (fill) fill.style.width = '8%';
+        if (pct) pct.textContent = '8%';
+        splashTimerId = setInterval(function () {
+          if (splashFechado) { clearInterval(splashTimerId); return; }
+          var ratio = Math.min(1, (Date.now() - inicio) / duracao);
+          var eased = 1 - Math.pow(1 - ratio, 2.2);
+          var valor = Math.max(8, Math.round(eased * 100));
+          if (fill) fill.style.width = valor + '%';
+          if (pct) pct.textContent = valor + '%';
+          if (ratio >= 1) fecharSplash();
+        }, 40);
+        setTimeout(fecharSplash, duracao + 900);
+      }
+
+      document.getElementById('splash-screen').onclick = fecharSplash;
+      document.querySelectorAll('[data-splash-link]').forEach(function (a) {
+        a.onclick = function (e) { e.stopPropagation(); };
+      });
+      document.getElementById('brand-title').onclick = animarMarca;
+
+      document.getElementById('rail-pastas').onclick = function () { selecionarAba('pastas'); };
+      document.getElementById('rail-recentes').onclick = function () { selecionarAba('recentes'); };
+      document.getElementById('rail-repertorio').onclick = function () { selecionarAba('repertorio'); };
+      document.getElementById('rail-busca').onclick = function () {
+        trocarTela('view-library');
+        setTimeout(function () { document.getElementById('global-search').focus(); }, 60);
+      };
+      document.getElementById('rail-cores').onclick = function () { document.getElementById('modal-cores').classList.add('open'); };
+      document.getElementById('rail-exportar').onclick = exportarBackup;
+
+      document.getElementById('tab-pastas').onclick = function () { selecionarAba('pastas'); };
+      document.getElementById('tab-recentes').onclick = function () { selecionarAba('recentes'); };
+      document.getElementById('btn-limpar-recentes').onclick = function () {
+        abrirConfirmacao({
+          titulo: 'Limpar recentes?',
+          mensagem: 'Tem certeza que deseja limpar o histórico de músicas recentes?',
+          textoBotao: 'Limpar',
+          onConfirm: function () { db.recentes = []; salvarDados(); renderizarRecentes(); toast('Recentes limpos'); }
+        });
+      };
+      document.getElementById('btn-limpar-repertorio').onclick = function () {
+        abrirConfirmacao({
+          titulo: 'Limpar repertório?',
+          mensagem: 'Tem certeza que deseja remover todas as cifras da fila?',
+          textoBotao: 'Limpar',
+          onConfirm: function () { db.repertorio = []; salvarDados(); renderizarRepertorio(); atualizarRailEstado(); toast('Repertório limpo'); }
+        });
+      };
+
+      document.getElementById('global-search').addEventListener('input', executarBusca);
+      document.getElementById('search-clear').onclick = function () {
+        document.getElementById('global-search').value = '';
+        executarBusca();
+      };
+
+      document.getElementById('fab-main').onclick = function (e) { e.stopPropagation(); alternarFab(); };
+      document.getElementById('fab-container').onclick = function (e) { e.stopPropagation(); };
+      document.getElementById('fab-nova-pasta').onclick = function () { fecharFab(); abrirModalPasta('pasta', '', 'Criar Nova Pasta'); };
+      document.getElementById('fab-nova-subpasta').onclick = function () { fecharFab(); abrirModalPasta('subpasta', pastaAtualId || '', 'Criar Subpasta'); };
+      document.getElementById('fab-nova-cifra').onclick = function () { fecharFab(); abrirNovaMusica(); };
+
+      document.getElementById('btn-configuracoes').onclick = function (e) {
+        e.stopPropagation();
+        fecharMenus();
+        document.getElementById('settings-menu').classList.toggle('open');
+      };
+      document.getElementById('btn-acoes-pasta').onclick = function (e) {
+        e.stopPropagation();
+        fecharMenus();
+        document.getElementById('folder-menu').classList.toggle('open');
+      };
+      document.addEventListener('click', fecharMenus);
+
+      document.getElementById('btn-cores-lib').onclick = function () { fecharMenus(); document.getElementById('modal-cores').classList.add('open'); };
+      document.getElementById('btn-cores-pasta').onclick = function () { fecharMenus(); document.getElementById('modal-cores').classList.add('open'); };
+      document.getElementById('btn-resetar-cores').onclick = function () {
+        abrirConfirmacao({
+          titulo: 'Restaurar padrão?',
+          mensagem: 'Deseja voltar as cores e fontes para o padrão inicial?',
+          textoBotao: 'Restaurar',
+          perigoso: false,
+          onConfirm: function () {
+            db.cores = { letra: 'branco', cifra: 'amarelo' };
+            db.fonte = 'moderna'; db.fundo = 'cristal'; db.contorno = 'branco'; db.tema = 'branco'; db.fontSize = 1.04;
+            salvarDados(); aplicarCores(); toast('Padrão restaurado');
+          }
+        });
+      };
+      document.getElementById('btn-fechar-cores').onclick = fecharModais;
+
+      document.getElementById('btn-criar-pasta').onclick = function () {
+        var nome = document.getElementById('input-pasta-nome').value.trim();
+        if (!nome) return;
+        var parentId = null;
+        if (modoCriacaoPasta === 'subpasta') {
+          var pai = db.pastas.find(function (p) { return p.id === pastaAtualId; });
+          if (!pai || pai.parentId) return;
+          parentId = pai.id;
+        }
+        db.pastas.push({ id: 'p_' + Date.now(), nome: nome, parentId: parentId });
+        salvarDados(); fecharModais();
+        pastaAtualId ? abrirPasta(pastaAtualId) : renderizarBiblioteca();
+        toast(parentId ? 'Subpasta criada' : 'Pasta criada');
+      };
+      document.getElementById('btn-cancelar-pasta').onclick = fecharModais;
+
+      document.getElementById('btn-salvar-musica').onclick = function () {
+        var t = document.getElementById('input-musica-titulo').value.trim();
+        var pid = document.getElementById('select-musica-pasta').value;
+        var conteudo = document.getElementById('input-musica-conteudo').value;
+        if (!t || !pid) return;
+        if (musicaEditandoId) {
+          var m = db.musicas.find(function (x) { return x.id === musicaEditandoId; });
+          if (m) { m.titulo = t; m.pastaId = pid; m.conteudo = conteudo; }
+          toast('Cifra atualizada');
+        } else {
+          db.musicas.push({ id: 'm_' + Date.now(), pastaId: pid, titulo: t, conteudo: conteudo });
+          toast('Cifra salva');
+        }
+        salvarDados(); fecharModais();
+        if (musicaAtualId === musicaEditandoId && document.getElementById('view-player').classList.contains('active')) {
+          abrirPlayer(musicaAtualId);
+        } else {
+          abrirPasta(pid);
+        }
+      };
+      document.getElementById('btn-cancelar-musica').onclick = fecharModais;
+
+      document.getElementById('btn-editar-player').onclick = function () {
+        if (musicaAtualId) abrirEditarMusica(musicaAtualId);
+      };
+      document.getElementById('btn-mover-player').onclick = function () {
+        if (musicaAtualId) abrirModalMover(musicaAtualId);
+      };
+      document.getElementById('btn-confirmar-mover').onclick = function () {
+        var m = db.musicas.find(function (x) { return x.id === musicaParaMoverId; });
+        if (!m) return;
+        m.pastaId = document.getElementById('select-mover-pasta').value;
+        salvarDados(); fecharModais(); abrirPlayer(m.id);
+        toast('Cifra movida');
+      };
+      document.getElementById('btn-cancelar-mover').onclick = fecharModais;
+
+      document.getElementById('btn-confirm-cancelar').onclick = fecharConfirmacao;
+      document.getElementById('btn-confirm-acao').onclick = function () {
+        var fn = acaoConfirmacaoPendente;
+        fecharConfirmacao();
+        if (typeof fn === 'function') fn();
+      };
+
+      document.getElementById('btn-voltar-pastas').onclick = function () {
+        var p = db.pastas.find(function (x) { return x.id === pastaAtualId; });
+        if (p && p.parentId) abrirPasta(p.parentId);
+        else { pastaAtualId = null; trocarTela('view-library'); renderizarBiblioteca(); }
+      };
+      document.getElementById('btn-voltar-lista').onclick = function () { abrirPasta(pastaAtualId); };
+      document.getElementById('btn-excluir-pasta-atual').onclick = function () {
+        if (!pastaAtualId) return;
+        var pasta = db.pastas.find(function (p) { return p.id === pastaAtualId; });
+        var bloqueados = coletarDescendentes(pastaAtualId);
+        var qtdSubpastas = Object.keys(bloqueados).length - 1;
+        var qtdCifras = db.musicas.filter(function (m) { return bloqueados[m.pastaId]; }).length;
+        var detalhes = [];
+        if (qtdSubpastas > 0) detalhes.push(qtdSubpastas + ' subpasta(s)');
+        if (qtdCifras > 0) detalhes.push(qtdCifras + ' cifra(s)');
+        var extra = detalhes.length ? ' Isso também apagará ' + detalhes.join(' e ') + '.' : '';
+        abrirConfirmacao({
+          titulo: 'Excluir pasta?',
+          mensagem: 'Tem certeza que deseja excluir "' + (pasta ? pasta.nome : 'esta pasta') + '"?' + extra,
+          textoBotao: 'Excluir',
+          onConfirm: function () {
+            var paiId = pasta ? pasta.parentId : null;
+            var musicasRemovidas = db.musicas.filter(function (m) { return bloqueados[m.pastaId]; }).map(function (m) { return m.id; });
+            db.pastas = db.pastas.filter(function (p) { return !bloqueados[p.id]; });
+            db.musicas = db.musicas.filter(function (m) { return !bloqueados[m.pastaId]; });
+            db.recentes = (db.recentes || []).filter(function (r) { return musicasRemovidas.indexOf(r.musicaId) === -1; });
+            db.repertorio = (db.repertorio || []).filter(function (rid) { return musicasRemovidas.indexOf(rid) === -1; });
+            salvarDados();
+            if (paiId) abrirPasta(paiId);
+            else { pastaAtualId = null; trocarTela('view-library'); renderizarBiblioteca(); }
+            toast('Pasta excluída');
+          }
+        });
+      };
+
+      document.getElementById('prevBtn').onclick = function () { navMusica(-1); };
+      document.getElementById('nextBtn').onclick = function () { navMusica(1); };
+
+      document.getElementById('btn-tom-menos').onclick = function () {
+        transposeOffset = Math.max(-6, transposeOffset - 1);
+        renderizarCifraNoPlayer();
+      };
+      document.getElementById('btn-tom-mais').onclick = function () {
+        transposeOffset = Math.min(6, transposeOffset + 1);
+        renderizarCifraNoPlayer();
+      };
+      document.getElementById('tom-display').onclick = function () {
+        transposeOffset = 0;
+        renderizarCifraNoPlayer();
+        toast('Tom original');
+      };
+
+      document.getElementById('btn-autoscroll').onclick = alternarAutoScroll;
+      document.getElementById('btn-scroll-speed').onclick = function () {
+        scrollSpeedIdx = (scrollSpeedIdx + 1) % scrollSpeeds.length;
+        this.textContent = scrollSpeeds[scrollSpeedIdx] + 'x';
+        toast('Velocidade ' + scrollSpeeds[scrollSpeedIdx] + 'x');
+      };
+
+      document.getElementById('btn-font-menos').onclick = function () {
+        db.fontSize = Math.max(0.78, Number(((db.fontSize || 1.04) - 0.08).toFixed(2)));
+        salvarDados(); aplicarCores();
+      };
+      document.getElementById('btn-font-mais').onclick = function () {
+        db.fontSize = Math.min(1.65, Number(((db.fontSize || 1.04) + 0.08).toFixed(2)));
+        salvarDados(); aplicarCores();
+      };
+
+      document.getElementById('btn-wakelock').onclick = alternarWakeLock;
+      document.getElementById('btn-columns').onclick = function () {
+        db.twoColumns = !db.twoColumns;
+        salvarDados();
+        aplicarLayoutColunas();
+        toast(db.twoColumns ? 'Modo estante (2 colunas)' : 'Coluna única');
+      };
+
+      document.getElementById('btn-exportar').onclick = exportarBackup;
+      document.getElementById('btn-importar').onclick = function () { document.getElementById('input-import-json').click(); };
+      document.getElementById('input-import-json').onchange = function (e) {
+        var f = e.target.files && e.target.files[0];
+        e.target.value = '';
+        if (!f) return;
+        f.text().then(function (txt) {
+          var raw = JSON.parse(txt);
+          if (!raw || !Array.isArray(raw.pastas) || !Array.isArray(raw.musicas)) {
+            toast('Arquivo de backup inválido');
+            return;
+          }
+          abrirConfirmacao({
+            titulo: 'Importar backup?',
+            mensagem: 'Isso vai substituir a biblioteca atual pelos dados de "' + f.name + '".',
+            textoBotao: 'Importar',
+            perigoso: false,
+            onConfirm: function () {
+              db = Object.assign(clonarPadrao(false), raw);
+              db.pastas = mesclarPastasPadrao(raw.pastas);
+              salvarDados(); aplicarCores(); renderizarBiblioteca(); renderizarRecentes(); renderizarRepertorio();
+              toast('Backup restaurado');
+            }
+          });
+        }).catch(function () { toast('Erro ao ler backup'); });
+      };
+
+      document.addEventListener('keydown', function (e) {
+        var tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+        var isTyping = (tag === 'input' || tag === 'textarea' || tag === 'select');
+
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          trocarTela('view-library');
+          document.getElementById('global-search').focus();
+          return;
+        }
+        if (e.key === 'Escape') {
+          fecharModais();
+          fecharMenus();
+          return;
+        }
+        if (isTyping) return;
+
+        if (document.getElementById('view-player').classList.contains('active')) {
+          if (e.key === 'ArrowLeft') navMusica(-1);
+          if (e.key === 'ArrowRight') navMusica(1);
+          if (e.code === 'Space') { e.preventDefault(); alternarAutoScroll(); }
+        }
+      });
+
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+        window.addEventListener('load', function () {
+          try {
+            navigator.serviceWorker.register('./sw.js').then(function (reg) {
+              if (!reg) return;
+              reg.addEventListener('updatefound', function () {
+                var nw = reg.installing;
+                if (!nw) return;
+                nw.addEventListener('statechange', function () {
+                  if (nw.state === 'installed' && navigator.serviceWorker.controller) {
+                    toast('Nova versão disponível — reabra o app para atualizar');
+                  }
+                });
+              });
+            }).catch(function () {});
+          } catch (e) {}
+        });
+      }
+
+      try {
+        db = carregarDados();
+        salvarDados();
+        prepararMarca();
+        aplicarCores();
+        aplicarLayoutColunas();
+        renderizarBiblioteca();
+      } catch (e) {
+        prepararMarca();
+        renderizarBiblioteca();
+      }
+      iniciarCarregamentoSplash(1200);
+    })();
+  </script>
+</body>
+</html>
