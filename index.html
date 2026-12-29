@@ -544,7 +544,7 @@
       <div class="auth-header">
         <div>
           <h2 id="auth-modal-title">Login</h2>
-          <p id="conta-status" class="auth-subtitle">Acesse sua conta para sincronizar suas cifras.</p>
+          <p id="conta-status" class="auth-subtitle">Alterações são salvas automaticamente na nuvem.</p>
         </div>
         <button id="btn-fechar-conta" class="modal-close-x" type="button" aria-label="Fechar login">
           <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" fill="none" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
@@ -559,10 +559,9 @@
       </div>
       <div id="conta-connected-box" class="auth-connected-card">
         <div class="auth-connected-info">
-          <span class="auth-connected-label">Sincronizado</span>
+          <span class="auth-connected-label">Auto-save ativo</span>
           <span id="conta-connected-email" class="auth-connected-email"></span>
         </div>
-        <button id="btn-forcar-sync" class="auth-secondary-btn" type="button">Sincronizar agora</button>
         <button id="btn-sair-conta" class="icon-btn danger" type="button" style="width:100%;height:38px;">Sair da conta</button>
       </div>
       <div id="conta-login-box" class="auth-form">
@@ -609,7 +608,7 @@
       </div>
       <div id="theme-panel-fonte" style="display:none;"><div id="palette-fonte" class="font-card-list"></div></div>
       <div class="theme-preview">
-        <div id="preview-chords-only"><span class="theme-preview-chords">G  D/F#  Em7(9)  A7/9/13</span></div>
+        <div id="preview-chords-only"><span class="theme-preview-chords">G  A7/9/13  Em7  A7(9/13)</span></div>
         <div id="preview-lyrics-only" style="display:none;"><span class="theme-preview-lyrics">Eis-me aqui, pronto pra começar</span></div>
         <span id="preview-arrow" class="theme-preview-arrow">›</span>
       </div>
@@ -660,7 +659,7 @@
     (function () {
       'use strict';
       var STORAGE_KEY = 'biblioteca_cifras_v19_empty';
-      var DRAFT_KEY = 'tf_cifras_autosave_draft_v1';
+      var PENDING_CLOUD_KEY = 'tf_cifras_pending_cloud_v1';
       var LEGACY_KEYS = ['biblioteca_cifras_v18', 'biblioteca_cifras_v17', 'biblioteca_cifras_v16', 'biblioteca_cifras_v15'];
       var SUPABASE_URL = 'https://ogqxunxufdqgywowpiiq.supabase.co';
       var SUPABASE_ANON_KEY = 'sb_publishable_g1ufRoaRUS7X8FX1DngXMg_77oj38Ub';
@@ -693,7 +692,7 @@
       function clonarPadrao() { return { pastas: [], musicas: [], recentes: [], repertorio: [], cores: { letra: 'branco', cifra: 'amarelo' }, corPastaCifras: 'gelo', fonte: 'moderna', fundo: 'cristal', contorno: 'branco', tema: 'branco', fontSize: 1.04, twoColumns: false, updatedAt: 0 }; }
       var db = clonarPadrao(), pastaAtualId = null, musicaAtualId = null, musicaParaMoverId = null, musicaEditandoId = null, abaAtual = 'pastas', modoCriacaoPasta = 'pasta', acaoConfirmacaoPendente = null, splashFechado = false, splashTimerId = null, marcaSettleTimer = null;
       var transposeOffset = 0, useFlatsOverride = null, autoScrollActive = false, autoScrollRaf = null, autoScrollLastTime = 0, autoScrollAccum = 0, scrollSpeeds = [0.5, 1, 1.5, 2, 3], scrollSpeedIdx = 1, wakeLockSentinel = null, wakeLockActive = false;
-      var cloudSyncTimer = null, cloudPullDone = false, currentUser = null, cloudSyncInFlight = false, emailPendenteConfirmacao = '';
+      var cloudSyncTimer = null, cloudRetryTimer = null, cloudRetryAttempt = 0, cloudPullDone = false, currentUser = null, cloudSyncInFlight = false, cloudSyncPending = false, emailPendenteConfirmacao = '';
 
       function esc(s) { return String(s || '').replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
       function findById(arr, id, fb) { return arr.find(function (x) { return x.id === id; }) || fb; }
@@ -750,25 +749,23 @@
         return merged;
       }
 
-      function salvarLocalApenas() { db = sanitizarDb(db); try { localStorage.setItem(STORAGE_KEY, JSON.stringify(db)); } catch (e) {} }
-      function salvarDados(imediatoNuvem) { db.updatedAt = Date.now(); salvarLocalApenas(); if (imediatoNuvem) syncNuvemAgora(false); else agendarSyncNuvem(); }
-
-      function salvarRascunhoEdicao() {
-        var modal = document.getElementById('modal-musica');
-        if (!modal || !modal.classList.contains('open')) return;
-        try {
-          localStorage.setItem(DRAFT_KEY, JSON.stringify({
-            id: musicaEditandoId || null,
-            titulo: document.getElementById('input-musica-titulo').value,
-            pastaId: document.getElementById('select-musica-pasta').value,
-            conteudo: document.getElementById('input-musica-conteudo').value,
-            ts: Date.now()
-          }));
-        } catch (e) {}
+      function marcarPendenteNuvem(ts) {
+        try { localStorage.setItem(PENDING_CLOUD_KEY, String(ts || Date.now())); } catch (e) {}
+      }
+      function limparPendenteNuvem() {
+        try { localStorage.removeItem(PENDING_CLOUD_KEY); } catch (e) {}
+      }
+      function temPendenteNuvem() {
+        try { return Number(localStorage.getItem(PENDING_CLOUD_KEY) || 0) > 0; } catch (e) { return false; }
       }
 
-      function limparRascunhoEdicao() {
-        try { localStorage.removeItem(DRAFT_KEY); } catch (e) {}
+      function salvarLocalApenas() { db = sanitizarDb(db); try { localStorage.setItem(STORAGE_KEY, JSON.stringify(db)); } catch (e) {} }
+      function salvarDados(imediatoNuvem) {
+        db.updatedAt = Date.now();
+        salvarLocalApenas();
+        marcarPendenteNuvem(db.updatedAt);
+        if (imediatoNuvem) syncNuvemAgora(false);
+        else agendarSyncNuvem();
       }
 
       function getRedirectUrl() { return window.location.origin + window.location.pathname; }
@@ -784,8 +781,12 @@
       }
 
       async function puxarNuvemSeLogado(force) {
-        if (!sbClient || cloudSyncInFlight) return;
+        if (!sbClient) return;
         if (!force && cloudPullDone) return;
+        if (cloudSyncInFlight || temPendenteNuvem()) {
+          await syncNuvemAgora(false);
+          if (!force) return;
+        }
         try {
           var authRes = await sbClient.auth.getUser();
           var user = authRes && authRes.data && authRes.data.user;
@@ -815,42 +816,57 @@
 
             if (remoteCount === 0 && localCount > 0) {
               db = localDb;
-              await syncNuvemAgora(force);
+              await syncNuvemAgora(false);
               return;
             }
 
-            if (force || remoteTs >= localTs || localCount === 0) {
+            if (force || remoteTs > localTs || (localCount === 0 && remoteCount > 0)) {
               db = remoteDb;
               db.updatedAt = Math.max(localTs, remoteTs);
               salvarLocalApenas();
+              limparPendenteNuvem();
               aplicarCores();
               aplicarLayoutColunas();
               renderizarBiblioteca();
               atualizarRailEstado();
               if (pastaAtualId && db.pastas.some(function (p) { return p.id === pastaAtualId; })) abrirPasta(pastaAtualId);
-              if (force) toast('Biblioteca sincronizada da nuvem');
-            } else if (localCount > 0) {
-              await syncNuvemAgora(force);
+            } else if (localCount > 0 && localTs > remoteTs) {
+              await syncNuvemAgora(false);
             }
           } else if (localCount > 0) {
-            await syncNuvemAgora(force);
-          } else if (force) {
-            toast('Conta sem pastas na nuvem ainda');
+            await syncNuvemAgora(false);
           }
         } catch (e) {}
+      }
+
+      function agendarRetryNuvem() {
+        clearTimeout(cloudRetryTimer);
+        cloudRetryAttempt = Math.min(cloudRetryAttempt + 1, 5);
+        var delay = Math.min(30000, 1200 * Math.pow(2, cloudRetryAttempt - 1));
+        cloudRetryTimer = setTimeout(function () { syncNuvemAgora(false); }, delay);
       }
 
       async function syncNuvemAgora(showToast) {
         if (!sbClient) return;
         clearTimeout(cloudSyncTimer);
+        if (cloudSyncInFlight) {
+          cloudSyncPending = true;
+          return;
+        }
         cloudSyncInFlight = true;
+        cloudSyncPending = false;
         try {
-          var authRes = await sbClient.auth.getUser();
-          var user = authRes && authRes.data && authRes.data.user;
+          var sessionRes = await sbClient.auth.getSession();
+          var session = sessionRes && sessionRes.data && sessionRes.data.session;
+          var user = session && session.user;
           if (!user) {
-            if (showToast) toast('Faça login para sincronizar');
-            return;
+            var authRes = await sbClient.auth.getUser();
+            user = authRes && authRes.data && authRes.data.user;
+            session = user ? (await sbClient.auth.getSession()).data.session : null;
           }
+          if (!user) return;
+          atualizarUiConta(user);
+
           var snapshot = sanitizarDb(db);
           snapshot.updatedAt = Number(snapshot.updatedAt) || Date.now();
           var res = await sbClient.from('tf_libraries').upsert({
@@ -858,14 +874,71 @@
             payload: snapshot,
             updated_at: new Date(snapshot.updatedAt).toISOString()
           }, { onConflict: 'user_id' });
+
           if (res.error) {
-            if (showToast) toast('Erro ao salvar na nuvem: ' + res.error.message);
-          } else if (showToast) {
-            toast('Salvo na nuvem');
+            marcarPendenteNuvem(snapshot.updatedAt);
+            agendarRetryNuvem();
+            if (showToast) toast('Tentando salvar na nuvem...');
+          } else {
+            cloudRetryAttempt = 0;
+            clearTimeout(cloudRetryTimer);
+            limparPendenteNuvem();
+            if (showToast) toast('Salvo na nuvem');
           }
-        } catch (e) {} finally { cloudSyncInFlight = false; }
+        } catch (e) {
+          marcarPendenteNuvem(db.updatedAt || Date.now());
+          agendarRetryNuvem();
+        } finally {
+          cloudSyncInFlight = false;
+          if (cloudSyncPending || temPendenteNuvem()) {
+            cloudSyncPending = false;
+            setTimeout(function () { syncNuvemAgora(false); }, 180);
+          }
+        }
       }
-      function agendarSyncNuvem() { if (!sbClient) return; clearTimeout(cloudSyncTimer); cloudSyncTimer = setTimeout(function () { syncNuvemAgora(false); }, 350); }
+
+      function flushNuvemAoSair() {
+        if (!sbClient || !currentUser) return;
+        salvarLocalApenas();
+        marcarPendenteNuvem(db.updatedAt || Date.now());
+        try {
+          var storageKey = null;
+          for (var i = 0; i < localStorage.length; i++) {
+            var k = localStorage.key(i);
+            if (k && k.indexOf('sb-') === 0 && k.indexOf('-auth-token') !== -1) {
+              storageKey = k;
+              break;
+            }
+          }
+          if (!storageKey) { syncNuvemAgora(false); return; }
+          var parsed = JSON.parse(localStorage.getItem(storageKey) || 'null');
+          var token = parsed && (parsed.access_token || (parsed.currentSession && parsed.currentSession.access_token));
+          if (!token || typeof fetch !== 'function') { syncNuvemAgora(false); return; }
+          var snapshot = sanitizarDb(db);
+          snapshot.updatedAt = Number(snapshot.updatedAt) || Date.now();
+          fetch(SUPABASE_URL + '/rest/v1/tf_libraries?on_conflict=user_id', {
+            method: 'POST',
+            keepalive: true,
+            headers: {
+              'Content-Type': 'application/json',
+              'apikey': SUPABASE_ANON_KEY,
+              'Authorization': 'Bearer ' + token,
+              'Prefer': 'resolution=merge-duplicates,return=minimal'
+            },
+            body: JSON.stringify({
+              user_id: currentUser.id,
+              payload: snapshot,
+              updated_at: new Date(snapshot.updatedAt).toISOString()
+            })
+          }).then(function (r) { if (r && r.ok) limparPendenteNuvem(); }).catch(function () {});
+        } catch (e) {}
+      }
+
+      function agendarSyncNuvem() {
+        if (!sbClient) return;
+        clearTimeout(cloudSyncTimer);
+        cloudSyncTimer = setTimeout(function () { syncNuvemAgora(false); }, 250);
+      }
 
       function carregarDados() {
         try {
@@ -880,53 +953,50 @@
         }
       }
 
-      // =========================================================================
-      // MOTOR UNIVERSAL DE CIFRAS (PADRÃO CIFRA CLUB — SEM SOLFEJO)
-      // =========================================================================
+      // ===== MOTOR DE LEITURA, IDENTIFICAÇÃO E SÍNTESE DE CIFRAS =====
       var NOTES_SHARP = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
       var NOTES_FLAT  = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'Gb', 'G', 'Ab', 'A', 'Bb', 'B'];
       var NOTE_TO_INDEX = {
-        'C': 0, 'B#': 0, 'C#': 1, 'Db': 1, 'D': 2, 'D#': 3, 'Eb': 3,
-        'E': 4, 'Fb': 4, 'F': 5, 'E#': 5, 'F#': 6, 'Gb': 6, 'G': 7,
-        'G#': 8, 'Ab': 8, 'A': 9, 'A#': 10, 'Bb': 10, 'B': 11, 'Cb': 11
+        'C': 0, 'B#': 0,
+        'C#': 1, 'Db': 1,
+        'D': 2,
+        'D#': 3, 'Eb': 3,
+        'E': 4, 'Fb': 4,
+        'F': 5, 'E#': 5,
+        'F#': 6, 'Gb': 6,
+        'G': 7,
+        'G#': 8, 'Ab': 8,
+        'A': 9,
+        'A#': 10, 'Bb': 10,
+        'B': 11, 'Cb': 11
       };
-
+      var SOLFEGE_WORDS = {
+        'do': true, 'dó': true, 're': true, 'ré': true, 'mi': true,
+        'fa': true, 'fá': true, 'sol': true, 'la': true, 'lá': true, 'si': true
+      };
       var SECTION_WORDS_SOURCE = '(?:intro|introdu[cç][aã]o|refr[aã]o|coro|verso|estrofe|pr[eé]-?refr[aã]o|ponte|solo|interl[uú]dio|final|outro|coda|tag|instrumental|primeira parte|segunda parte|parte)(?:\\s*\\d+[a-z]?)?';
       var SECTION_LABEL_RE = new RegExp('^(?:\\[' + SECTION_WORDS_SOURCE + '\\]|' + SECTION_WORDS_SOURCE + ')\\s*:?$', 'i');
       var SECTION_PREFIX_RE = new RegExp('^((?:\\[' + SECTION_WORDS_SOURCE + '\\]|' + SECTION_WORDS_SOURCE + ')\\s*:?\\s+)', 'i');
+      var KEY_HEADER_RE = /^\s*tom\s*:\s*([A-G](?:##|bb|#|b|♯|♭)?(?:m(?!aj))?)\s*$/i;
 
-      var ROOT_RE_SRC = '[A-G](?:##|bb|#|b|♯|♭)?';
-      var QUAL_RE_SRC = '(?:m(?:aj|in)?|maj|M|dim|aug|sus[24]?|add|alt|º|°|o|ø|Ø|\\+|Δ)?';
-      var GROUP_RE_SRC = '(?:\\([^()]+\\)|\\[(?:[^\\[\\]]+)\\])';
-      var CHAIN_RE_SRC = '(?:(?:#|b|♯|♭)?(?:13|11|9|7|6|5|4|2)(?:\\/[#b♯♭]?(?:13|11|9|7|6|5|4|2))*)';
-      var SLASH_TAIL_RE_SRC = '(?:\\/(?:' + ROOT_RE_SRC + '|(?:#|b|♯|♭)?(?:13|11|9|7|6|5|4|2)(?:\\/[#b♯♭]?(?:13|11|9|7|6|5|4|2))*))';
+      var CHORD_CORE_RE = /^[A-G](?:##|bb|#|b|♯|♭)?(?:maj|MAJ|M|min|m|dim|aug|sus|add|alt|º|°|o|ø|Ø|\+|Δ)?(?:7M|M7|m7|13|11|9|7|6|5|4|2)?(?:(?:maj|min|dim|aug|sus|add|alt|º|°|ø|Ø|\+|Δ|b|#|\+|-)?(?:13|11|9|7|6|5|4|2|M)(?:\+|-)?|\((?:[b#♯♭+\-\/,\s]|\d|add|sus|maj|dim|aug|alt|M|m|º|°)+\))*(?:\/(?:[A-G](?:##|bb|#|b|♯|♭)?|13|11|9|7|6|5|4|2|add\d+|sus\d+|#?\d+|b?\d+))*$/;
 
-      var CHORD_CORE_RE = new RegExp(
-        '^(?:' +
-          ROOT_RE_SRC + QUAL_RE_SRC + '(?:' + GROUP_RE_SRC + '|' + CHAIN_RE_SRC + ')+' + SLASH_TAIL_RE_SRC + '*|' +
-          ROOT_RE_SRC + '(?:\\/' + ROOT_RE_SRC + ')+' +
-        ')$'
-      );
-
-      var LYRIC_SINGLE_AMBIGUOUS = { 'A': 1, 'E': 1, 'O': 1, 'M': 1, 'G': 1, 'C': 1, 'D': 1, 'F': 1, 'B': 1 };
-
+      function normalizarQuebras(texto) { return String(texto || '').replace(/\r\n?/g, '\n'); }
       function limparTokenAcorde(tok) {
         return String(tok || '')
           .replace(/♯/g, '#')
           .replace(/♭/g, 'b')
-          .replace(/^[|([{'"«»]+/, '')
-          .replace(/[|)\]}.,;:!?'"»«]+$/, '')
+          .replace(/^[([{'"«»]+/, '')
+          .replace(/[)\]}.,;:!?'"»«]+$/, '')
           .trim();
       }
-
-      function ehAcordeValido(tok, inChordLine) {
+      function ehAcordeValido(tok) {
         var core = limparTokenAcorde(tok);
-        if (!core || /^(?:\(?[x×]\d+\)?|\d+[x×]|[|/\-–—]+)$/i.test(core)) return false;
-        if (!CHORD_CORE_RE.test(core)) return false;
-        if (!inChordLine && LYRIC_SINGLE_AMBIGUOUS[core]) return false;
-        return true;
+        if (!core) return false;
+        if (/^(?:\(?[x×]\d+\)?|\d+[x×]|[|/\-–—]+)$/i.test(core)) return false;
+        if (SOLFEGE_WORDS[core.toLowerCase()]) return false;
+        return CHORD_CORE_RE.test(core);
       }
-
       function transporNota(nota, semitons, usarBemol) {
         var key = String(nota || '').replace(/♯/g, '#').replace(/♭/g, 'b').toUpperCase();
         if (!(key in NOTE_TO_INDEX)) return nota;
@@ -934,41 +1004,51 @@
         if (idx < 0) idx += 12;
         return (usarBemol ? NOTES_FLAT : NOTES_SHARP)[idx];
       }
-
       function transporAcorde(acorde, semitons, usarBemol) {
         if (!semitons && usarBemol === null) return acorde;
-        var m = String(acorde || '').match(/^([|([{'"«»]*)([A-G](?:##|bb|#|b|♯|♭)?)(.*?)([|)\]}.,;:!?'"»«]*)$/);
+        var m = String(acorde || '').match(/^([([{'"«»]*)([A-G](?:##|bb|#|b|♯|♭)?)(.*?)([)\]}.,;:!?'"»«]*)$/);
         if (!m) return acorde;
         var prefix = m[1], root = m[2], rest = m[3], suffix = m[4];
         var bemol = usarBemol !== null ? usarBemol : /b|♭/.test(root);
         var novaRaiz = transporNota(root, semitons, bemol);
-        rest = rest.replace(/\/([A-G](?:##|bb|#|b|♯|♭)?)(?=$|[^a-zA-Z0-9#b♯♭])/g, function (_, bass) {
+        rest = rest.replace(/\/([A-G](?:##|bb|#|b|♯|♭)?)(?=$|\/|\(|\s)/g, function (_, bass) {
           return '/' + transporNota(bass, semitons, bemol);
         });
         return prefix + novaRaiz + rest + suffix;
       }
-
+      function extrairTokensDeLinhaCifra(linha) {
+        var t = String(linha || '').trim();
+        var prefMatch = t.match(SECTION_PREFIX_RE);
+        var body = prefMatch ? t.slice(prefMatch[1].length) : t;
+        return body.split(/\s+/).filter(Boolean);
+      }
       function linhaEhCifra(linha) {
         var t = String(linha || '').trim();
-        if (!t || SECTION_LABEL_RE.test(t)) return false;
-        var parts = t.split(/[\s|]+/);
+        if (!t || SECTION_LABEL_RE.test(t) || KEY_HEADER_RE.test(t)) return false;
+        var hasPrefix = SECTION_PREFIX_RE.test(t);
+        var parts = extrairTokensDeLinhaCifra(t);
         var valid = 0, total = 0;
         for (var i = 0; i < parts.length; i++) {
-          var p = limparTokenAcorde(parts[i]);
+          var p = parts[i];
           if (!p) continue;
           total++;
-          if (CHORD_CORE_RE.test(p)) valid++;
+          if (ehAcordeValido(p)) valid++;
         }
-        return total > 0 && valid / total >= 0.6;
+        if (total === 0) return false;
+        if (hasPrefix && valid >= 1 && valid / total >= 0.5) return true;
+        return valid / total >= 0.6;
       }
-
       function detectarTomOriginal(conteudo) {
-        var linhas = String(conteudo || '').split('\n');
+        var linhas = normalizarQuebras(conteudo).split('\n');
+        for (var k = 0; k < linhas.length; k++) {
+          var km = linhas[k].match(KEY_HEADER_RE);
+          if (km) return km[1].replace(/♯/g, '#').replace(/♭/g, 'b');
+        }
         for (var i = 0; i < linhas.length; i++) {
           if (linhaEhCifra(linhas[i])) {
-            var toks = linhas[i].trim().split(/[\s|]+/);
+            var toks = extrairTokensDeLinhaCifra(linhas[i]);
             for (var j = 0; j < toks.length; j++) {
-              if (ehAcordeValido(toks[j], true)) {
+              if (ehAcordeValido(toks[j])) {
                 var core = limparTokenAcorde(toks[j]);
                 var mm = core.match(/^([A-G](?:##|bb|#|b|♯|♭)?)(m(?!aj))?/);
                 if (mm) return mm[1].replace(/♯/g, '#').replace(/♭/g, 'b') + (mm[2] ? 'm' : '');
@@ -978,26 +1058,35 @@
         }
         return '—';
       }
-
       function renderizarLetraFormatada(conteudo) {
-        var linhas = String(conteudo || '').split('\n');
+        var linhas = normalizarQuebras(conteudo).split('\n');
         var out = [];
         for (var i = 0; i < linhas.length; i++) {
           var l = linhas[i];
           if (SECTION_LABEL_RE.test(l.trim())) { out.push('<span class="section-tag">' + esc(l) + '</span>'); continue; }
-          var chordLine = linhaEhCifra(l);
-          if (chordLine) {
-            var parts = l.split(/(\s+)/);
-            var formatted = parts.map(function (tok) {
-              if (/^\s+$/.test(tok)) return tok;
-              if (ehAcordeValido(tok, true)) return '<span class="cifra">' + esc(transporAcorde(tok, transposeOffset, useFlatsOverride)) + '</span>';
-              return esc(tok);
-            }).join('');
-            out.push(formatted);
+          if (KEY_HEADER_RE.test(l.trim())) {
+            var transKey = l.replace(/\b([A-G](?:#|b)?)\b/g, function (m) {
+              var bemol = useFlatsOverride !== null ? useFlatsOverride : /b|♭/.test(m);
+              return transporNota(m, transposeOffset, bemol);
+            });
+            out.push('<span class="section-tag">' + esc(transKey) + '</span>');
             continue;
           }
-          var prefMatch = l.match(SECTION_PREFIX_RE);
-          out.push(prefMatch ? '<span class="section-tag">' + esc(prefMatch[1]) + '</span>' + esc(l.slice(prefMatch[1].length)) : esc(l));
+          if (linhaEhCifra(l)) {
+            var prefMatch = l.match(SECTION_PREFIX_RE);
+            var prefixHtml = prefMatch ? '<span class="section-tag">' + esc(prefMatch[1]) + '</span>' : '';
+            var restLine = prefMatch ? l.slice(prefMatch[1].length) : l;
+            var parts = restLine.split(/(\s+)/);
+            var formatted = parts.map(function (tok) {
+              if (/^\s+$/.test(tok)) return tok;
+              if (ehAcordeValido(tok)) return '<span class="cifra">' + esc(transporAcorde(tok, transposeOffset, useFlatsOverride)) + '</span>';
+              return esc(tok);
+            }).join('');
+            out.push(prefixHtml + formatted);
+            continue;
+          }
+          var pMatch = l.match(SECTION_PREFIX_RE);
+          out.push(pMatch ? '<span class="section-tag">' + esc(pMatch[1]) + '</span>' + esc(l.slice(pMatch[1].length)) : esc(l));
         }
         return out.join('\n');
       }
@@ -1050,11 +1139,11 @@
       }
 
       function abrirModalCores() {
-        renderChips('palette-pasta-cifras', CORES_PASTA_CIFRAS, db.corPastaCifras, function (id) { db.corPastaCifras = id; salvarDados(true); aplicarCores(); abrirModalCores(); });
-        renderChips('palette-cifra', CORES_CIFRA, db.cores.cifra, function (id) { db.cores.cifra = id; salvarDados(true); aplicarCores(); abrirModalCores(); });
-        renderChips('palette-fundo', FUNDOS, db.fundo, function (id) { db.fundo = id; salvarDados(true); aplicarCores(); abrirModalCores(); });
-        renderChips('palette-contorno', CONTORNOS, db.contorno, function (id) { db.contorno = id; salvarDados(true); aplicarCores(); abrirModalCores(); });
-        renderChips('palette-tema', SETAS, db.tema, function (id) { db.tema = id; salvarDados(true); aplicarCores(); abrirModalCores(); });
+        renderChips('palette-pasta-cifras', CORES_PASTA_CIFRAS, db.corPastaCifras, function (id) { db.corPastaCifras = id; salvarDados(false); aplicarCores(); abrirModalCores(); });
+        renderChips('palette-cifra', CORES_CIFRA, db.cores.cifra, function (id) { db.cores.cifra = id; salvarDados(false); aplicarCores(); abrirModalCores(); });
+        renderChips('palette-fundo', FUNDOS, db.fundo, function (id) { db.fundo = id; salvarDados(false); aplicarCores(); abrirModalCores(); });
+        renderChips('palette-contorno', CONTORNOS, db.contorno, function (id) { db.contorno = id; salvarDados(false); aplicarCores(); abrirModalCores(); });
+        renderChips('palette-tema', SETAS, db.tema, function (id) { db.tema = id; salvarDados(false); aplicarCores(); abrirModalCores(); });
         var fontList = document.getElementById('palette-fonte');
         if (fontList) {
           fontList.innerHTML = '';
@@ -1063,7 +1152,7 @@
             card.type = 'button';
             card.className = 'font-card' + (f.id === db.fonte ? ' active' : '');
             card.innerHTML = '<span class="font-card-name">' + esc(f.nome) + '</span><span class="font-card-sample" style="font-family:' + f.stack + '">' + esc(f.amostra) + '</span>';
-            card.addEventListener('click', function () { db.fonte = f.id; salvarDados(true); aplicarCores(); abrirModalCores(); });
+            card.addEventListener('click', function () { db.fonte = f.id; salvarDados(false); aplicarCores(); abrirModalCores(); });
             fontList.appendChild(card);
           });
         }
@@ -1104,7 +1193,7 @@
           item.querySelector('.rail-queue-rm').addEventListener('click', function (e) {
             e.stopPropagation();
             db.repertorio = db.repertorio.filter(function (id) { return id !== m.id; });
-            salvarDados(true);
+            salvarDados(false);
             renderizarRepertorio();
             atualizarRailEstado();
           });
@@ -1160,7 +1249,7 @@
           card.querySelector('.song-item-main').addEventListener('click', function () { abrirMusica(m.id, rep); });
           card.querySelector('button').addEventListener('click', function () {
             db.repertorio.splice(idx, 1);
-            salvarDados(true);
+            salvarDados(false);
             renderizarRepertorio();
             atualizarRailEstado();
           });
@@ -1240,8 +1329,8 @@
             item.innerHTML = '<div class="song-item-main"><span class="song-item-title">' + esc(m.titulo) + '</span><span class="song-meta">Tom: ' + esc(detectarTomOriginal(m.conteudo)) + '</span></div><div class="song-item-actions"><button class="mini-action-btn" type="button" title="Adicionar à fila">+</button><button class="mini-action-btn" type="button" title="Excluir">×</button></div>';
             item.querySelector('.song-item-main').addEventListener('click', function () { abrirMusica(m.id, songs.map(function (x) { return x.id; })); });
             var btns = item.querySelectorAll('button');
-            btns[0].addEventListener('click', function (e) { e.stopPropagation(); if (db.repertorio.indexOf(m.id) === -1) db.repertorio.push(m.id); salvarDados(true); atualizarRailEstado(); toast('Adicionado à fila'); });
-            btns[1].addEventListener('click', function (e) { e.stopPropagation(); confirmarAcao('Excluir cifra', 'Deseja excluir "' + m.titulo + '"?', function () { limparReferenciasCifra(m.id); salvarDados(true); abrirPasta(pastaId); renderizarBiblioteca(); }); });
+            btns[0].addEventListener('click', function (e) { e.stopPropagation(); if (db.repertorio.indexOf(m.id) === -1) db.repertorio.push(m.id); salvarDados(false); atualizarRailEstado(); toast('Adicionado à fila'); });
+            btns[1].addEventListener('click', function (e) { e.stopPropagation(); confirmarAcao('Excluir cifra', 'Deseja excluir "' + m.titulo + '"?', function () { limparReferenciasCifra(m.id); salvarDados(false); abrirPasta(pastaId); renderizarBiblioteca(); }); });
             songsList.appendChild(item);
           });
         }
@@ -1276,7 +1365,7 @@
           tomDisp.textContent = 'Tom: ' + tomOrig; tomDisp.classList.add('is-original');
           meta.innerHTML = '<span>Tom original: <span class="tone-chip">' + esc(tomOrig) + '</span></span>';
         } else {
-          var bemol = useFlatsOverride !== null ? useFlatsOverride : false;
+          var bemol = useFlatsOverride !== null ? useFlatsOverride : /b|♭/.test(tomOrig);
           var rootMatch = tomOrig.match(/^([A-G](?:#|b)?)(m?)$/);
           var tomAtual = rootMatch ? transporNota(rootMatch[1], transposeOffset, bemol) + (rootMatch[2] || '') : tomOrig;
           var sinal = transposeOffset > 0 ? '+' + transposeOffset : String(transposeOffset);
@@ -1371,7 +1460,7 @@
         document.getElementById('btn-cores-lib').addEventListener('click', abrirModalCores);
         document.getElementById('btn-cores-pasta').addEventListener('click', abrirModalCores);
         document.getElementById('btn-fechar-cores').addEventListener('click', function () { document.getElementById('modal-cores').classList.remove('open'); });
-        document.getElementById('btn-resetar-cores').addEventListener('click', function () { var def = clonarPadrao(); db.cores = def.cores; db.corPastaCifras = def.corPastaCifras; db.fonte = def.fonte; db.fundo = def.fundo; db.contorno = def.contorno; db.tema = def.tema; salvarDados(true); aplicarCores(); abrirModalCores(); });
+        document.getElementById('btn-resetar-cores').addEventListener('click', function () { var def = clonarPadrao(); db.cores = def.cores; db.corPastaCifras = def.corPastaCifras; db.fonte = def.fonte; db.fundo = def.fundo; db.contorno = def.contorno; db.tema = def.tema; salvarDados(false); aplicarCores(); abrirModalCores(); });
         document.getElementById('theme-tab-cores').addEventListener('click', function () { this.classList.add('active'); document.getElementById('theme-tab-fonte').classList.remove('active'); document.getElementById('theme-panel-cores').style.display = 'grid'; document.getElementById('theme-panel-fonte').style.display = 'none'; document.getElementById('preview-chords-only').style.display = 'block'; document.getElementById('preview-lyrics-only').style.display = 'none'; });
         document.getElementById('theme-tab-fonte').addEventListener('click', function () { this.classList.add('active'); document.getElementById('theme-tab-cores').classList.remove('active'); document.getElementById('theme-panel-cores').style.display = 'none'; document.getElementById('theme-panel-fonte').style.display = 'block'; document.getElementById('preview-chords-only').style.display = 'none'; document.getElementById('preview-lyrics-only').style.display = 'block'; });
 
@@ -1384,7 +1473,7 @@
         document.getElementById('rail-pastas').addEventListener('click', function () { mostrarView('view-library'); selecionarAba('pastas'); });
         document.getElementById('rail-repertorio').addEventListener('click', function () { mostrarView('view-library'); selecionarAba('repertorio'); });
 
-        document.getElementById('btn-limpar-repertorio').addEventListener('click', function () { db.repertorio = []; salvarDados(true); renderizarRepertorio(); atualizarRailEstado(); });
+        document.getElementById('btn-limpar-repertorio').addEventListener('click', function () { db.repertorio = []; salvarDados(false); renderizarRepertorio(); atualizarRailEstado(); });
         document.getElementById('btn-limpar-recentes').addEventListener('click', function () { db.recentes = []; salvarDados(false); renderizarRecentes(); });
 
         document.getElementById('btn-voltar-pastas').addEventListener('click', function () { pastaAtualId = null; document.getElementById('fab-nova-subpasta').style.display = 'none'; mostrarView('view-library'); renderizarPastas(); });
@@ -1396,7 +1485,7 @@
             while (added) { added = false; db.pastas.forEach(function (x) { if (x.parentId && ids[x.parentId] && !ids[x.id]) { ids[x.id] = true; added = true; } }); }
             db.pastas = db.pastas.filter(function (x) { return !ids[x.id]; });
             db.musicas = db.musicas.filter(function (m) { return !ids[m.pastaId]; });
-            salvarDados(true); pastaAtualId = null; mostrarView('view-library'); renderizarBiblioteca();
+            salvarDados(false); pastaAtualId = null; mostrarView('view-library'); renderizarBiblioteca();
           });
         });
 
@@ -1428,57 +1517,32 @@
           var nome = document.getElementById('input-pasta-nome').value.trim(); if (!nome) return;
           var parentId = modoCriacaoPasta === 'subpasta' ? (document.getElementById('select-pasta-pai').value || pastaAtualId) : null;
           db.pastas.push({ id: 'p_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6), nome: nome, parentId: parentId });
-          salvarDados(true); document.getElementById('modal-pasta').classList.remove('open'); renderizarBiblioteca(); if (pastaAtualId) abrirPasta(pastaAtualId); toast('Pasta criada');
+          salvarDados(false); document.getElementById('modal-pasta').classList.remove('open'); renderizarBiblioteca(); if (pastaAtualId) abrirPasta(pastaAtualId); toast('Pasta criada');
         });
 
         document.getElementById('fab-nova-cifra').addEventListener('click', function () {
           document.getElementById('fab-container').classList.remove('open');
           if (!db.pastas.length) { toast('Crie uma pasta primeiro'); return; }
           musicaEditandoId = null; document.getElementById('modal-musica-titulo').textContent = 'Adicionar Cifra'; document.getElementById('input-musica-titulo').value = ''; document.getElementById('input-musica-conteudo').value = '';
-          preencherSelectPastas('select-musica-pasta', pastaAtualId || db.pastas[0].id);
-          try {
-            var draft = JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null');
-            if (draft && !draft.id && (draft.titulo || draft.conteudo)) {
-              document.getElementById('input-musica-titulo').value = draft.titulo || '';
-              document.getElementById('input-musica-conteudo').value = draft.conteudo || '';
-              if (draft.pastaId && db.pastas.some(function (p) { return p.id === draft.pastaId; })) {
-                document.getElementById('select-musica-pasta').value = draft.pastaId;
-              }
-            }
-          } catch (e) {}
-          document.getElementById('modal-musica').classList.add('open');
+          preencherSelectPastas('select-musica-pasta', pastaAtualId || db.pastas[0].id); document.getElementById('modal-musica').classList.add('open');
         });
         document.getElementById('btn-editar-player').addEventListener('click', function () {
           var m = db.musicas.find(function (x) { return x.id === musicaAtualId; }); if (!m) return;
           musicaEditandoId = m.id; document.getElementById('modal-musica-titulo').textContent = 'Editar Cifra'; document.getElementById('input-musica-titulo').value = m.titulo; document.getElementById('input-musica-conteudo').value = m.conteudo;
-          preencherSelectPastas('select-musica-pasta', m.pastaId);
-          try {
-            var draft = JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null');
-            if (draft && draft.id === m.id && draft.ts > (Number(m.updatedAt) || 0)) {
-              document.getElementById('input-musica-titulo').value = draft.titulo || m.titulo;
-              document.getElementById('input-musica-conteudo').value = draft.conteudo || m.conteudo;
-            }
-          } catch (e) {}
-          document.getElementById('modal-musica').classList.add('open');
+          preencherSelectPastas('select-musica-pasta', m.pastaId); document.getElementById('modal-musica').classList.add('open');
         });
-        document.getElementById('input-musica-titulo').addEventListener('input', salvarRascunhoEdicao);
-        document.getElementById('select-musica-pasta').addEventListener('change', salvarRascunhoEdicao);
-        document.getElementById('input-musica-conteudo').addEventListener('input', salvarRascunhoEdicao);
-
-        document.getElementById('btn-cancelar-musica').addEventListener('click', function () { limparRascunhoEdicao(); document.getElementById('modal-musica').classList.remove('open'); });
+        document.getElementById('btn-cancelar-musica').addEventListener('click', function () { document.getElementById('modal-musica').classList.remove('open'); });
         document.getElementById('btn-salvar-musica').addEventListener('click', function () {
-          var titulo = document.getElementById('input-musica-titulo').value.trim(), pastaId = document.getElementById('select-musica-pasta').value, conteudo = document.getElementById('input-musica-conteudo').value;
+          var titulo = document.getElementById('input-musica-titulo').value.trim(), pastaId = document.getElementById('select-musica-pasta').value, conteudo = normalizarQuebras(document.getElementById('input-musica-conteudo').value);
           if (!titulo || !pastaId) return;
-          var nowTs = Date.now();
-          if (musicaEditandoId) { var m = db.musicas.find(function (x) { return x.id === musicaEditandoId; }); if (m) { m.titulo = titulo; m.pastaId = pastaId; m.conteudo = conteudo; m.updatedAt = nowTs; } }
-          else { db.musicas.push({ id: 'm_' + nowTs + '_' + Math.random().toString(36).slice(2, 6), pastaId: pastaId, titulo: titulo, conteudo: conteudo, updatedAt: nowTs }); }
-          limparRascunhoEdicao();
-          salvarDados(true); document.getElementById('modal-musica').classList.remove('open'); renderizarBiblioteca(); if (pastaAtualId) abrirPasta(pastaAtualId); if (musicaAtualId) atualizarPlayer(); toast('Cifra salva');
+          if (musicaEditandoId) { var m = db.musicas.find(function (x) { return x.id === musicaEditandoId; }); if (m) { m.titulo = titulo; m.pastaId = pastaId; m.conteudo = conteudo; } }
+          else { db.musicas.push({ id: 'm_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6), pastaId: pastaId, titulo: titulo, conteudo: conteudo }); }
+          salvarDados(false); document.getElementById('modal-musica').classList.remove('open'); renderizarBiblioteca(); if (pastaAtualId) abrirPasta(pastaAtualId); if (musicaAtualId) atualizarPlayer(); toast('Cifra salva');
         });
 
         document.getElementById('btn-mover-player').addEventListener('click', function () { var m = db.musicas.find(function (x) { return x.id === musicaAtualId; }); if (!m) return; musicaParaMoverId = m.id; preencherSelectPastas('select-mover-pasta', m.pastaId); document.getElementById('modal-mover').classList.add('open'); });
         document.getElementById('btn-cancelar-mover').addEventListener('click', function () { document.getElementById('modal-mover').classList.remove('open'); });
-        document.getElementById('btn-confirmar-mover').addEventListener('click', function () { var novaPasta = document.getElementById('select-mover-pasta').value; var m = db.musicas.find(function (x) { return x.id === musicaParaMoverId; }); if (m && novaPasta) { m.pastaId = novaPasta; pastaAtualId = novaPasta; salvarDados(true); document.getElementById('modal-mover').classList.remove('open'); abrirMusica(m.id); toast('Cifra movida'); } });
+        document.getElementById('btn-confirmar-mover').addEventListener('click', function () { var novaPasta = document.getElementById('select-mover-pasta').value; var m = db.musicas.find(function (x) { return x.id === musicaParaMoverId; }); if (m && novaPasta) { m.pastaId = novaPasta; pastaAtualId = novaPasta; salvarDados(false); document.getElementById('modal-mover').classList.remove('open'); abrirMusica(m.id); toast('Cifra movida'); } });
 
         document.getElementById('btn-confirm-cancelar').addEventListener('click', function () { acaoConfirmacaoPendente = null; document.getElementById('modal-confirmar').classList.remove('open'); });
         document.getElementById('btn-confirm-acao').addEventListener('click', function () { var fn = acaoConfirmacaoPendente; acaoConfirmacaoPendente = null; document.getElementById('modal-confirmar').classList.remove('open'); if (typeof fn === 'function') fn(); });
@@ -1502,7 +1566,7 @@
           var res = await sbClient.auth.signUp({ email: email, password: password, options: { emailRedirectTo: getRedirectUrl() } });
           if (res.error) { mostrarFeedbackLogin(res.error.message, 'error'); return; }
           if (res.data && res.data.user && !res.data.session) { mostrarAvisoConfirmacao(email); mostrarFeedbackLogin('Conta criada! Confirme seu e-mail.', 'success'); }
-          else { atualizarUiConta(res.data.user); await syncNuvemAgora(true); document.getElementById('modal-conta').classList.remove('open'); }
+          else { atualizarUiConta(res.data.user); salvarDados(true); document.getElementById('modal-conta').classList.remove('open'); }
         });
 
         document.getElementById('btn-reenviar-confirmacao').addEventListener('click', async function () {
@@ -1527,9 +1591,9 @@
           if (res.error) mostrarFeedbackLogin(res.error.message, 'error'); else { mostrarFeedbackLogin('Senha atualizada!', 'success'); setRecoveryMode(false); }
         });
 
-        document.getElementById('btn-forcar-sync').addEventListener('click', async function () { await puxarNuvemSeLogado(true); });
         document.getElementById('btn-sair-conta').addEventListener('click', async function () {
           if (!sbClient) return;
+          flushNuvemAoSair();
           await sbClient.auth.signOut();
           currentUser = null; cloudPullDone = false; atualizarUiConta(null); mostrarFeedbackLogin('Você saiu da conta.', '');
         });
@@ -1545,19 +1609,31 @@
         });
 
         document.addEventListener('visibilitychange', function () {
-          if (document.visibilityState === 'visible') {
-            salvarLocalApenas();
-            cloudPullDone = false;
-            puxarNuvemSeLogado(false);
+          if (document.visibilityState === 'hidden') {
+            flushNuvemAoSair();
+          } else if (document.visibilityState === 'visible') {
+            if (temPendenteNuvem()) syncNuvemAgora(false);
+            else { cloudPullDone = false; puxarNuvemSeLogado(false); }
           }
         });
-        window.addEventListener('beforeunload', function () {
-          salvarLocalApenas();
+        window.addEventListener('blur', function () { if (temPendenteNuvem()) flushNuvemAoSair(); });
+        window.addEventListener('pagehide', flushNuvemAoSair);
+        window.addEventListener('beforeunload', flushNuvemAoSair);
+        window.addEventListener('online', function () {
+          cloudRetryAttempt = 0;
+          if (temPendenteNuvem()) syncNuvemAgora(false);
+          else { cloudPullDone = false; puxarNuvemSeLogado(false); }
         });
       }
 
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', function () {
+          var reloaded = false;
+          navigator.serviceWorker.addEventListener('controllerchange', function () {
+            if (reloaded) return;
+            reloaded = true;
+            window.location.reload();
+          });
           navigator.serviceWorker.register('./sw.js').then(function (reg) {
             reg.update().catch(function () {});
           }).catch(function () {});
@@ -1576,9 +1652,13 @@
         sbClient.auth.onAuthStateChange(function (event, session) {
           atualizarUiConta(session && session.user ? session.user : null);
           if (event === 'PASSWORD_RECOVERY') { abrirModalConta(); setRecoveryMode(true); }
-          if (session && session.user && (event === 'SIGNED_IN' || event === 'INITIAL_SESSION')) { cloudPullDone = false; puxarNuvemSeLogado(false); }
+          if (session && session.user && (event === 'SIGNED_IN' || event === 'INITIAL_SESSION')) {
+            if (temPendenteNuvem()) syncNuvemAgora(false);
+            else { cloudPullDone = false; puxarNuvemSeLogado(false); }
+          }
         });
-        puxarNuvemSeLogado(false);
+        if (temPendenteNuvem()) syncNuvemAgora(false);
+        else puxarNuvemSeLogado(false);
       }
     })();
   </script>
