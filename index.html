@@ -131,61 +131,15 @@
     .icon-btn.primary { background: rgba(255, 255, 255, 0.12); border-color: var(--accent-line); }
     .icon-btn.danger { color: #fca5a5; border-color: rgba(248, 113, 113, 0.28); background: rgba(248, 113, 113, 0.08); }
 
-    .cloud-pill-btn {
-      height: 32px;
-      padding: 0 10px;
-      border-radius: 999px;
-      border: 1px solid rgba(74, 222, 128, 0.34);
-      background: rgba(34, 197, 94, 0.12);
-      color: #86efac;
-      font-size: 0.72rem;
-      font-weight: 600;
-      font-family: inherit;
-      letter-spacing: 0.02em;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      white-space: nowrap;
-      transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
-    }
+    .cloud-pill-btn { height: 32px; padding: 0 10px; border-radius: 999px; border: 1px solid rgba(74, 222, 128, 0.34); background: rgba(34, 197, 94, 0.12); color: #86efac; font-size: 0.72rem; font-weight: 600; font-family: inherit; letter-spacing: 0.02em; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.18s ease; }
     .cloud-pill-btn:hover { background: rgba(34, 197, 94, 0.2); border-color: rgba(74, 222, 128, 0.55); }
-    .cloud-pill-btn .cloud-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #4ade80;
-      box-shadow: 0 0 8px rgba(74, 222, 128, 0.75);
-      flex-shrink: 0;
-    }
-    .cloud-pill-btn.syncing {
-      border-color: rgba(250, 204, 21, 0.35);
-      background: rgba(250, 204, 21, 0.12);
-      color: #fde047;
-    }
-    .cloud-pill-btn.syncing .cloud-dot {
-      background: #facc15;
-      box-shadow: 0 0 8px rgba(250, 204, 21, 0.7);
-      animation: cloudPulse 1s ease-in-out infinite;
-    }
-    .cloud-pill-btn.pending {
-      border-color: rgba(251, 146, 60, 0.35);
-      background: rgba(251, 146, 60, 0.12);
-      color: #fdba74;
-    }
-    .cloud-pill-btn.pending .cloud-dot {
-      background: #fb923c;
-      box-shadow: none;
-    }
-    .cloud-pill-btn.offline {
-      border-color: var(--glass-line-soft);
-      background: rgba(255, 255, 255, 0.04);
-      color: var(--ui-muted-color);
-    }
-    .cloud-pill-btn.offline .cloud-dot {
-      background: #64748b;
-      box-shadow: none;
-    }
+    .cloud-pill-btn .cloud-dot { width: 7px; height: 7px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 8px rgba(74, 222, 128, 0.75); flex-shrink: 0; }
+    .cloud-pill-btn.syncing { border-color: rgba(250, 204, 21, 0.35); background: rgba(250, 204, 21, 0.12); color: #fde047; }
+    .cloud-pill-btn.syncing .cloud-dot { background: #facc15; box-shadow: 0 0 8px rgba(250, 204, 21, 0.7); animation: cloudPulse 1s ease-in-out infinite; }
+    .cloud-pill-btn.pending { border-color: rgba(251, 146, 60, 0.35); background: rgba(251, 146, 60, 0.12); color: #fdba74; }
+    .cloud-pill-btn.pending .cloud-dot { background: #fb923c; box-shadow: none; }
+    .cloud-pill-btn.offline { border-color: var(--glass-line-soft); background: rgba(255, 255, 255, 0.04); color: var(--ui-muted-color); }
+    .cloud-pill-btn.offline .cloud-dot { background: #64748b; box-shadow: none; }
     @keyframes cloudPulse { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
     @media (max-width: 520px) { .cloud-pill-label { display: none; } .cloud-pill-btn { width: 32px; padding: 0; justify-content: center; } }
 
@@ -232,25 +186,7 @@
     .song-item-main { flex: 1; min-width: 0; }
     .song-item-actions { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
 
-    /* Botão de fila minimalista idêntico ao botão × ao lado */
-    .mini-action-btn {
-      height: 30px;
-      min-width: 30px;
-      padding: 0 7px;
-      border-radius: 8px;
-      background: transparent;
-      border: 1px solid var(--glass-line-soft);
-      color: var(--ui-muted-color);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      cursor: pointer;
-      font-size: 0.72rem;
-      font-weight: 500;
-      font-family: inherit;
-      transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
-    }
+    .mini-action-btn { height: 30px; min-width: 30px; padding: 0 7px; border-radius: 8px; background: transparent; border: 1px solid var(--glass-line-soft); color: var(--ui-muted-color); display: inline-flex; align-items: center; justify-content: center; gap: 4px; cursor: pointer; font-size: 0.72rem; font-weight: 500; font-family: inherit; transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease; }
     .mini-action-btn:hover:not(:disabled) { background: rgba(255, 255, 255, 0.08); color: var(--ui-text-color); border-color: var(--glass-line); }
     .mini-action-btn.in-queue { border-color: var(--glass-line-soft); color: var(--ui-text-color); background: transparent; opacity: 0.85; }
     .mini-action-btn.danger-btn:hover { border-color: var(--glass-line); color: var(--ui-text-color); background: rgba(255, 255, 255, 0.08); }
@@ -697,7 +633,7 @@
       </div>
       <div id="theme-panel-fonte" style="display:none;"><div id="palette-fonte" class="font-card-list"></div></div>
       <div class="theme-preview">
-        <div id="preview-chords-only"><span class="theme-preview-chords">G  A7/9/13  Em7(b5)  C#7(#5b9)/G#</span></div>
+        <div id="preview-chords-only"><span class="theme-preview-chords">D7(9-/13-)  B7(alt)  Em7(b5)/G  A7(#5/#9)</span></div>
         <div id="preview-lyrics-only" style="display:none;"><span class="theme-preview-lyrics">Eis-me aqui, pronto pra começar</span></div>
         <span id="preview-arrow" class="theme-preview-arrow">›</span>
       </div>
@@ -789,21 +725,9 @@
 
       function atualizarIndicadorNuvem(estado, texto) {
         cloudState = estado;
-        var btns = [
-          document.getElementById('btn-cloud-status'),
-          document.getElementById('btn-cloud-status-folder'),
-          document.getElementById('btn-cloud-status-player')
-        ];
-        var labels = [
-          document.getElementById('cloud-status-text'),
-          document.getElementById('cloud-status-text-folder'),
-          document.getElementById('cloud-status-text-player')
-        ];
-        btns.forEach(function (b) {
-          if (!b) return;
-          b.classList.remove('synced', 'syncing', 'pending', 'offline');
-          b.classList.add(estado);
-        });
+        var btns = [document.getElementById('btn-cloud-status'), document.getElementById('btn-cloud-status-folder'), document.getElementById('btn-cloud-status-player')];
+        var labels = [document.getElementById('cloud-status-text'), document.getElementById('cloud-status-text-folder'), document.getElementById('cloud-status-text-player')];
+        btns.forEach(function (b) { if (!b) return; b.classList.remove('synced', 'syncing', 'pending', 'offline'); b.classList.add(estado); });
         labels.forEach(function (l) { if (l) l.textContent = texto; });
       }
 
@@ -816,9 +740,7 @@
 
       function normalizarPastas(pastasSalvas) {
         if (!Array.isArray(pastasSalvas)) return [];
-        return pastasSalvas
-          .filter(function (p) { return p && p.id && typeof p.nome === 'string' && p.nome.trim(); })
-          .map(function (p) { return { id: String(p.id), nome: p.nome.trim(), parentId: p.parentId ? String(p.parentId) : null }; });
+        return pastasSalvas.filter(function (p) { return p && p.id && typeof p.nome === 'string' && p.nome.trim(); }).map(function (p) { return { id: String(p.id), nome: p.nome.trim(), parentId: p.parentId ? String(p.parentId) : null }; });
       }
 
       function limparReferenciasCifra(id) {
@@ -836,14 +758,9 @@
         if (ehSeedLegadoSemMusicas(raw)) {
           return Object.assign(merged, {
             cores: Object.assign({ letra: 'branco', cifra: 'amarelo' }, raw.cores || {}),
-            corPastaCifras: raw.corPastaCifras || 'gelo',
-            fonte: raw.fonte || 'moderna',
-            fundo: raw.fundo || 'cristal',
-            contorno: raw.contorno || 'branco',
-            tema: raw.tema || 'branco',
-            fontSize: Number(raw.fontSize) || 1.04,
-            twoColumns: !!raw.twoColumns,
-            updatedAt: Number(raw.updatedAt) || 0
+            corPastaCifras: raw.corPastaCifras || 'gelo', fonte: raw.fonte || 'moderna', fundo: raw.fundo || 'cristal',
+            contorno: raw.contorno || 'branco', tema: raw.tema || 'branco', fontSize: Number(raw.fontSize) || 1.04,
+            twoColumns: !!raw.twoColumns, updatedAt: Number(raw.updatedAt) || 0
           });
         }
         merged = Object.assign(merged, raw);
@@ -860,25 +777,11 @@
         return merged;
       }
 
-      function marcarPendenteNuvem(ts) {
-        try { localStorage.setItem(PENDING_CLOUD_KEY, String(ts || Date.now())); } catch (e) {}
-        if (currentUser) atualizarIndicadorNuvem('pending', 'Pendente');
-      }
-      function limparPendenteNuvem() {
-        try { localStorage.removeItem(PENDING_CLOUD_KEY); } catch (e) {}
-      }
-      function temPendenteNuvem() {
-        try { return Number(localStorage.getItem(PENDING_CLOUD_KEY) || 0) > 0; } catch (e) { return false; }
-      }
-
+      function marcarPendenteNuvem(ts) { try { localStorage.setItem(PENDING_CLOUD_KEY, String(ts || Date.now())); } catch (e) {} if (currentUser) atualizarIndicadorNuvem('pending', 'Pendente'); }
+      function limparPendenteNuvem() { try { localStorage.removeItem(PENDING_CLOUD_KEY); } catch (e) {} }
+      function temPendenteNuvem() { try { return Number(localStorage.getItem(PENDING_CLOUD_KEY) || 0) > 0; } catch (e) { return false; } }
       function salvarLocalApenas() { db = sanitizarDb(db); try { localStorage.setItem(STORAGE_KEY, JSON.stringify(db)); } catch (e) {} }
-      function salvarDados(imediatoNuvem) {
-        db.updatedAt = Date.now();
-        salvarLocalApenas();
-        marcarPendenteNuvem(db.updatedAt);
-        if (imediatoNuvem) syncNuvemAgora(false);
-        else agendarSyncNuvem();
-      }
+      function salvarDados(imediatoNuvem) { db.updatedAt = Date.now(); salvarLocalApenas(); marcarPendenteNuvem(db.updatedAt); if (imediatoNuvem) syncNuvemAgora(false); else agendarSyncNuvem(); }
 
       function getRedirectUrl() { return window.location.origin + window.location.pathname; }
       function mostrarFeedbackLogin(msg, tipo) { var el = document.getElementById('conta-feedback'); if (!el) return; if (!msg) { el.className = 'auth-feedback'; el.textContent = ''; return; } el.textContent = msg; el.className = 'auth-feedback show' + (tipo ? ' ' + tipo : ''); }
@@ -899,19 +802,12 @@
       }
       function setRecoveryMode(active) { document.getElementById('conta-recovery-box').style.display = active ? 'flex' : 'none'; document.getElementById('conta-login-box').style.display = active ? 'none' : (currentUser ? 'none' : 'flex'); document.getElementById('conta-connected-box').style.display = active ? 'none' : (currentUser ? 'flex' : 'none'); }
       async function abrirModalConta() { mostrarFeedbackLogin(''); var user = currentUser; if (sbClient && !user) { try { var res = await sbClient.auth.getUser(); user = res && res.data && res.data.user; } catch (e) {} } atualizarUiConta(user); setRecoveryMode(false); document.getElementById('modal-conta').classList.add('open'); }
-
-      function contarItens(obj) {
-        if (!obj) return 0;
-        return (Array.isArray(obj.pastas) ? obj.pastas.length : 0) + (Array.isArray(obj.musicas) ? obj.musicas.length : 0);
-      }
+      function contarItens(obj) { if (!obj) return 0; return (Array.isArray(obj.pastas) ? obj.pastas.length : 0) + (Array.isArray(obj.musicas) ? obj.musicas.length : 0); }
 
       async function puxarNuvemSeLogado(force) {
         if (!sbClient) return;
         if (!force && cloudPullDone) return;
-        if (cloudSyncInFlight || temPendenteNuvem()) {
-          await syncNuvemAgora(false);
-          if (!force) return;
-        }
+        if (cloudSyncInFlight || temPendenteNuvem()) { await syncNuvemAgora(false); if (!force) return; }
         try {
           var authRes = await sbClient.auth.getUser();
           var user = authRes && authRes.data && authRes.data.user;
@@ -920,149 +816,62 @@
           cloudPullDone = true;
           atualizarIndicadorNuvem('syncing', 'Sincronizando...');
           var res = await sbClient.from('tf_libraries').select('payload, updated_at').eq('user_id', user.id).maybeSingle();
-          if (res.error) {
-            atualizarIndicadorNuvem('pending', 'Pendente');
-            return;
-          }
-          var localDb = sanitizarDb(db);
-          var localTs = Number(localDb.updatedAt) || 0;
-          var localCount = contarItens(localDb);
-
+          if (res.error) { atualizarIndicadorNuvem('pending', 'Pendente'); return; }
+          var localDb = sanitizarDb(db), localTs = Number(localDb.updatedAt) || 0, localCount = contarItens(localDb);
           if (res.data && res.data.payload) {
-            var remoteDb = sanitizarDb(res.data.payload);
-            var remoteTs = Number(remoteDb.updatedAt) || Date.parse(res.data.updated_at || 0) || 0;
-            var remoteCount = contarItens(remoteDb);
-
-            if (ehSeedLegadoSemMusicas(res.data.payload)) {
-              db = localDb;
-              await syncNuvemAgora(false);
-              renderizarBiblioteca();
-              return;
-            }
-            if (remoteCount === 0 && localCount > 0) {
-              db = localDb;
-              await syncNuvemAgora(false);
-              return;
-            }
+            var remoteDb = sanitizarDb(res.data.payload), remoteTs = Number(remoteDb.updatedAt) || Date.parse(res.data.updated_at || 0) || 0, remoteCount = contarItens(remoteDb);
+            if (ehSeedLegadoSemMusicas(res.data.payload)) { db = localDb; await syncNuvemAgora(false); renderizarBiblioteca(); return; }
+            if (remoteCount === 0 && localCount > 0) { db = localDb; await syncNuvemAgora(false); return; }
             if (force || remoteTs > localTs || (localCount === 0 && remoteCount > 0)) {
-              db = remoteDb;
-              db.updatedAt = Math.max(localTs, remoteTs);
-              salvarLocalApenas();
-              limparPendenteNuvem();
-              aplicarCores();
-              aplicarLayoutColunas();
-              renderizarBiblioteca();
+              db = remoteDb; db.updatedAt = Math.max(localTs, remoteTs); salvarLocalApenas(); limparPendenteNuvem(); aplicarCores(); aplicarLayoutColunas(); renderizarBiblioteca();
               if (pastaAtualId && db.pastas.some(function (p) { return p.id === pastaAtualId; })) abrirPasta(pastaAtualId);
-            } else if (localCount > 0 && localTs > remoteTs) {
-              await syncNuvemAgora(false);
-            }
-          } else if (localCount > 0) {
-            await syncNuvemAgora(false);
-          }
+            } else if (localCount > 0 && localTs > remoteTs) { await syncNuvemAgora(false); }
+          } else if (localCount > 0) { await syncNuvemAgora(false); }
           atualizarIndicadorNuvem('synced', 'Salvo na nuvem');
-        } catch (e) {
-          atualizarIndicadorNuvem(temPendenteNuvem() ? 'pending' : 'synced', temPendenteNuvem() ? 'Pendente' : 'Salvo na nuvem');
-        }
+        } catch (e) { atualizarIndicadorNuvem(temPendenteNuvem() ? 'pending' : 'synced', temPendenteNuvem() ? 'Pendente' : 'Salvo na nuvem'); }
       }
 
-      function agendarRetryNuvem() {
-        clearTimeout(cloudRetryTimer);
-        cloudRetryAttempt = Math.min(cloudRetryAttempt + 1, 5);
-        var delay = Math.min(30000, 1200 * Math.pow(2, cloudRetryAttempt - 1));
-        cloudRetryTimer = setTimeout(function () { syncNuvemAgora(false); }, delay);
-      }
+      function agendarRetryNuvem() { clearTimeout(cloudRetryTimer); cloudRetryAttempt = Math.min(cloudRetryAttempt + 1, 5); var delay = Math.min(30000, 1200 * Math.pow(2, cloudRetryAttempt - 1)); cloudRetryTimer = setTimeout(function () { syncNuvemAgora(false); }, delay); }
 
       async function syncNuvemAgora(showToast) {
         if (!sbClient) return;
         clearTimeout(cloudSyncTimer);
         if (cloudSyncInFlight) { cloudSyncPending = true; return; }
-        cloudSyncInFlight = true;
-        cloudSyncPending = false;
+        cloudSyncInFlight = true; cloudSyncPending = false;
         try {
           var sessionRes = await sbClient.auth.getSession();
-          var session = sessionRes && sessionRes.data && sessionRes.data.session;
-          var user = session && session.user;
-          if (!user) {
-            var authRes = await sbClient.auth.getUser();
-            user = authRes && authRes.data && authRes.data.user;
-          }
+          var user = sessionRes && sessionRes.data && sessionRes.data.session && sessionRes.data.session.user;
+          if (!user) { var authRes = await sbClient.auth.getUser(); user = authRes && authRes.data && authRes.data.user; }
           if (!user) { atualizarIndicadorNuvem('offline', 'Local'); return; }
-          atualizarUiConta(user);
-          atualizarIndicadorNuvem('syncing', 'Salvando...');
-
-          var snapshot = sanitizarDb(db);
-          snapshot.updatedAt = Number(snapshot.updatedAt) || Date.now();
-          var res = await sbClient.from('tf_libraries').upsert({
-            user_id: user.id,
-            payload: snapshot,
-            updated_at: new Date(snapshot.updatedAt).toISOString()
-          }, { onConflict: 'user_id' });
-
-          if (res.error) {
-            marcarPendenteNuvem(snapshot.updatedAt);
-            atualizarIndicadorNuvem('pending', 'Pendente');
-            agendarRetryNuvem();
-            if (showToast) toast('Erro ao salvar na nuvem');
-          } else {
-            cloudRetryAttempt = 0;
-            clearTimeout(cloudRetryTimer);
-            limparPendenteNuvem();
-            atualizarIndicadorNuvem('synced', 'Salvo na nuvem');
-            if (showToast) toast('Alterações salvas na nuvem');
-          }
-        } catch (e) {
-          marcarPendenteNuvem(db.updatedAt || Date.now());
-          atualizarIndicadorNuvem('pending', 'Pendente');
-          agendarRetryNuvem();
-        } finally {
-          cloudSyncInFlight = false;
-          if (cloudSyncPending || temPendenteNuvem()) {
-            cloudSyncPending = false;
-            setTimeout(function () { syncNuvemAgora(false); }, 180);
-          }
-        }
+          atualizarUiConta(user); atualizarIndicadorNuvem('syncing', 'Salvando...');
+          var snapshot = sanitizarDb(db); snapshot.updatedAt = Number(snapshot.updatedAt) || Date.now();
+          var res = await sbClient.from('tf_libraries').upsert({ user_id: user.id, payload: snapshot, updated_at: new Date(snapshot.updatedAt).toISOString() }, { onConflict: 'user_id' });
+          if (res.error) { marcarPendenteNuvem(snapshot.updatedAt); atualizarIndicadorNuvem('pending', 'Pendente'); agendarRetryNuvem(); if (showToast) toast('Erro ao salvar na nuvem'); }
+          else { cloudRetryAttempt = 0; clearTimeout(cloudRetryTimer); limparPendenteNuvem(); atualizarIndicadorNuvem('synced', 'Salvo na nuvem'); if (showToast) toast('Alterações salvas na nuvem'); }
+        } catch (e) { marcarPendenteNuvem(db.updatedAt || Date.now()); atualizarIndicadorNuvem('pending', 'Pendente'); agendarRetryNuvem(); }
+        finally { cloudSyncInFlight = false; if (cloudSyncPending || temPendenteNuvem()) { cloudSyncPending = false; setTimeout(function () { syncNuvemAgora(false); }, 180); } }
       }
 
       function flushNuvemAoSair() {
         if (!sbClient || !currentUser) return;
-        salvarLocalApenas();
-        marcarPendenteNuvem(db.updatedAt || Date.now());
+        salvarLocalApenas(); marcarPendenteNuvem(db.updatedAt || Date.now());
         try {
           var storageKey = null;
-          for (var i = 0; i < localStorage.length; i++) {
-            var k = localStorage.key(i);
-            if (k && k.indexOf('sb-') === 0 && k.indexOf('-auth-token') !== -1) { storageKey = k; break; }
-          }
+          for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k && k.indexOf('sb-') === 0 && k.indexOf('-auth-token') !== -1) { storageKey = k; break; } }
           if (!storageKey) { syncNuvemAgora(false); return; }
           var parsed = JSON.parse(localStorage.getItem(storageKey) || 'null');
           var token = parsed && (parsed.access_token || (parsed.currentSession && parsed.currentSession.access_token));
           if (!token || typeof fetch !== 'function') { syncNuvemAgora(false); return; }
-          var snapshot = sanitizarDb(db);
-          snapshot.updatedAt = Number(snapshot.updatedAt) || Date.now();
+          var snapshot = sanitizarDb(db); snapshot.updatedAt = Number(snapshot.updatedAt) || Date.now();
           fetch(SUPABASE_URL + '/rest/v1/tf_libraries?on_conflict=user_id', {
-            method: 'POST',
-            keepalive: true,
-            headers: {
-              'Content-Type': 'application/json',
-              'apikey': SUPABASE_ANON_KEY,
-              'Authorization': 'Bearer ' + token,
-              'Prefer': 'resolution=merge-duplicates,return=minimal'
-            },
-            body: JSON.stringify({
-              user_id: currentUser.id,
-              payload: snapshot,
-              updated_at: new Date(snapshot.updatedAt).toISOString()
-            })
+            method: 'POST', keepalive: true,
+            headers: { 'Content-Type': 'application/json', 'apikey': SUPABASE_ANON_KEY, 'Authorization': 'Bearer ' + token, 'Prefer': 'resolution=merge-duplicates,return=minimal' },
+            body: JSON.stringify({ user_id: currentUser.id, payload: snapshot, updated_at: new Date(snapshot.updatedAt).toISOString() })
           }).then(function (r) { if (r && r.ok) limparPendenteNuvem(); }).catch(function () {});
         } catch (e) {}
       }
 
-      function agendarSyncNuvem() {
-        if (!sbClient) return;
-        clearTimeout(cloudSyncTimer);
-        cloudSyncTimer = setTimeout(function () { syncNuvemAgora(false); }, 250);
-      }
-
+      function agendarSyncNuvem() { if (!sbClient) return; clearTimeout(cloudSyncTimer); cloudSyncTimer = setTimeout(function () { syncNuvemAgora(false); }, 250); }
       function carregarDados() {
         try {
           LEGACY_KEYS.forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} });
@@ -1072,78 +881,113 @@
         } catch (e) { return clonarPadrao(); }
       }
 
-      // ===== MOTOR UNIVERSAL DE CIFRAS E VARIAÇÕES =====
+      // ===== MOTOR DE RECONHECIMENTO ESPELHADO NA v1.0 + CIFRAS COMPLEXAS + TRANSPOSIÇÃO v2.0 =====
       var NOTES_SHARP = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
       var NOTES_FLAT  = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'Gb', 'G', 'Ab', 'A', 'Bb', 'B'];
       var NOTE_TO_INDEX = {
-        'C': 0, 'B#': 0,
-        'C#': 1, 'Db': 1,
-        'D': 2,
-        'D#': 3, 'Eb': 3,
-        'E': 4, 'Fb': 4,
-        'F': 5, 'E#': 5,
-        'F#': 6, 'Gb': 6,
-        'G': 7,
-        'G#': 8, 'Ab': 8,
-        'A': 9,
-        'A#': 10, 'Bb': 10,
-        'B': 11, 'Cb': 11, 'H': 11
+        'C': 0, 'B#': 0, 'C#': 1, 'Db': 1, 'D': 2, 'D#': 3, 'Eb': 3,
+        'E': 4, 'Fb': 4, 'F': 5, 'E#': 5, 'F#': 6, 'Gb': 6, 'G': 7,
+        'G#': 8, 'Ab': 8, 'A': 9, 'A#': 10, 'Bb': 10, 'B': 11, 'Cb': 11, 'H': 11
       };
-      var SOLFEGE_WORDS = {
-        'do': true, 'dó': true, 're': true, 'ré': true, 'mi': true,
-        'fa': true, 'fá': true, 'sol': true, 'la': true, 'lá': true, 'si': true
-      };
-      var PT_COMMON_WORDS = {
-        'de': true, 'da': true, 'do': true, 'das': true, 'dos': true, 'em': true, 'no': true, 'na': true,
-        'nos': true, 'nas': true, 'um': true, 'uma': true, 'uns': true, 'umas': true, 'eu': true, 'tu': true,
-        'ele': true, 'ela': true, 'eles': true, 'elas': true, 'me': true, 'te': true, 'se': true,
-        'ao': true, 'aos': true, 'que': true, 'com': true, 'por': true, 'para': true, 'pra': true, 'mas': true,
-        'ou': true, 'e': true, 'ja': true, 'já': true, 'so': true, 'só': true, 'vai': true, 'vem': true,
-        'ser': true, 'ter': true, 'foi': true, 'era': true, 'sem': true, 'sob': true, 'ate': true, 'até': true,
-        'num': true, 'numa': true, 'pelo': true, 'pela': true, 'meu': true, 'minha': true, 'seu': true, 'sua': true,
-        'isso': true, 'isto': true, 'aqui': true, 'ali': true, 'onde': true, 'quando': true, 'como': true, 'mais': true,
-        'muito': true, 'bem': true, 'mal': true, 'sim': true, 'nao': true, 'não': true, 'todo': true, 'toda': true
-      };
-      var SECTION_WORDS_SOURCE = '(?:intro|introdu[cç][aã]o|refr[aã]o|coro|verso|estrofe|pr[eé]-?refr[aã]o|ponte|solo|interl[uú]dio|final|outro|coda|tag|instrumental|primeira parte|segunda parte|parte)(?:\\s*\\d+[a-z]?)?';
-      var SECTION_LABEL_RE = new RegExp('^(?:\\[' + SECTION_WORDS_SOURCE + '\\]|' + SECTION_WORDS_SOURCE + ')\\s*:?$', 'i');
-      var SECTION_PREFIX_RE = new RegExp('^((?:\\[' + SECTION_WORDS_SOURCE + '\\]|' + SECTION_WORDS_SOURCE + ')\\s*:?\\s+)', 'i');
+
+      var NOTA_RE_SRC   = '(?:[A-G]|H)';
+      var ACID_RE_SRC   = '(?:##|bb|♯|♭|#|b|x)?';
+      var QUAL_RE_SRC   = '(?:maj|M|min|m|dim|aug|sus|add|alt|º|°|o|ø|Ø|\\+|Δ|7M|M7|m7b5)?';
+      var EXT_RE_SRC    = '(?:13|11|9|7|6|5|4|2)?';
+      var TENSION_SRC   = '(?:[b#♯♭+-]?\\d{1,2}(?:[b#♯♭+-])?|alt|no\\d{1,2}|sus[24]?|add\\d{1,2}|maj\\d{1,2}|M\\d{1,2}|Δ\\d{0,2}|°|º|ø|Ø|\\+)';
+      var SUF_RE_SRC    = '(?:\\([^\\n)]*\\)|(?:' + TENSION_SRC + ')(?:\\/(?:' + TENSION_SRC + '))*|[b#♯♭+-]?(?:13|11|9|7|6|5|4|2)[+-]?|alt|6\\/9|7\\/9|7\\/11)*';
+      var BAIXO_RE_SRC  = '(?:\\/' + NOTA_RE_SRC + ACID_RE_SRC + '(?:\\([^\\n)]*\\))?|\\/\\d{1,2})*';
+      var CHORD_RE      = new RegExp('^' + NOTA_RE_SRC + ACID_RE_SRC + QUAL_RE_SRC + EXT_RE_SRC + SUF_RE_SRC + BAIXO_RE_SRC + '$', 'i');
+      var SECAO_RE      = /^(?:intro|refr[aã]o|verso|estrofe|ponte|solo|final|coda|coro|parte|tag|interl[uú]dio|pre-?refr[aã]o|bis|x\d+):?$/i;
+      var TAB_LINE_RE   = /^(?:[eEBGDA][|#b]?|tab)\s*[:|]?[\s\d\-\/hpb~x|()r]+$/i;
+      var TAB_NOTE_RE   = /^\d{1,2}(?:[hpb~\/]\d{1,2})*$/i;
+      var PREFIX_RE     = /^[\s\[{(<|"'“‘]+/;
+      var SUFFIX_RE     = /[\s\]})>|"'”’.,;:!?]+$/;
       var KEY_HEADER_RE = /^\s*tom\s*:\s*([A-GH](?:##|bb|#|b|♯|♭)?(?:m(?!aj)|min|maj|M|7M|M7)?)\s*$/i;
 
-      // Cobre praticamente todas as variações de notação: C, Cm, C#, Db, H, maj7, M7, 7M, 7+, dim, m7(b5), ø, °, º, sus2/4, add9, 6/9, 7/9/13, 7(9/13), alt, no5, /G, /F#m, /5-, /5+
-      var CHORD_ROOT_PART = '[A-GH](?:##|bb|#|b|♯|♭)?';
-      var CHORD_QUAL_PART = '(?:maj|MAJ|Maj|min|MIN|Min|dim|DIM|aug|AUG|sus|SUS|add|ADD|alt|ALT|no|NO|º|°|o|ø|Ø|Δ|\\+|\\-)?';
-      var CHORD_EXT_PART = '(?:13|11|9|7|6|5|4|2)';
-      var CHORD_MOD_TOKEN = '(?:maj|MAJ|min|dim|aug|sus|add|alt|no|º|°|ø|Ø|Δ|7M|M7|m7|b|#|♯|♭|\\+|\\-)?' + CHORD_EXT_PART + '(?:M|m|\\+|\\-)?';
-      var CHORD_PARENS_PART = '\\((?:[b#♯♭+\\-\\/.,\\s]|' + CHORD_EXT_PART + '|maj|MAJ|min|dim|aug|sus|add|alt|no|M|m|º|°|ø|Ø)+\\)';
-      var CHORD_BASS_PART = '(?:\\/(?:' + CHORD_ROOT_PART + '|13|11|9|7|6|5|4|2|5[+-]|5-|[+-]5|add\\d+|sus\\d+|#?\\d+|b?\\d+))';
-      var CHORD_CORE_RE = new RegExp(
-        '^' +
-        CHORD_ROOT_PART +
-        '(?:' +
-          '(?:' + CHORD_QUAL_PART + '(?:' + CHORD_MOD_TOKEN + '|' + CHORD_PARENS_PART + ')*)*' +
-          '(?:' + CHORD_QUAL_PART + ')?' +
-        ')' +
-        CHORD_BASS_PART + '*$'
-      );
+      function normalizarQuebras(texto) {
+        return String(texto || '').replace(/\r\n?/g, '\n').replace(/[\u00A0\u200B\uFEFF]/g, ' ');
+      }
 
-      function normalizarQuebras(texto) { return String(texto || '').replace(/\r\n?/g, '\n'); }
-      function limparTokenAcorde(tok) {
-        return String(tok || '')
-          .replace(/♯/g, '#')
-          .replace(/♭/g, 'b')
-          .replace(/^[([{'"«»]+/, '')
-          .replace(/[)\]}.,;:!?'"»«]+$/, '')
-          .trim();
+      function splitTokenV1(tok) {
+        var s = String(tok || '');
+        var preM = s.match(PREFIX_RE);
+        var pre = preM ? preM[0] : '';
+        var rest = s.slice(pre.length);
+        var sufM = rest.match(SUFFIX_RE);
+        var suf = sufM ? sufM[0] : '';
+        var core = rest.slice(0, rest.length - suf.length);
+        if (core && /\([^)]*$/.test(core) && /\)/.test(suf)) {
+          core = core + ')';
+          suf = suf.replace(/^\)/, '');
+        }
+        return { pre: pre, core: core, suf: suf };
       }
-      function ehAcordeValido(tok) {
-        var core = limparTokenAcorde(tok);
-        if (!core) return false;
-        if (/^(?:\(?[x×]\d+\)?|\d+[x×]|[|/\-–—]+)$/i.test(core)) return false;
-        var lower = core.toLowerCase();
-        if (SOLFEGE_WORDS[lower] || PT_COMMON_WORDS[lower]) return false;
-        if (/^[a-gh]$/i.test(core) && core === core.toLowerCase()) return false;
-        return CHORD_CORE_RE.test(core);
+
+      function ehAcordeV1(core) {
+        if (!core || core.length > 500) return false;
+        if (/^[|\-–—]+$/.test(core) || /^x\d+$/i.test(core)) return false;
+        if (SECAO_RE.test(core)) return false;
+        if (CHORD_RE.test(core)) return true;
+        return /^[A-GH](?:##|bb|♯|♭|#|b|x)?(?:maj|M|min|m|dim|aug|sus|add|alt|º|°|o|ø|Ø|\+|Δ|7M|M7|m7b5)?(?:\d{1,2})?(?:\([^)\n]+\)|(?:[b#♯♭+-]?\d{1,2}[b#♯♭+-]?|alt)(?:\/(?:[b#♯♭+-]?\d{1,2}[b#♯♭+-]?|alt))*)*(?:\/(?:[A-GH](?:##|bb|♯|♭|#|b|x)?(?:\([^)\n]+\))?|\d{1,2}))*$/i.test(core);
       }
+
+      function analisarLinhasCifra(conteudo) {
+        var linhas = normalizarQuebras(conteudo).split('\n');
+        var meta = linhas.map(function (linha) {
+          var trimmed = linha.trim();
+          if (!trimmed) return { tipo: 'vazia', partes: [], acordes: 0, sig: 0 };
+          if (TAB_LINE_RE.test(trimmed)) return { tipo: 'tab', partes: [], acordes: 0, sig: 0 };
+
+          var partes = linha.split(/(\s+|\|+)/);
+          var sig = 0;
+          var acordes = 0;
+          var temComplexo = false;
+
+          partes.forEach(function (p) {
+            if (!p || !p.trim() || /^[|]+$/.test(p)) return;
+            var sp = splitTokenV1(p);
+            if (!sp.core || /^[|\-–—]+$/.test(sp.core) || /^x\d+$/i.test(sp.core)) return;
+            if (SECAO_RE.test(sp.core)) return;
+            sig++;
+            if (ehAcordeV1(sp.core)) {
+              acordes++;
+              if (/[#b♯♭\/()°º+øØΔ0-9]|maj|min|dim|aug|sus|add|alt/i.test(sp.core)) {
+                temComplexo = true;
+              }
+            }
+          });
+
+          var prop = sig ? (acordes / sig) : 0;
+          var pareceCifra = sig > 0 && ((acordes >= 2 && prop >= 0.5) || (temComplexo && prop >= 0.4) || prop >= 0.75);
+          return { tipo: pareceCifra ? 'cifra' : 'letra', partes: partes, acordes: acordes, sig: sig };
+        });
+
+        for (var i = 0; i < meta.length; i++) {
+          if (meta[i].tipo === 'letra' && meta[i].acordes >= 1) {
+            var j = i + 1;
+            while (j < meta.length && meta[j].tipo === 'vazia') j++;
+            if (j < meta.length && meta[j].tipo === 'letra' && meta[j].acordes === 0) {
+              meta[i].tipo = 'cifra';
+            }
+          }
+        }
+
+        for (var k = 1; k < meta.length; k++) {
+          if (meta[k].tipo === 'letra' && meta[k].sig > 0 && meta[k].acordes === meta[k].sig) {
+            var prevIdx = k - 1;
+            while (prevIdx >= 0 && meta[prevIdx].tipo === 'vazia') prevIdx--;
+            var prevTemCifra = (prevIdx >= 0 && (meta[prevIdx].tipo === 'cifra' || meta[prevIdx].acordes > 0));
+            var prevEhLetra = (prevIdx >= 0 && meta[prevIdx].tipo === 'letra' && meta[prevIdx].acordes === 0);
+            if (prevTemCifra || prevEhLetra) {
+              meta[k].tipo = 'cifra';
+            }
+          }
+        }
+
+        return { linhas: linhas, meta: meta };
+      }
+
       function transporNota(nota, semitons, usarBemol) {
         var key = String(nota || '').replace(/♯/g, '#').replace(/♭/g, 'b').toUpperCase();
         if (!(key in NOTE_TO_INDEX)) return nota;
@@ -1151,75 +995,34 @@
         if (idx < 0) idx += 12;
         return (usarBemol ? NOTES_FLAT : NOTES_SHARP)[idx];
       }
+
       function transporAcorde(acorde, semitons, usarBemol) {
         if (!semitons && usarBemol === null) return acorde;
-        var m = String(acorde || '').match(/^([([{'"«»]*)([A-GH](?:##|bb|#|b|♯|♭)?)(.*?)([)\]}.,;:!?'"»«]*)$/);
+        var m = String(acorde || '').match(/^([A-GH](?:##|bb|#|b|♯|♭)?)(.*)$/i);
         if (!m) return acorde;
-        var prefix = m[1], root = m[2], rest = m[3], suffix = m[4];
+        var root = m[1], rest = m[2];
         var bemol = usarBemol !== null ? usarBemol : /b|♭/.test(root);
         var novaRaiz = transporNota(root, semitons, bemol);
-        rest = rest.replace(/\/([A-GH](?:##|bb|#|b|♯|♭)?)(?=$|\/|\(|\s|\))/g, function (_, bass) {
+        rest = rest.replace(/\/([A-GH](?:##|bb|#|b|♯|♭)?)(?=$|\/|\(|\s|\))/gi, function (_, bass) {
           return '/' + transporNota(bass, semitons, bemol);
         });
-        return prefix + novaRaiz + rest + suffix;
-      }
-
-      function tokenizarLinhaCifra(linha) {
-        var prefMatch = String(linha || '').match(SECTION_PREFIX_RE);
-        var prefix = prefMatch ? prefMatch[1] : '';
-        var body = prefMatch ? linha.slice(prefix.length) : linha;
-        var rawParts = body.split(/(\s+)/);
-        var tokens = [];
-        for (var i = 0; i < rawParts.length; i++) {
-          var part = rawParts[i];
-          if (!part) continue;
-          if (/^\s+$/.test(part)) { tokens.push({ type: 'space', text: part }); continue; }
-          tokens.push({ type: 'word', text: part });
-        }
-        return { prefix: prefix, tokens: tokens };
-      }
-
-      function linhaEhCifra(linha, proximaLinha) {
-        var t = String(linha || '').trim();
-        if (!t || SECTION_LABEL_RE.test(t) || KEY_HEADER_RE.test(t)) return false;
-        var parsed = tokenizarLinhaCifra(t);
-        var words = parsed.tokens.filter(function (tk) { return tk.type === 'word'; }).map(function (tk) { return tk.text; });
-        if (!words.length) return false;
-
-        var valid = 0, total = 0;
-        for (var i = 0; i < words.length; i++) {
-          var w = words[i];
-          if (/^[|]+$/.test(w)) continue;
-          total++;
-          if (ehAcordeValido(w)) valid++;
-        }
-        if (total === 0) return false;
-
-        var ratio = valid / total;
-        var hasPrefix = !!parsed.prefix;
-        var nextIsLyric = proximaLinha !== undefined && String(proximaLinha || '').trim() !== '' && !linhaEhCifra(proximaLinha);
-
-        if (hasPrefix && valid >= 1 && ratio >= 0.45) return true;
-        if (valid >= 2 && ratio >= 0.55) return true;
-        if (valid === 1 && total === 1 && ratio === 1 && (nextIsLyric || /^[A-GH]/.test(t))) return true;
-        if (nextIsLyric && ratio >= 0.45 && valid >= 1) return true;
-        return ratio >= 0.7;
+        return novaRaiz + rest;
       }
 
       function detectarTomOriginal(conteudo) {
-        var linhas = normalizarQuebras(conteudo).split('\n');
-        for (var k = 0; k < linhas.length; k++) {
-          var km = linhas[k].match(KEY_HEADER_RE);
+        var info = analisarLinhasCifra(conteudo);
+        for (var k = 0; k < info.linhas.length; k++) {
+          var km = info.linhas[k].match(KEY_HEADER_RE);
           if (km) return km[1].replace(/♯/g, '#').replace(/♭/g, 'b');
         }
-        for (var i = 0; i < linhas.length; i++) {
-          if (linhaEhCifra(linhas[i], linhas[i + 1])) {
-            var parsed = tokenizarLinhaCifra(linhas[i]);
-            for (var j = 0; j < parsed.tokens.length; j++) {
-              var tk = parsed.tokens[j];
-              if (tk.type === 'word' && ehAcordeValido(tk.text)) {
-                var core = limparTokenAcorde(tk.text);
-                var mm = core.match(/^([A-GH](?:##|bb|#|b|♯|♭)?)(m(?!aj))?/);
+        for (var i = 0; i < info.meta.length; i++) {
+          if (info.meta[i].tipo === 'cifra') {
+            for (var j = 0; j < info.meta[i].partes.length; j++) {
+              var p = info.meta[i].partes[j];
+              if (!p || !p.trim() || /^[|]+$/.test(p)) continue;
+              var sp = splitTokenV1(p);
+              if (sp.core && ehAcordeV1(sp.core)) {
+                var mm = sp.core.match(/^([A-GH](?:##|bb|#|b|♯|♭)?)(m(?!aj))?/i);
                 if (mm) return mm[1].replace(/♯/g, '#').replace(/♭/g, 'b') + (mm[2] ? 'm' : '');
               }
             }
@@ -1229,36 +1032,46 @@
       }
 
       function renderizarLetraFormatada(conteudo) {
-        var linhas = normalizarQuebras(conteudo).split('\n');
-        var out = [];
-        for (var i = 0; i < linhas.length; i++) {
-          var l = linhas[i];
-          if (SECTION_LABEL_RE.test(l.trim())) { out.push('<span class="section-tag">' + esc(l) + '</span>'); continue; }
-          if (KEY_HEADER_RE.test(l.trim())) {
-            var transKey = l.replace(/\b([A-GH](?:#|b)?)\b/g, function (m) {
-              var bemol = useFlatsOverride !== null ? useFlatsOverride : /b|♭/.test(m);
-              return transporNota(m, transposeOffset, bemol);
+        var info = analisarLinhasCifra(conteudo);
+        var linhas = info.linhas;
+        var meta = info.meta;
+
+        return linhas.map(function (linha, idx) {
+          var m = meta[idx];
+          if (m.tipo === 'vazia') return esc(linha);
+
+          if (KEY_HEADER_RE.test(linha.trim())) {
+            var transKey = linha.replace(/\b([A-GH](?:#|b)?)\b/g, function (match) {
+              var bemol = useFlatsOverride !== null ? useFlatsOverride : /b|♭/.test(match);
+              return transporNota(match, transposeOffset, bemol);
             });
-            out.push('<span class="section-tag">' + esc(transKey) + '</span>');
-            continue;
+            return '<span class="section-tag">' + esc(transKey) + '</span>';
           }
-          if (linhaEhCifra(l, linhas[i + 1])) {
-            var parsed = tokenizarLinhaCifra(l);
-            var prefixHtml = parsed.prefix ? '<span class="section-tag">' + esc(parsed.prefix) + '</span>' : '';
-            var formatted = parsed.tokens.map(function (tk) {
-              if (tk.type === 'space') return tk.text;
-              if (ehAcordeValido(tk.text)) {
-                return '<span class="cifra">' + esc(transporAcorde(tk.text, transposeOffset, useFlatsOverride)) + '</span>';
+
+          if (m.tipo === 'tab') {
+            return linha.split(/(\s+|\|+)/).map(function (p) {
+              if (!p || !p.trim() || /^[|]+$/.test(p)) return esc(p);
+              var sp = splitTokenV1(p);
+              if (sp.core && TAB_NOTE_RE.test(sp.core)) {
+                return esc(sp.pre) + '<span class="cifra">' + esc(sp.core) + '</span>' + esc(sp.suf);
               }
-              return esc(tk.text);
+              return esc(p);
             }).join('');
-            out.push(prefixHtml + formatted);
-            continue;
           }
-          var pMatch = l.match(SECTION_PREFIX_RE);
-          out.push(pMatch ? '<span class="section-tag">' + esc(pMatch[1]) + '</span>' + esc(l.slice(pMatch[1].length)) : esc(l));
-        }
-        return out.join('\n');
+
+          var destacarTodos = (m.tipo === 'cifra');
+          return m.partes.map(function (parte) {
+            if (!parte) return '';
+            if (!parte.trim() || /^[|]+$/.test(parte)) return esc(parte);
+            var sp = splitTokenV1(parte);
+            if (!sp.core) return esc(parte);
+            if (destacarTodos && ehAcordeV1(sp.core)) {
+              var acordado = transporAcorde(sp.core, transposeOffset, useFlatsOverride);
+              return esc(sp.pre) + '<span class="cifra">' + esc(acordado) + '</span>' + esc(sp.suf);
+            }
+            return esc(parte);
+          }).join('');
+        }).join('\n');
       }
 
       function aplicarCores() {
@@ -1330,28 +1143,18 @@
       }
 
       function mostrarView(viewId) {
-        ['view-library', 'view-folder', 'view-player'].forEach(function (id) {
-          var el = document.getElementById(id);
-          if (el) el.classList.toggle('active', id === viewId);
-        });
+        ['view-library', 'view-folder', 'view-player'].forEach(function (id) { var el = document.getElementById(id); if (el) el.classList.toggle('active', id === viewId); });
         var fab = document.getElementById('fab-container');
         if (fab) fab.style.display = viewId === 'view-player' ? 'none' : 'flex';
         if (viewId !== 'view-player') pararAutoScroll();
       }
 
       function adicionarNaFila(musicaId) {
-        var sid = String(musicaId || '');
-        if (!sid) return;
+        var sid = String(musicaId || ''); if (!sid) return;
         db.repertorio = (db.repertorio || []).map(String);
-        if (db.repertorio.indexOf(sid) === -1) {
-          db.repertorio.push(sid);
-          salvarDados(false);
-          toast('Adicionado à fila');
-        } else {
-          toast('Já está na fila');
-        }
-        renderizarRepertorio();
-        atualizarRailEstado();
+        if (db.repertorio.indexOf(sid) === -1) { db.repertorio.push(sid); salvarDados(false); toast('Adicionado à fila'); }
+        else { toast('Já está na fila'); }
+        renderizarRepertorio(); atualizarRailEstado();
         if (pastaAtualId) abrirPasta(pastaAtualId);
       }
 
@@ -1364,102 +1167,63 @@
         var list = document.getElementById('rail-queue-list');
         if (!list) return;
         var rep = (db.repertorio || []).map(String);
-        if (!rep.length) {
-          list.innerHTML = '<div class="empty-msg" style="margin:18px 6px;font-size:0.78rem;">Nenhuma cifra na fila.</div>';
-          return;
-        }
+        if (!rep.length) { list.innerHTML = '<div class="empty-msg" style="margin:18px 6px;font-size:0.78rem;">Nenhuma cifra na fila.</div>'; return; }
         list.innerHTML = '';
         rep.forEach(function (musicaId, idx) {
-          var m = db.musicas.find(function (x) { return String(x.id) === musicaId; });
-          if (!m) return;
+          var m = db.musicas.find(function (x) { return String(x.id) === musicaId; }); if (!m) return;
           var item = document.createElement('div');
           item.className = 'rail-queue-item' + (String(m.id) === String(musicaAtualId) ? ' active' : '');
           item.innerHTML = '<span style="font-size:0.7rem;color:var(--ui-muted-color);">' + (idx + 1) + '</span><span class="rail-queue-title">' + esc(m.titulo) + '</span><button class="rail-queue-rm" type="button" title="Remover">×</button>';
           item.addEventListener('click', function () { abrirMusica(m.id, rep); });
-          item.querySelector('.rail-queue-rm').addEventListener('click', function (e) {
-            e.stopPropagation();
-            db.repertorio = db.repertorio.filter(function (id) { return String(id) !== String(m.id); });
-            salvarDados(false);
-            renderizarRepertorio();
-            atualizarRailEstado();
-            if (pastaAtualId) abrirPasta(pastaAtualId);
-          });
+          item.querySelector('.rail-queue-rm').addEventListener('click', function (e) { e.stopPropagation(); db.repertorio = db.repertorio.filter(function (id) { return String(id) !== String(m.id); }); salvarDados(false); renderizarRepertorio(); atualizarRailEstado(); if (pastaAtualId) abrirPasta(pastaAtualId); });
           list.appendChild(item);
         });
       }
 
       function contarMusicasNaPasta(pastaId) {
-        var subIds = {}; subIds[String(pastaId)] = true;
-        var added = true;
-        while (added) {
-          added = false;
-          db.pastas.forEach(function (p) { if (p.parentId && subIds[String(p.parentId)] && !subIds[String(p.id)]) { subIds[String(p.id)] = true; added = true; } });
-        }
+        var subIds = {}; subIds[String(pastaId)] = true; var added = true;
+        while (added) { added = false; db.pastas.forEach(function (p) { if (p.parentId && subIds[String(p.parentId)] && !subIds[String(p.id)]) { subIds[String(p.id)] = true; added = true; } }); }
         return db.musicas.filter(function (m) { return subIds[String(m.pastaId)]; }).length;
       }
 
       function renderizarPastas() {
-        var container = document.getElementById('folders-list');
-        if (!container) return;
+        var container = document.getElementById('folders-list'); if (!container) return;
         var roots = db.pastas.filter(function (p) { return !p.parentId; });
-        if (!roots.length) {
-          container.innerHTML = '<div class="empty-msg">Nenhuma pasta criada ainda.<br>Toque no botão <strong>+</strong> para criar sua primeira pasta.</div>';
-          return;
-        }
+        if (!roots.length) { container.innerHTML = '<div class="empty-msg">Nenhuma pasta criada ainda.<br>Toque no botão <strong>+</strong> para criar sua primeira pasta.</div>'; return; }
         container.innerHTML = '';
         roots.forEach(function (p, i) {
           var count = contarMusicasNaPasta(p.id);
-          var card = document.createElement('div');
-          card.className = 'folder-card stagger-item';
-          card.style.setProperty('--idx', i);
+          var card = document.createElement('div'); card.className = 'folder-card stagger-item'; card.style.setProperty('--idx', i);
           card.innerHTML = '<div class="folder-icon-wrap"><svg viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></div><div class="folder-info"><span class="folder-name">' + esc(p.nome) + '</span><span class="folder-count">' + count + (count === 1 ? ' cifra' : ' cifras') + '</span></div><span class="folder-arrow"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></span>';
-          card.addEventListener('click', function () { abrirPasta(p.id); });
-          container.appendChild(card);
+          card.addEventListener('click', function () { abrirPasta(p.id); }); container.appendChild(card);
         });
       }
 
       function renderizarRepertorio() {
-        var container = document.getElementById('repertorio-list');
-        if (!container) return;
+        var container = document.getElementById('repertorio-list'); if (!container) return;
         var rep = (db.repertorio || []).map(String);
-        if (!rep.length) {
-          container.innerHTML = '<div class="empty-msg">Sua fila está vazia.<br>Adicione cifras usando o botão <strong>+</strong> dentro de uma pasta.</div>';
-          return;
-        }
+        if (!rep.length) { container.innerHTML = '<div class="empty-msg">Sua fila está vazia.<br>Adicione cifras usando o botão <strong>+</strong> dentro de uma pasta.</div>'; return; }
         container.innerHTML = '';
         rep.forEach(function (musicaId, idx) {
-          var m = db.musicas.find(function (x) { return String(x.id) === musicaId; });
-          if (!m) return;
-          var card = document.createElement('div');
-          card.className = 'repertorio-card';
+          var m = db.musicas.find(function (x) { return String(x.id) === musicaId; }); if (!m) return;
+          var card = document.createElement('div'); card.className = 'repertorio-card';
           card.innerHTML = '<span class="repertorio-pos">' + (idx + 1) + '</span><div class="song-item-main" style="cursor:pointer;"><span class="song-item-title">' + esc(m.titulo) + '</span><span class="song-meta">Tom: ' + esc(detectarTomOriginal(m.conteudo)) + '</span></div><button class="mini-action-btn danger-btn" type="button" title="Remover">×</button>';
           card.querySelector('.song-item-main').addEventListener('click', function () { abrirMusica(m.id, rep); });
-          card.querySelector('button').addEventListener('click', function () {
-            db.repertorio.splice(idx, 1);
-            salvarDados(false);
-            renderizarRepertorio();
-            atualizarRailEstado();
-            if (pastaAtualId) abrirPasta(pastaAtualId);
-          });
+          card.querySelector('button').addEventListener('click', function () { db.repertorio.splice(idx, 1); salvarDados(false); renderizarRepertorio(); atualizarRailEstado(); if (pastaAtualId) abrirPasta(pastaAtualId); });
           container.appendChild(card);
         });
       }
 
       function renderizarRecentes() {
-        var container = document.getElementById('recents-list');
-        if (!container) return;
+        var container = document.getElementById('recents-list'); if (!container) return;
         var rec = db.recentes || [];
         if (!rec.length) { container.innerHTML = '<div class="empty-msg">Nenhuma cifra aberta recentemente.</div>'; return; }
         container.innerHTML = '';
         rec.forEach(function (r, i) {
-          var m = db.musicas.find(function (x) { return String(x.id) === String(r.musicaId); });
-          if (!m) return;
-          var item = document.createElement('div');
-          item.className = 'song-item stagger-item';
-          item.style.setProperty('--idx', i);
+          var m = db.musicas.find(function (x) { return String(x.id) === String(r.musicaId); }); if (!m) return;
+          var item = document.createElement('div'); item.className = 'song-item stagger-item'; item.style.setProperty('--idx', i);
           item.innerHTML = '<div class="song-item-main"><span class="song-item-title">' + esc(m.titulo) + '</span><span class="song-meta">Tom: ' + esc(detectarTomOriginal(m.conteudo)) + '</span></div>';
-          item.addEventListener('click', function () { abrirMusica(m.id); });
-          container.appendChild(item);
+          item.addEventListener('click', function () { abrirMusica(m.id); }); container.appendChild(item);
         });
       }
 
@@ -1481,43 +1245,29 @@
       }
 
       function abrirPasta(pastaId) {
-        var pasta = db.pastas.find(function (p) { return String(p.id) === String(pastaId); });
-        if (!pasta) return;
+        var pasta = db.pastas.find(function (p) { return String(p.id) === String(pastaId); }); if (!pasta) return;
         pastaAtualId = String(pasta.id);
         document.getElementById('current-folder-title').textContent = pasta.nome;
         document.getElementById('fab-nova-subpasta').style.display = 'inline-flex';
         var subs = db.pastas.filter(function (p) { return String(p.parentId) === pastaAtualId; });
-        var subSec = document.getElementById('subfolders-section');
-        var subList = document.getElementById('subfolders-list');
+        var subSec = document.getElementById('subfolders-section'), subList = document.getElementById('subfolders-list');
         if (subs.length) {
-          subSec.style.display = 'block';
-          document.getElementById('subfolders-count').textContent = String(subs.length);
-          subList.innerHTML = '';
+          subSec.style.display = 'block'; document.getElementById('subfolders-count').textContent = String(subs.length); subList.innerHTML = '';
           subs.forEach(function (sp, i) {
-            var c = contarMusicasNaPasta(sp.id);
-            var card = document.createElement('div');
-            card.className = 'folder-card stagger-item';
-            card.style.setProperty('--idx', i);
+            var c = contarMusicasNaPasta(sp.id); var card = document.createElement('div'); card.className = 'folder-card stagger-item'; card.style.setProperty('--idx', i);
             card.innerHTML = '<div class="folder-icon-wrap"><svg viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></div><div class="folder-info"><span class="folder-name">' + esc(sp.nome) + '</span><span class="folder-count">' + c + ' cifras</span></div><span class="folder-arrow"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></span>';
-            card.addEventListener('click', function () { abrirPasta(sp.id); });
-            subList.appendChild(card);
+            card.addEventListener('click', function () { abrirPasta(sp.id); }); subList.appendChild(card);
           });
-        } else {
-          subSec.style.display = 'none';
-        }
+        } else { subSec.style.display = 'none'; }
         var songs = db.musicas.filter(function (m) { return String(m.pastaId) === pastaAtualId; });
         var repSet = {}; (db.repertorio || []).forEach(function (id) { repSet[String(id)] = true; });
         document.getElementById('songs-count').textContent = String(songs.length);
         var songsList = document.getElementById('songs-list');
-        if (!songs.length) {
-          songsList.innerHTML = '<div class="empty-msg">Nenhuma cifra nesta pasta ainda.</div>';
-        } else {
+        if (!songs.length) { songsList.innerHTML = '<div class="empty-msg">Nenhuma cifra nesta pasta ainda.</div>'; }
+        else {
           songsList.innerHTML = '';
           songs.forEach(function (m, i) {
-            var inQueue = !!repSet[String(m.id)];
-            var item = document.createElement('div');
-            item.className = 'song-item stagger-item';
-            item.style.setProperty('--idx', i);
+            var inQueue = !!repSet[String(m.id)]; var item = document.createElement('div'); item.className = 'song-item stagger-item'; item.style.setProperty('--idx', i);
             item.innerHTML = '<div class="song-item-main"><span class="song-item-title">' + esc(m.titulo) + '</span><span class="song-meta">Tom: ' + esc(detectarTomOriginal(m.conteudo)) + '</span></div><div class="song-item-actions"><button class="mini-action-btn' + (inQueue ? ' in-queue' : '') + '" type="button" title="Adicionar à fila" aria-label="Adicionar à fila">+</button><button class="mini-action-btn danger-btn" type="button" title="Excluir" aria-label="Excluir">×</button></div>';
             item.querySelector('.song-item-main').addEventListener('click', function () { abrirMusica(m.id, songs.map(function (x) { return x.id; })); });
             var btns = item.querySelectorAll('button');
@@ -1531,8 +1281,7 @@
 
       var filaNavegacaoAtual = [];
       function abrirMusica(musicaId, listaIds) {
-        var m = db.musicas.find(function (x) { return String(x.id) === String(musicaId); });
-        if (!m) return;
+        var m = db.musicas.find(function (x) { return String(x.id) === String(musicaId); }); if (!m) return;
         musicaAtualId = String(m.id); transposeOffset = 0; useFlatsOverride = null;
         if (Array.isArray(listaIds) && listaIds.length) filaNavegacaoAtual = listaIds.map(String);
         else filaNavegacaoAtual = db.musicas.filter(function (x) { return String(x.pastaId) === String(m.pastaId); }).map(function (x) { return String(x.id); });
@@ -1540,19 +1289,14 @@
         salvarDados(false);
         var pasta = db.pastas.find(function (p) { return String(p.id) === String(m.pastaId); });
         document.getElementById('player-folder-name').textContent = pasta ? pasta.nome : 'Cifra';
-        atualizarPlayer();
-        mostrarView('view-player');
-        var lc = document.getElementById('lyrics-container');
-        if (lc) lc.scrollTop = 0;
+        atualizarPlayer(); mostrarView('view-player');
+        var lc = document.getElementById('lyrics-container'); if (lc) lc.scrollTop = 0;
       }
 
       function atualizarPlayer() {
-        var m = db.musicas.find(function (x) { return String(x.id) === String(musicaAtualId); });
-        if (!m) return;
+        var m = db.musicas.find(function (x) { return String(x.id) === String(musicaAtualId); }); if (!m) return;
         document.getElementById('titulo').textContent = m.titulo;
-        var tomOrig = detectarTomOriginal(m.conteudo);
-        var tomDisp = document.getElementById('tom-display');
-        var meta = document.getElementById('song-subtitle-meta');
+        var tomOrig = detectarTomOriginal(m.conteudo), tomDisp = document.getElementById('tom-display'), meta = document.getElementById('song-subtitle-meta');
         if (transposeOffset === 0 && useFlatsOverride === null) {
           tomDisp.textContent = 'Tom: ' + tomOrig; tomDisp.classList.add('is-original');
           meta.innerHTML = '<span>Tom original: <span class="tone-chip">' + esc(tomOrig) + '</span></span>';
@@ -1571,31 +1315,16 @@
         document.getElementById('nextBtn').disabled = idx < 0 || idx >= filaNavegacaoAtual.length - 1;
       }
 
-      function pararAutoScroll() {
-        autoScrollActive = false;
-        if (autoScrollRaf) cancelAnimationFrame(autoScrollRaf);
-        autoScrollRaf = null;
-        document.getElementById('icon-play').style.display = 'inline';
-        document.getElementById('icon-pause').style.display = 'none';
-        document.getElementById('btn-autoscroll').classList.remove('active');
-      }
-
+      function pararAutoScroll() { autoScrollActive = false; if (autoScrollRaf) cancelAnimationFrame(autoScrollRaf); autoScrollRaf = null; document.getElementById('icon-play').style.display = 'inline'; document.getElementById('icon-pause').style.display = 'none'; document.getElementById('btn-autoscroll').classList.remove('active'); }
       function toggleAutoScroll() {
         if (autoScrollActive) { pararAutoScroll(); return; }
         autoScrollActive = true; autoScrollLastTime = performance.now();
-        document.getElementById('icon-play').style.display = 'none';
-        document.getElementById('icon-pause').style.display = 'inline';
-        document.getElementById('btn-autoscroll').classList.add('active');
+        document.getElementById('icon-play').style.display = 'none'; document.getElementById('icon-pause').style.display = 'inline'; document.getElementById('btn-autoscroll').classList.add('active');
         var step = function (now) {
           if (!autoScrollActive) return;
           var dt = Math.min(100, now - autoScrollLastTime); autoScrollLastTime = now;
           var lc = document.getElementById('lyrics-container');
-          if (lc) {
-            autoScrollAccum += (dt / 1000) * 24 * scrollSpeeds[scrollSpeedIdx];
-            if (autoScrollAccum >= 1) { var px = Math.floor(autoScrollAccum); lc.scrollTop += px; autoScrollAccum -= px; }
-            var maxScroll = lc.scrollHeight - lc.clientHeight;
-            document.getElementById('reading-progress-bar').style.width = (maxScroll > 0 ? Math.min(100, Math.round((lc.scrollTop / maxScroll) * 100)) : 0) + '%';
-          }
+          if (lc) { autoScrollAccum += (dt / 1000) * 24 * scrollSpeeds[scrollSpeedIdx]; if (autoScrollAccum >= 1) { var px = Math.floor(autoScrollAccum); lc.scrollTop += px; autoScrollAccum -= px; } var maxScroll = lc.scrollHeight - lc.clientHeight; document.getElementById('reading-progress-bar').style.width = (maxScroll > 0 ? Math.min(100, Math.round((lc.scrollTop / maxScroll) * 100)) : 0) + '%'; }
           autoScrollRaf = requestAnimationFrame(step);
         };
         autoScrollRaf = requestAnimationFrame(step);
@@ -1603,37 +1332,15 @@
 
       function confirmarAcao(titulo, mensagem, fn) { acaoConfirmacaoPendente = fn; document.getElementById('confirm-titulo').textContent = titulo; document.getElementById('confirm-mensagem').textContent = mensagem; document.getElementById('modal-confirmar').classList.add('open'); }
       function preencherSelectPastas(selectId, selectedId) { var sel = document.getElementById(selectId); if (!sel) return; sel.innerHTML = ''; db.pastas.forEach(function (p) { var opt = document.createElement('option'); opt.value = p.id; opt.textContent = p.nome; if (String(p.id) === String(selectedId)) opt.selected = true; sel.appendChild(opt); }); }
-      function animarMarca() {
-        var el = document.getElementById('brand-title'); if (!el) return;
-        var text = 'TF CIFRAS'; el.innerHTML = ''; el.classList.remove('is-settled'); el.classList.add('is-animating');
-        for (var i = 0; i < text.length; i++) {
-          var span = document.createElement('span');
-          span.className = 'brand-char' + (text[i] === ' ' ? ' space' : '') + (i >= 3 ? ' accent' : '');
-          span.style.setProperty('--i', i); span.textContent = text[i] === ' ' ? '' : text[i]; el.appendChild(span);
-        }
-        clearTimeout(marcaSettleTimer);
-        marcaSettleTimer = setTimeout(function () { el.classList.remove('is-animating'); el.classList.add('is-settled'); }, 900);
-      }
+      function animarMarca() { var el = document.getElementById('brand-title'); if (!el) return; var text = 'TF CIFRAS'; el.innerHTML = ''; el.classList.remove('is-settled'); el.classList.add('is-animating'); for (var i = 0; i < text.length; i++) { var span = document.createElement('span'); span.className = 'brand-char' + (text[i] === ' ' ? ' space' : '') + (i >= 3 ? ' accent' : ''); span.style.setProperty('--i', i); span.textContent = text[i] === ' ' ? '' : text[i]; el.appendChild(span); } clearTimeout(marcaSettleTimer); marcaSettleTimer = setTimeout(function () { el.classList.remove('is-animating'); el.classList.add('is-settled'); }, 900); }
       function fecharSplash() { if (splashFechado) return; splashFechado = true; clearTimeout(splashTimerId); var splash = document.getElementById('splash-screen'); if (!splash) return; splash.classList.add('hide'); setTimeout(function () { splash.classList.add('done'); }, 540); }
-      function iniciarSplash() {
-        var pct = 0, fill = document.getElementById('splash-progress-fill'), label = document.getElementById('splash-percent');
-        var iv = setInterval(function () {
-          pct += 8; if (pct >= 100) { pct = 100; clearInterval(iv); splashTimerId = setTimeout(fecharSplash, 180); }
-          if (fill) fill.style.width = pct + '%'; if (label) label.textContent = pct + '%';
-        }, 45);
-        document.getElementById('splash-screen').addEventListener('click', fecharSplash);
-      }
-
-      function onCloudPillClick() {
-        if (!currentUser) { abrirModalConta(); return; }
-        syncNuvemAgora(true);
-      }
+      function iniciarSplash() { var pct = 0, fill = document.getElementById('splash-progress-fill'), label = document.getElementById('splash-percent'); var iv = setInterval(function () { pct += 8; if (pct >= 100) { pct = 100; clearInterval(iv); splashTimerId = setTimeout(fecharSplash, 180); } if (fill) fill.style.width = pct + '%'; if (label) label.textContent = pct + '%'; }, 45); document.getElementById('splash-screen').addEventListener('click', fecharSplash); }
+      function onCloudPillClick() { if (!currentUser) { abrirModalConta(); return; } syncNuvemAgora(true); }
 
       function bindEvents() {
         document.getElementById('btn-cloud-status').addEventListener('click', onCloudPillClick);
         document.getElementById('btn-cloud-status-folder').addEventListener('click', onCloudPillClick);
         document.getElementById('btn-cloud-status-player').addEventListener('click', onCloudPillClick);
-
         document.getElementById('brand-title').addEventListener('click', animarMarca);
         document.getElementById('btn-recentes-header').addEventListener('click', function () { selecionarAba('recentes'); });
         document.getElementById('btn-buscar-header').addEventListener('click', function () { var w = document.getElementById('search-wrap'); w.classList.toggle('open'); if (w.classList.contains('open')) document.getElementById('global-search').focus(); else selecionarAba(abaAtual); });
@@ -1645,17 +1352,11 @@
           var matches = db.musicas.filter(function (m) { return m.titulo.toLowerCase().indexOf(q) !== -1 || m.conteudo.toLowerCase().indexOf(q) !== -1; });
           if (!matches.length) { res.innerHTML = '<div class="empty-msg">Nada encontrado.</div>'; return; }
           res.innerHTML = '';
-          matches.forEach(function (m) {
-            var item = document.createElement('div'); item.className = 'song-item';
-            item.innerHTML = '<div class="song-item-main"><span class="song-item-title">' + esc(m.titulo) + '</span><span class="song-meta">Tom: ' + esc(detectarTomOriginal(m.conteudo)) + '</span></div>';
-            item.addEventListener('click', function () { abrirMusica(m.id); }); res.appendChild(item);
-          });
+          matches.forEach(function (m) { var item = document.createElement('div'); item.className = 'song-item'; item.innerHTML = '<div class="song-item-main"><span class="song-item-title">' + esc(m.titulo) + '</span><span class="song-meta">Tom: ' + esc(detectarTomOriginal(m.conteudo)) + '</span></div>'; item.addEventListener('click', function () { abrirMusica(m.id); }); res.appendChild(item); });
         });
-
         document.getElementById('btn-configuracoes').addEventListener('click', function (e) { e.stopPropagation(); document.getElementById('settings-menu').classList.toggle('open'); });
         document.getElementById('btn-acoes-pasta').addEventListener('click', function (e) { e.stopPropagation(); document.getElementById('folder-menu').classList.toggle('open'); });
         document.addEventListener('click', function () { document.getElementById('settings-menu').classList.remove('open'); document.getElementById('folder-menu').classList.remove('open'); });
-
         document.getElementById('btn-conta-lib').addEventListener('click', abrirModalConta);
         document.getElementById('btn-fechar-conta').addEventListener('click', function () { document.getElementById('modal-conta').classList.remove('open'); });
         document.getElementById('btn-cores-lib').addEventListener('click', abrirModalCores);
@@ -1664,36 +1365,28 @@
         document.getElementById('btn-resetar-cores').addEventListener('click', function () { var def = clonarPadrao(); db.cores = def.cores; db.corPastaCifras = def.corPastaCifras; db.fonte = def.fonte; db.fundo = def.fundo; db.contorno = def.contorno; db.tema = def.tema; salvarDados(false); aplicarCores(); abrirModalCores(); });
         document.getElementById('theme-tab-cores').addEventListener('click', function () { this.classList.add('active'); document.getElementById('theme-tab-fonte').classList.remove('active'); document.getElementById('theme-panel-cores').style.display = 'grid'; document.getElementById('theme-panel-fonte').style.display = 'none'; document.getElementById('preview-chords-only').style.display = 'block'; document.getElementById('preview-lyrics-only').style.display = 'none'; });
         document.getElementById('theme-tab-fonte').addEventListener('click', function () { this.classList.add('active'); document.getElementById('theme-tab-cores').classList.remove('active'); document.getElementById('theme-panel-cores').style.display = 'none'; document.getElementById('theme-panel-fonte').style.display = 'block'; document.getElementById('preview-chords-only').style.display = 'none'; document.getElementById('preview-lyrics-only').style.display = 'block'; });
-
         document.getElementById('btn-ajuda-lib').addEventListener('click', function () { document.getElementById('modal-ajuda').classList.add('open'); });
         document.getElementById('btn-ajuda-pasta').addEventListener('click', function () { document.getElementById('modal-ajuda').classList.add('open'); });
         document.getElementById('btn-fechar-ajuda').addEventListener('click', function () { document.getElementById('modal-ajuda').classList.remove('open'); });
-
         document.getElementById('tab-pastas').addEventListener('click', function () { selecionarAba('pastas'); });
         document.getElementById('tab-fila').addEventListener('click', function () { selecionarAba('repertorio'); });
         document.getElementById('rail-pastas').addEventListener('click', function () { mostrarView('view-library'); selecionarAba('pastas'); });
         document.getElementById('rail-repertorio').addEventListener('click', function () { mostrarView('view-library'); selecionarAba('repertorio'); });
-
         document.getElementById('btn-limpar-repertorio').addEventListener('click', function () { db.repertorio = []; salvarDados(false); renderizarRepertorio(); atualizarRailEstado(); if (pastaAtualId) abrirPasta(pastaAtualId); });
         document.getElementById('btn-limpar-recentes').addEventListener('click', function () { db.recentes = []; salvarDados(false); renderizarRecentes(); });
-
         document.getElementById('btn-voltar-pastas').addEventListener('click', function () { pastaAtualId = null; document.getElementById('fab-nova-subpasta').style.display = 'none'; mostrarView('view-library'); renderizarPastas(); });
         document.getElementById('btn-excluir-pasta-atual').addEventListener('click', function () {
-          if (!pastaAtualId) return;
-          var p = db.pastas.find(function (x) { return String(x.id) === String(pastaAtualId); });
+          if (!pastaAtualId) return; var p = db.pastas.find(function (x) { return String(x.id) === String(pastaAtualId); });
           confirmarAcao('Excluir pasta', 'Excluir "' + (p ? p.nome : '') + '" e suas cifras?', function () {
             var ids = {}; ids[String(pastaAtualId)] = true; var added = true;
             while (added) { added = false; db.pastas.forEach(function (x) { if (x.parentId && ids[String(x.parentId)] && !ids[String(x.id)]) { ids[String(x.id)] = true; added = true; } }); }
-            db.pastas = db.pastas.filter(function (x) { return !ids[String(x.id)]; });
-            db.musicas = db.musicas.filter(function (m) { return !ids[String(m.pastaId)]; });
+            db.pastas = db.pastas.filter(function (x) { return !ids[String(x.id)]; }); db.musicas = db.musicas.filter(function (m) { return !ids[String(m.pastaId)]; });
             salvarDados(false); pastaAtualId = null; mostrarView('view-library'); renderizarBiblioteca();
           });
         });
-
         document.getElementById('btn-voltar-lista').addEventListener('click', function () { pararAutoScroll(); if (pastaAtualId) abrirPasta(pastaAtualId); else mostrarView('view-library'); });
         document.getElementById('prevBtn').addEventListener('click', function () { var idx = filaNavegacaoAtual.indexOf(String(musicaAtualId)); if (idx > 0) abrirMusica(filaNavegacaoAtual[idx - 1], filaNavegacaoAtual); });
         document.getElementById('nextBtn').addEventListener('click', function () { var idx = filaNavegacaoAtual.indexOf(String(musicaAtualId)); if (idx >= 0 && idx < filaNavegacaoAtual.length - 1) abrirMusica(filaNavegacaoAtual[idx + 1], filaNavegacaoAtual); });
-
         document.getElementById('btn-tom-menos').addEventListener('click', function () { transposeOffset -= 1; atualizarPlayer(); });
         document.getElementById('btn-tom-mais').addEventListener('click', function () { transposeOffset += 1; atualizarPlayer(); });
         document.getElementById('tom-display').addEventListener('click', function () { transposeOffset = 0; useFlatsOverride = null; atualizarPlayer(); });
@@ -1704,12 +1397,8 @@
         document.getElementById('btn-font-mais').addEventListener('click', function () { db.fontSize = Math.min(1.8, (Number(db.fontSize) || 1.04) + 0.06); salvarDados(false); aplicarCores(); });
         document.getElementById('btn-columns').addEventListener('click', function () { db.twoColumns = !db.twoColumns; salvarDados(false); aplicarLayoutColunas(); });
         document.getElementById('btn-wakelock').addEventListener('click', async function () {
-          try {
-            if (!wakeLockActive && 'wakeLock' in navigator) { wakeLockSentinel = await navigator.wakeLock.request('screen'); wakeLockActive = true; this.classList.add('active'); toast('Tela ativa ligada'); }
-            else if (wakeLockSentinel) { await wakeLockSentinel.release(); wakeLockSentinel = null; wakeLockActive = false; this.classList.remove('active'); toast('Tela ativa desligada'); }
-          } catch (e) { toast('Wake Lock indisponível'); }
+          try { if (!wakeLockActive && 'wakeLock' in navigator) { wakeLockSentinel = await navigator.wakeLock.request('screen'); wakeLockActive = true; this.classList.add('active'); toast('Tela ativa ligada'); } else if (wakeLockSentinel) { await wakeLockSentinel.release(); wakeLockSentinel = null; wakeLockActive = false; this.classList.remove('active'); toast('Tela ativa desligada'); } } catch (e) { toast('Wake Lock indisponível'); }
         });
-
         document.getElementById('fab-main').addEventListener('click', function () { document.getElementById('fab-container').classList.toggle('open'); });
         document.getElementById('fab-nova-pasta').addEventListener('click', function () { document.getElementById('fab-container').classList.remove('open'); modoCriacaoPasta = 'pasta'; document.getElementById('modal-pasta-titulo').textContent = 'Criar Nova Pasta'; document.getElementById('input-pasta-nome').value = ''; document.getElementById('pasta-pai-row').style.display = 'none'; document.getElementById('modal-pasta').classList.add('open'); });
         document.getElementById('fab-nova-subpasta').addEventListener('click', function () { document.getElementById('fab-container').classList.remove('open'); modoCriacaoPasta = 'subpasta'; document.getElementById('modal-pasta-titulo').textContent = 'Criar Subpasta'; document.getElementById('input-pasta-nome').value = ''; document.getElementById('pasta-pai-row').style.display = 'block'; preencherSelectPastas('select-pasta-pai', pastaAtualId); document.getElementById('modal-pasta').classList.add('open'); });
@@ -1720,10 +1409,8 @@
           db.pastas.push({ id: 'p_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6), nome: nome, parentId: parentId });
           salvarDados(false); document.getElementById('modal-pasta').classList.remove('open'); renderizarBiblioteca(); if (pastaAtualId) abrirPasta(pastaAtualId); toast('Pasta criada');
         });
-
         document.getElementById('fab-nova-cifra').addEventListener('click', function () {
-          document.getElementById('fab-container').classList.remove('open');
-          if (!db.pastas.length) { toast('Crie uma pasta primeiro'); return; }
+          document.getElementById('fab-container').classList.remove('open'); if (!db.pastas.length) { toast('Crie uma pasta primeiro'); return; }
           musicaEditandoId = null; document.getElementById('modal-musica-titulo').textContent = 'Adicionar Cifra'; document.getElementById('input-musica-titulo').value = ''; document.getElementById('input-musica-conteudo').value = '';
           preencherSelectPastas('select-musica-pasta', pastaAtualId || db.pastas[0].id); document.getElementById('modal-musica').classList.add('open');
         });
@@ -1740,64 +1427,32 @@
           else { db.musicas.push({ id: 'm_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6), pastaId: pastaId, titulo: titulo, conteudo: conteudo }); }
           salvarDados(false); document.getElementById('modal-musica').classList.remove('open'); renderizarBiblioteca(); if (pastaAtualId) abrirPasta(pastaAtualId); if (musicaAtualId) atualizarPlayer(); toast('Cifra salva');
         });
-
         document.getElementById('btn-mover-player').addEventListener('click', function () { var m = db.musicas.find(function (x) { return String(x.id) === String(musicaAtualId); }); if (!m) return; musicaParaMoverId = String(m.id); preencherSelectPastas('select-mover-pasta', m.pastaId); document.getElementById('modal-mover').classList.add('open'); });
         document.getElementById('btn-cancelar-mover').addEventListener('click', function () { document.getElementById('modal-mover').classList.remove('open'); });
         document.getElementById('btn-confirmar-mover').addEventListener('click', function () { var novaPasta = String(document.getElementById('select-mover-pasta').value); var m = db.musicas.find(function (x) { return String(x.id) === String(musicaParaMoverId); }); if (m && novaPasta) { m.pastaId = novaPasta; pastaAtualId = novaPasta; salvarDados(false); document.getElementById('modal-mover').classList.remove('open'); abrirMusica(m.id); toast('Cifra movida'); } });
-
         document.getElementById('btn-confirm-cancelar').addEventListener('click', function () { acaoConfirmacaoPendente = null; document.getElementById('modal-confirmar').classList.remove('open'); });
         document.getElementById('btn-confirm-acao').addEventListener('click', function () { var fn = acaoConfirmacaoPendente; acaoConfirmacaoPendente = null; document.getElementById('modal-confirmar').classList.remove('open'); if (typeof fn === 'function') fn(); });
 
         document.getElementById('btn-entrar-conta').addEventListener('click', async function () {
-          if (!sbClient) return;
-          var email = document.getElementById('conta-email').value.trim(), password = document.getElementById('conta-senha').value;
+          if (!sbClient) return; var email = document.getElementById('conta-email').value.trim(), password = document.getElementById('conta-senha').value;
           if (!email || !password) { mostrarFeedbackLogin('Informe e-mail e senha.', 'error'); return; }
-          mostrarFeedbackLogin('Entrando...', '');
-          var res = await sbClient.auth.signInWithPassword({ email: email, password: password });
+          mostrarFeedbackLogin('Entrando...', ''); var res = await sbClient.auth.signInWithPassword({ email: email, password: password });
           if (res.error) { mostrarFeedbackLogin(res.error.message, 'error'); return; }
           atualizarUiConta(res.data.user); cloudPullDone = false; await puxarNuvemSeLogado(true);
           mostrarFeedbackLogin('Login realizado!', 'success'); setTimeout(function () { document.getElementById('modal-conta').classList.remove('open'); }, 500);
         });
-
         document.getElementById('btn-cadastrar-conta').addEventListener('click', async function () {
-          if (!sbClient) return;
-          var email = document.getElementById('conta-email').value.trim(), password = document.getElementById('conta-senha').value;
+          if (!sbClient) return; var email = document.getElementById('conta-email').value.trim(), password = document.getElementById('conta-senha').value;
           if (!email || password.length < 6) { mostrarFeedbackLogin('Use um e-mail válido e senha com 6+ caracteres.', 'error'); return; }
-          mostrarFeedbackLogin('Criando conta...', '');
-          var res = await sbClient.auth.signUp({ email: email, password: password, options: { emailRedirectTo: getRedirectUrl() } });
+          mostrarFeedbackLogin('Criando conta...', ''); var res = await sbClient.auth.signUp({ email: email, password: password, options: { emailRedirectTo: getRedirectUrl() } });
           if (res.error) { mostrarFeedbackLogin(res.error.message, 'error'); return; }
           if (res.data && res.data.user && !res.data.session) { mostrarAvisoConfirmacao(email); mostrarFeedbackLogin('Conta criada! Confirme seu e-mail.', 'success'); }
           else { atualizarUiConta(res.data.user); salvarDados(true); document.getElementById('modal-conta').classList.remove('open'); }
         });
-
-        document.getElementById('btn-reenviar-confirmacao').addEventListener('click', async function () {
-          if (!sbClient || !emailPendenteConfirmacao) return;
-          var res = await sbClient.auth.resend({ type: 'signup', email: emailPendenteConfirmacao, options: { emailRedirectTo: getRedirectUrl() } });
-          if (res.error) mostrarFeedbackLogin(res.error.message, 'error'); else mostrarFeedbackLogin('E-mail reenviado!', 'success');
-        });
-
-        document.getElementById('btn-esqueci-senha').addEventListener('click', async function () {
-          if (!sbClient) return;
-          var email = document.getElementById('conta-email').value.trim();
-          if (!email) { mostrarFeedbackLogin('Digite seu e-mail acima primeiro.', 'error'); return; }
-          var res = await sbClient.auth.resetPasswordForEmail(email, { redirectTo: getRedirectUrl() });
-          if (res.error) mostrarFeedbackLogin(res.error.message, 'error'); else mostrarFeedbackLogin('Link de recuperação enviado para ' + email + '.', 'success');
-        });
-
-        document.getElementById('btn-salvar-nova-senha').addEventListener('click', async function () {
-          if (!sbClient) return;
-          var pwd = document.getElementById('conta-nova-senha').value;
-          if (pwd.length < 6) { mostrarFeedbackLogin('Mínimo de 6 caracteres.', 'error'); return; }
-          var res = await sbClient.auth.updateUser({ password: pwd });
-          if (res.error) mostrarFeedbackLogin(res.error.message, 'error'); else { mostrarFeedbackLogin('Senha atualizada!', 'success'); setRecoveryMode(false); }
-        });
-
-        document.getElementById('btn-sair-conta').addEventListener('click', async function () {
-          if (!sbClient) return;
-          flushNuvemAoSair();
-          await sbClient.auth.signOut();
-          currentUser = null; cloudPullDone = false; atualizarUiConta(null); mostrarFeedbackLogin('Você saiu da conta.', '');
-        });
+        document.getElementById('btn-reenviar-confirmacao').addEventListener('click', async function () { if (!sbClient || !emailPendenteConfirmacao) return; var res = await sbClient.auth.resend({ type: 'signup', email: emailPendenteConfirmacao, options: { emailRedirectTo: getRedirectUrl() } }); if (res.error) mostrarFeedbackLogin(res.error.message, 'error'); else mostrarFeedbackLogin('E-mail reenviado!', 'success'); });
+        document.getElementById('btn-esqueci-senha').addEventListener('click', async function () { if (!sbClient) return; var email = document.getElementById('conta-email').value.trim(); if (!email) { mostrarFeedbackLogin('Digite seu e-mail acima primeiro.', 'error'); return; } var res = await sbClient.auth.resetPasswordForEmail(email, { redirectTo: getRedirectUrl() }); if (res.error) mostrarFeedbackLogin(res.error.message, 'error'); else mostrarFeedbackLogin('Link de recuperação enviado para ' + email + '.', 'success'); });
+        document.getElementById('btn-salvar-nova-senha').addEventListener('click', async function () { if (!sbClient) return; var pwd = document.getElementById('conta-nova-senha').value; if (pwd.length < 6) { mostrarFeedbackLogin('Mínimo de 6 caracteres.', 'error'); return; } var res = await sbClient.auth.updateUser({ password: pwd }); if (res.error) mostrarFeedbackLogin(res.error.message, 'error'); else { mostrarFeedbackLogin('Senha atualizada!', 'success'); setRecoveryMode(false); } });
+        document.getElementById('btn-sair-conta').addEventListener('click', async function () { if (!sbClient) return; flushNuvemAoSair(); await sbClient.auth.signOut(); currentUser = null; cloudPullDone = false; atualizarUiConta(null); mostrarFeedbackLogin('Você saiu da conta.', ''); });
 
         window.addEventListener('keydown', function (e) {
           if (e.key === 'Escape') { document.querySelectorAll('.modal-overlay.open').forEach(function (m) { m.classList.remove('open'); }); document.getElementById('settings-menu').classList.remove('open'); document.getElementById('folder-menu').classList.remove('open'); }
@@ -1811,32 +1466,19 @@
 
         document.addEventListener('visibilitychange', function () {
           if (document.visibilityState === 'hidden') flushNuvemAoSair();
-          else if (document.visibilityState === 'visible') {
-            if (temPendenteNuvem()) syncNuvemAgora(false);
-            else { cloudPullDone = false; puxarNuvemSeLogado(false); }
-          }
+          else if (document.visibilityState === 'visible') { if (temPendenteNuvem()) syncNuvemAgora(false); else { cloudPullDone = false; puxarNuvemSeLogado(false); } }
         });
         window.addEventListener('blur', function () { if (temPendenteNuvem()) flushNuvemAoSair(); });
         window.addEventListener('pagehide', flushNuvemAoSair);
         window.addEventListener('beforeunload', flushNuvemAoSair);
-        window.addEventListener('online', function () {
-          cloudRetryAttempt = 0;
-          if (temPendenteNuvem()) syncNuvemAgora(false);
-          else { cloudPullDone = false; puxarNuvemSeLogado(false); }
-        });
+        window.addEventListener('online', function () { cloudRetryAttempt = 0; if (temPendenteNuvem()) syncNuvemAgora(false); else { cloudPullDone = false; puxarNuvemSeLogado(false); } });
       }
 
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', function () {
           var reloaded = false;
-          navigator.serviceWorker.addEventListener('controllerchange', function () {
-            if (reloaded) return;
-            reloaded = true;
-            window.location.reload();
-          });
-          navigator.serviceWorker.register('./sw.js').then(function (reg) {
-            reg.update().catch(function () {});
-          }).catch(function () {});
+          navigator.serviceWorker.addEventListener('controllerchange', function () { if (reloaded) return; reloaded = true; window.location.reload(); });
+          navigator.serviceWorker.register('./sw.js').then(function (reg) { reg.update().catch(function () {}); }).catch(function () {});
         });
       }
 
@@ -1853,12 +1495,10 @@
           atualizarUiConta(session && session.user ? session.user : null);
           if (event === 'PASSWORD_RECOVERY') { abrirModalConta(); setRecoveryMode(true); }
           if (session && session.user && (event === 'SIGNED_IN' || event === 'INITIAL_SESSION')) {
-            if (temPendenteNuvem()) syncNuvemAgora(false);
-            else { cloudPullDone = false; puxarNuvemSeLogado(false); }
+            if (temPendenteNuvem()) syncNuvemAgora(false); else { cloudPullDone = false; puxarNuvemSeLogado(false); }
           }
         });
-        if (temPendenteNuvem()) syncNuvemAgora(false);
-        else puxarNuvemSeLogado(false);
+        if (temPendenteNuvem()) syncNuvemAgora(false); else puxarNuvemSeLogado(false);
       }
     })();
   </script>
