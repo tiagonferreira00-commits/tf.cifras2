@@ -1,8 +1,6 @@
-const CACHE_VERSION = 'tf-cifras-v21-2026-12-29';
-const APP_SHELL_CACHE = `app-shell-${CACHE_VERSION}`;
-const RUNTIME_CACHE = `runtime-${CACHE_VERSION}`;
+const CACHE_NAME = 'tf-cifras-v2026-12-29-1';
 
-const PRECACHE_URLS = [
+const APP_SHELL = [
   './',
   './index.html',
   './manifest.json',
@@ -12,9 +10,8 @@ const PRECACHE_URLS = [
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(APP_SHELL_CACHE)
-      .then((cache) => cache.addAll(PRECACHE_URLS))
-      .catch(() => Promise.resolve())
+    caches.open(CACHE_NAME)
+      .then((cache) => cache.addAll(APP_SHELL))
       .then(() => self.skipWaiting())
   );
 });
@@ -24,19 +21,16 @@ self.addEventListener('activate', (event) => {
     caches.keys()
       .then((keys) => Promise.all(
         keys
-          .filter((key) => key !== APP_SHELL_CACHE && key !== RUNTIME_CACHE)
+          .filter((key) => key !== CACHE_NAME)
           .map((key) => caches.delete(key))
       ))
       .then(() => self.clients.claim())
   );
 });
 
-function isSupabaseOrAuthRequest(url) {
-  return (
-    url.hostname.includes('supabase.co') ||
-    url.pathname.includes('/auth/') ||
-    url.pathname.includes('/rest/')
-  );
+function isNavigationRequest(request) {
+  return request.mode === 'navigate' ||
+    (request.method === 'GET' && request.headers.get('accept') && request.headers.get('accept').includes('text/html'));
 }
 
 self.addEventListener('fetch', (event) => {
@@ -45,28 +39,28 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(request.url);
 
-  if (isSupabaseOrAuthRequest(url)) {
+  // Nunca interceptar chamadas de API/Auth do Supabase
+  if (url.hostname.includes('supabase.co')) {
     return;
   }
 
-  if (request.mode === 'navigate' || request.destination === 'document') {
+  // Navegação e HTML: Network First com fallback para cache offline
+  if (isNavigationRequest(request)) {
     event.respondWith(
       fetch(request)
         .then((response) => {
           if (response && response.ok) {
             const copy = response.clone();
-            caches.open(APP_SHELL_CACHE).then((cache) => cache.put('./index.html', copy));
+            caches.open(CACHE_NAME).then((cache) => cache.put('./index.html', copy));
           }
           return response;
         })
-        .catch(async () => {
-          const cached = await caches.match(request);
-          return cached || caches.match('./index.html') || caches.match('./');
-        })
+        .catch(() => caches.match('./index.html').then((cached) => cached || caches.match('./')))
     );
     return;
   }
 
+  // Assets locais do mesmo domínio: Stale-While-Revalidate
   if (url.origin === self.location.origin) {
     event.respondWith(
       caches.match(request).then((cached) => {
@@ -74,7 +68,7 @@ self.addEventListener('fetch', (event) => {
           .then((response) => {
             if (response && response.ok) {
               const copy = response.clone();
-              caches.open(APP_SHELL_CACHE).then((cache) => cache.put(request, copy));
+              caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
             }
             return response;
           })
@@ -86,6 +80,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
+  // Fontes e CDNs externas: Cache First com fallback para rede
   event.respondWith(
     caches.match(request).then((cached) => {
       if (cached) return cached;
@@ -93,7 +88,7 @@ self.addEventListener('fetch', (event) => {
         .then((response) => {
           if (response && response.ok) {
             const copy = response.clone();
-            caches.open(RUNTIME_CACHE).then((cache) => cache.put(request, copy));
+            caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
           }
           return response;
         })
